@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جدول المناوبات</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 1em;
+    }
+
+    input[type="text"] {
+      padding: 0.3em;
+      margin-right: 0.5em;
+    }
+
+    button {
+      margin: 0.3em 0.5em 0.3em 0;
+      padding: 0.4em 0.8em;
+    }
+
+    .section {
+      margin-bottom: 2em;
+    }
+
+    .team-list {
+      margin: 0.5em 0;
+    }
+
+    .member {
+      display: inline-block;
+      margin: 0.3em;
+      padding: 0.3em 0.6em;
+      background: #eee;
+      border-radius: 5px;
+    }
+
+    .week-block {
+      margin-bottom: 1.5em;
+      padding: 1em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>جدول المناوبات</h1>
+
+  <div class="section">
+    <h3>فريق Vertx</h3>
+    <div id="VertxTeamList" class="team-list"></div>
+    <input type="text" id="VertxTeamInput" placeholder="اضف عضو لفريق Vertx">
+    <button onclick="addMember('Vertx')">اضف</button>
+  </div>
+
+  <div class="section">
+    <h3>فريق NodeJs</h3>
+    <div id="NodeJsTeamList" class="team-list"></div>
+    <input type="text" id="NodeJsTeamInput" placeholder="اضف عضو لفريق NodeJs">
+    <button onclick="addMember('NodeJs')">اضف</button>
+  </div>
+
+  <div class="section">
+    <label for="weekCount">عدد الأسابيع:</label>
+    <input type="number" id="weekCount" min="1" max="52" value="4">
+    <button onclick="generateSchedule()">توليد الجدول</button>
+    <button onclick="copyMarkdown()">نسخ الجدول</button>
+  </div>
+
+  <div id="schedule"></div>
+
+  <script>
+    const VertxTeam = [ "محمد الحوشاني", "حسن الشمراني"];
+    const NodeJsTeam = ["عبدالله الجوهر", "عبدالله ماهر", "راكان القريني", "هشام الحميضي"];
+
+    function renderTeamList(teamId) {
+      console.log(`${teamId}TeamList`);
+      const list = document.getElementById(`${teamId}TeamList`);
+      list.innerHTML = '';
+      const team = teamId === "Vertx" ? VertxTeam : NodeJsTeam;
+
+      team.forEach((name, index) => {
+        const div = document.createElement('div');
+        div.className = 'member';
+        div.innerHTML = `${name} <button onclick="removeMember('${teamId}', ${index})">x</button>`;
+        list.appendChild(div);
+      });
+    }
+
+    function addMember(teamId) {
+      console.log(`${teamId}TeamInput`);
+      const input = document.getElementById(`${teamId}TeamInput`);
+      const name = input.value.trim();
+      if (!name) return;
+      if (teamId === "Vertx") {
+        VertxTeam.push(name);
+      } else {
+        NodeJsTeam.push(name);
+      }
+      input.value = '';
+      renderTeamList(teamId);
+    }
+
+    function removeMember(teamId, index) {
+      if (teamId === "Vertx") {
+        VertxTeam.splice(index, 1);
+      } else {
+        NodeJsTeam.splice(index, 1);
+      }
+      renderTeamList(teamId);
+    }
+
+    function formatDate(date) {
+      const dd = String(date.getDate()).padStart(2, '0');
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const yyyy = date.getFullYear();
+      return `${yyyy}/${mm}/${dd}`;
+    }
+
+    function generateSchedule() {
+      const weeks = parseInt(document.getElementById("weekCount").value, 10);
+      if (!Number.isInteger(weeks) || weeks < 1) {
+        alert("Please enter a valid number of weeks.");
+        return;
+      }
+
+      // shuffle the array with less members
+      var areEqualMembers = VertxTeam.length === NodeJsTeam.length;
+      var areDivisibleByEachOther = (VertxTeam.length % NodeJsTeam.length === 0) || (NodeJsTeam.length % VertxTeam.length === 0);
+      if(!areEqualMembers && !areDivisibleByEachOther) {
+        if(VertxTeam.length < NodeJsTeam.length) {
+            var VertxTeamShuffled = shuffleArray(VertxTeam);
+            VertxTeam.length = 0;
+            VertxTeam.push(...VertxTeamShuffled);
+        }
+        else if (!areDivisibleByEachOther) {
+            var NodeJsTeamshuffled = shuffleArray(NodeJsTeam);
+            NodeJsTeam.length = 0;
+            NodeJsTeam.push(...NodeJsTeamshuffled);
+        }
+      }
+
+      const today = new Date();
+      const dayOfWeek = today.getDay();
+      const baseSunday = new Date(today);
+      baseSunday.setDate(today.getDate() - dayOfWeek);
+
+      const scheduleContainer = document.getElementById("schedule");
+      scheduleContainer.innerHTML = "";
+      let mdOutput = "";
+
+      mdOutput += `تحديث جدول المناوبات للفرق BE&FE للفترة التالية:\n\n`
+
+      for (let i = 0; i < weeks; i++) {
+        const sunday = new Date(baseSunday);
+        sunday.setDate(baseSunday.getDate() + i * 7);
+        const saturday = new Date(sunday);
+        saturday.setDate(sunday.getDate() + 6);
+
+        const memberVertx = VertxTeam[i % VertxTeam.length] || "N/A";
+        const NodeJs = NodeJsTeam[i % NodeJsTeam.length] || "N/A";
+
+        const block = document.createElement("div");
+        block.className = "week-block";
+        const dateRange = `${formatDate(saturday)} - ${formatDate(sunday)}`;
+        block.innerHTML = `
+          ${dateRange}<br>
+          - ${memberVertx}<br>
+          - ${NodeJs}
+        `;
+        scheduleContainer.appendChild(block);
+
+        // Markdown line
+        mdOutput += `*${dateRange}*\n - ${memberVertx}\n - ${NodeJs}\n\n`;
+      }
+
+      mdOutput += `\n\n في حال تعارض اجازة أو أمر طارئ بالامكان التنسيق مع البديل وتحديث المجموعة`
+
+      // Save to global for copy
+      window._markdownOutput = mdOutput.trim();
+    }
+
+    function copyMarkdown() {
+      if (!window._markdownOutput) {
+        alert("الرجاء توليد الجدول أولاً.");
+        return;
+      }
+
+      navigator.clipboard.writeText(window._markdownOutput).then(() => {
+        alert("تم النسخ بنجاح!");
+      }).catch(() => {
+        alert("فشل النسخ. يرجى المحاولة مرة أخرى.");
+      });
+    }
+
+    function shuffleArray(array) {
+  // Make a copy of the array to avoid mutating the original
+  const shuffled = array.slice();
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    // Pick a random index from 0 to i
+    const j = Math.floor(Math.random() * (i + 1));
+    // Swap elements at indices i and j
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+    // Initial render
+    renderTeamList("Vertx");
+    renderTeamList("NodeJs");
+    generateSchedule();
+  </script>
+
+</body>
+</html>
