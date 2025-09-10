@@ -82,7 +82,7 @@ function renderTeamsForm() {
     nameInp.id = 'teamName_' + tIndex;
     nameInp.value = team.name;
     nameInp.className = 'input w-48';
-    nameInp.addEventListener('input', (e) => {
+    nameInp.addEventListener('focusout', (e) => {
       teams[tIndex].name = e.target.value || ('فريق ' + (tIndex + 1));
       renderTeamsForm();            // يحدّث العنوان والقائمة
       if (scheduleData.length) rebuildScheduleTable(); // مزامنة الجدول/Markdown
@@ -193,71 +193,6 @@ function generateSchedule() {
 
   rebuildScheduleTable();
 }
-
-// function rebuildScheduleTable() {
-//   const container = document.getElementById('scheduleContainer');
-//   container.innerHTML = '';
-//   if (!scheduleData.length) return;
-
-//   // جدول منسّق
-//   const table = document.createElement('table');
-//   table.className = 'table';
-
-//   const thead = document.createElement('thead');
-//   const trHead = document.createElement('tr');
-
-//   const thDate = document.createElement('th');
-//   thDate.textContent = 'الفترة (من - إلى)';
-//   trHead.appendChild(thDate);
-
-//   teams.forEach(t => {
-//     const th = document.createElement('th');
-//     th.textContent = t.name;
-//     trHead.appendChild(th);
-//   });
-
-//   thead.appendChild(trHead);
-//   table.appendChild(thead);
-
-//   const tbody = document.createElement('tbody');
-//   scheduleData.forEach((row) => {
-//     const tr = document.createElement('tr');
-
-//     const tdDate = document.createElement('td');
-//     tdDate.textContent = formatDate(row.start) + ' - ' + formatDate(row.end);
-//     tr.appendChild(tdDate);
-
-//     teams.forEach((t) => {
-//       const td = document.createElement('td');
-//       const inp = document.createElement('input');
-//       inp.className = 'input w-full';
-//       inp.value = row.assignments[t.name] || '';
-//       inp.addEventListener('input', (e) => {
-//         if (!(t.name in row.assignments)) {
-//           const oldKeys = Object.keys(row.assignments);
-//           const maybeOld = oldKeys.find(k => !teams.some(tt => tt.name === k));
-//           if (maybeOld) {
-//             row.assignments[t.name] = row.assignments[maybeOld];
-//             delete row.assignments[maybeOld];
-//           } else {
-//             row.assignments[t.name] = '';
-//           }
-//         }
-//         row.assignments[t.name] = e.target.value;
-//         buildMarkdown();
-//       });
-//       td.appendChild(inp);
-//       tr.appendChild(td);
-//     });
-
-//     tbody.appendChild(tr);
-//   });
-
-//   table.appendChild(tbody);
-//   container.appendChild(table);
-
-//   buildMarkdown();
-// }
 
 function rebuildScheduleTable() {
   const container = document.getElementById('scheduleContainer');
