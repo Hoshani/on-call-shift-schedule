@@ -197,6 +197,18 @@ table {
   font-weight: 600
 }
 
+/* تنسيق خاص لمربع تغيير اللغة */
+.lang-select-wrap {
+  direction: ltr; /* يخلي الـ select والليبل يمشوا يسار ليمين */
+  text-align: left;
+}
+
+html[dir="rtl"] .lang-select-wrap {
+  direction: rtl; /* يرجع للوضع الطبيعي */
+  text-align: right;
+}
+
+
 /* بطاقات */
 .card {
   background: var(--white);
