@@ -4,18 +4,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مولد جدول المناوبات</title>
+  <title id="main-title">مولد جدول المناوبات</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body class="bg-slate-50 text-slate-800">
+
   <header class="border-b border-slate-200 bg-white">
     <div class="container py-4">
-      <h1 id="main-title" class="text-2xl font-bold">مولد جدول المناوبات</h1>
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h1 class="text-2xl font-bold" id="appTitle">مولد جدول المناوبات</h1>
+
+        <!-- اختيار اللغة -->
+        <div class="lang-select-wrap flex items-center gap-2 mt-2">
+          <label for="langSelect" class="text-sm text-slate-600">اللغة / Language:</label>
+          <select id="langSelect" class="input w-36">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container space-y-6 py-4">
+    <!-- الإعدادات -->
     <section aria-labelledby="config-title" class="card">
       <h2 id="config-title" class="card-title">الإعدادات</h2>
 
@@ -52,11 +65,13 @@
       </div>
     </section>
 
+    <!-- الفرق -->
     <section aria-labelledby="teams-title" class="card">
       <h2 id="teams-title" class="card-title">الفرق والأعضاء</h2>
       <div id="teamsContainer" class="space-y-6"></div>
     </section>
 
+    <!-- التوليد -->
     <section aria-labelledby="generate-title" class="card">
       <h2 id="generate-title" class="card-title">التوليد</h2>
       <div class="flex flex-wrap items-center gap-2">
@@ -67,10 +82,11 @@
       <div id="scheduleContainer" class="overflow-x-auto mt-4"></div>
 
       <h3 class="text-base font-semibold mt-6">Markdown</h3>
-      <textarea id="markdownOut" rows="12" class="textarea w-full"
+      <textarea id="markdownOut" rows="12" class="textarea w-full" disabled
         placeholder="سيتم توليد Markdown هنا تلقائيًا"></textarea>
     </section>
 
+    <!-- الاستيراد -->
     <section aria-labelledby="import-title" class="card">
       <h2 id="import-title" class="card-title">استيراد جدول سابق</h2>
 
@@ -84,18 +100,16 @@
     </section>
   </main>
 
-  <footer class="container py-6 text-center text-xs text-slate-500">
+  <footer class="container py-6 text-center text-xs text-slate-500"></footer>
 
-    <div class="lang-select-wrap flex items-center gap-2 mt-2">
-      <label for="langSelect" class="text-sm text-slate-600">اللغة / Language:</label>
-      <select id="langSelect" class="input w-36">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-      </select>
-    </div>
-  </footer>
 
-  <script type="text/javascript" src="script.js"></script>
+  <script type="text/javascript" src="./js/i18n.js"></script>
+  <script type="text/javascript" src="./js/dom.js"></script>
+  <script type="text/javascript" src="./js/state.js"></script>
+  <script type="text/javascript" src="./js/schedule.js"></script>
+  <script type="text/javascript" src="./js/importer.js"></script>
+  <script type="text/javascript" src="./js/utils.js"></script>
+  <script type="text/javascript" src="./js/main.js"></script>
 </body>
 
 </html>

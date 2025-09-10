@@ -1,0 +1,64 @@
+
+window.addEventListener('DOMContentLoaded', () => {
+  // تهيئة عدد الفرق
+  const teamCountEl = document.getElementById('teamCount');
+  const n = parseInt(teamCountEl && teamCountEl.value, 10) || 2;
+  initTeams(n);
+  renderTeamsForm();
+
+  // التاريخ الافتراضي = الأحد من نفس أسبوع اليوم
+  const startDateEl = document.getElementById('startDate');
+  if (startDateEl) {
+    const today = new Date();
+    const dayOfWeek = today.getDay(); // 0 = الأحد
+    const sunday = new Date(today);
+    sunday.setHours(0, 0, 0, 0);
+    sunday.setDate(today.getDate() - dayOfWeek);
+    startDateEl.value = formatDateInput(sunday);
+  }
+
+  // أحداث رئيسية
+  document.getElementById('applyTeamCount').addEventListener('click', () => {
+    const n2 = parseInt(document.getElementById('teamCount').value, 10);
+    if (!Number.isInteger(n2) || n2 < 1) return;
+    resizeTeams(n2);
+    renderTeamsForm();
+  });
+
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    generateSchedule();
+    rebuildScheduleTable();
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const txt = document.getElementById('markdownOut').value || '';
+    if (!txt) {
+      alert(state.currentLang === "ar" ? 'لا يوجد نص لنسخه' : 'No text to copy');
+      return;
+    }
+    navigator.clipboard.writeText(txt)
+      .then(() => alert(state.currentLang === "ar" ? 'تم النسخ' : 'Copied'))
+      .catch(() => alert(state.currentLang === "ar" ? 'تعذر النسخ' : 'Copy failed'));
+  });
+
+  // تبديل اللغة
+  const langSel = document.getElementById('langSelect');
+  if (langSel) {
+    langSel.addEventListener('change', (e) => {
+      state.currentLang = e.target.value;
+      renderTeamsForm();
+      if (state.scheduleData.length) rebuildScheduleTable();
+      buildMarkdown();
+      translateStatic();
+    });
+  }
+
+  // زر الاستيراد
+  const importBtn = document.getElementById('importBtn');
+  if (importBtn) {
+    importBtn.addEventListener('click', importMarkdown);
+  }
+
+  // ترجمة
+  translateStatic();
+});
