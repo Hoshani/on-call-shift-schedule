@@ -70,6 +70,18 @@
       <textarea id="markdownOut" rows="12" class="textarea w-full"
         placeholder="سيتم توليد Markdown هنا تلقائيًا"></textarea>
     </section>
+
+    <section aria-labelledby="import-title" class="card">
+      <h2 id="import-title" class="card-title">استيراد جدول سابق</h2>
+
+      <label for="markdownIn" class="label">الصق Markdown هنا</label>
+      <textarea id="markdownIn" rows="10" class="textarea w-full"
+        placeholder="الصق هنا النص الذي نسخته سابقًا"></textarea>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <button type="button" id="importBtn" class="btn">استيراد Markdown</button>
+      </div>
+    </section>
   </main>
 
   <footer class="container py-6 text-center text-xs text-slate-500">

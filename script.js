@@ -17,11 +17,17 @@ const i18n = {
         copyBtn: "نسخ Markdown",
         selectMember: "— اختر عضو —",
         mdHeader: "تحديث جدول المناوبات للفترة التالية:",
-        mdFooter: "في حال تعارض إجازة أو ظرف طارئ يمكن التنسيق وتحديث الجدول.",
+        mdFooter: "في حال تعارض إجازة أو ظرف طارئ يمكن التنسيق مع الأعضاء وتحديث الجدول.",
         periodCol: "الفترة (من - إلى)",
         applyBtn: "تطبيق",
         mainTitle: "مولد جدول المناوبات",
-        includeTeamNamesLabel: "إظهار اسم الفريق في Markdown"
+        includeTeamNamesLabel: "إظهار اسم الفريق في Markdown",
+            importTitle: "استيراد جدول سابق",
+    importPasteLabel: "الصق Markdown هنا",
+    importBtn: "استيراد Markdown",
+    parseError: "تعذر قراءة Markdown المُلصق. تأكد من التنسيق.",
+    teamCountMismatch: "عدد الفرق في Markdown مختلف. تم ضبط الفرق تلقائيًا.",
+
 
     },
     en: {
@@ -41,11 +47,17 @@ const i18n = {
         copyBtn: "Copy Markdown",
         selectMember: "— Select Member —",
         mdHeader: "Shift schedule update for the following period:",
-        mdFooter: "In case of vacation conflicts or emergencies, please coordinate and update the schedule.",
+        mdFooter: "In case of vacation conflicts or emergencies, please coordinate with teammates and update the schedule.",
         periodCol: "Period (From - To)",
         applyBtn: "Apply",
         mainTitle: "On-Call Shift Schedule Generator",
-        includeTeamNamesLabel: "Include Team Names in Markdown"
+        includeTeamNamesLabel: "Include Team Names in Markdown",
+            importTitle: "Import Previous Schedule",
+    importPasteLabel: "Paste Markdown here",
+    importBtn: "Import Markdown",
+    parseError: "Couldn’t parse the pasted Markdown. Please check the format.",
+    teamCountMismatch: "Team count differs in Markdown. Teams were adjusted automatically.",
+
     }
 };
 
@@ -117,6 +129,13 @@ window.addEventListener('DOMContentLoaded', () => {
             translateStatic();
         });
     }
+
+    // زر الاستيراد
+  const importBtn = document.getElementById('importBtn');
+  if (importBtn) {
+    importBtn.addEventListener('click', importMarkdown);
+  }
+
     translateStatic();
 });
 
@@ -386,6 +405,133 @@ function copyMarkdown() {
         .catch(() => alert(currentLang === "ar" ? 'تعذر النسخ' : 'Copy failed'));
 }
 
+function importMarkdown() {
+  const t = i18n[currentLang];
+  const md = (document.getElementById('markdownIn').value || '').trim();
+  if (!md) {
+    alert(currentLang === "ar" ? "الرجاء لصق Markdown أولاً" : "Please paste Markdown first");
+    return;
+  }
+
+  const parsed = parseMarkdownToSchedule(md);
+  if (!parsed || !parsed.periods || parsed.periods.length === 0) {
+    alert(t.parseError);
+    return;
+  }
+
+  const { periods, teamOrder, teamMembersMap } = parsed;
+
+  // إذا في أسماء فرق ضمن الـ Markdown:
+  if (teamOrder.length > 0) {
+    // لو عدد الفرق مختلف عن الحالي — نعدل تلقائيًا
+    if (teamOrder.length !== teams.length) {
+      resizeTeams(teamOrder.length);
+      alert(t.teamCountMismatch);
+    }
+    // إعادة تسمية وتعبئة الأعضاء حسب المكتشف
+    teamOrder.forEach((name, i) => {
+      teams[i].name = name;
+      const uniq = Array.from(teamMembersMap.get(name) || []);
+      teams[i].members = uniq;
+    });
+
+    // ضبط مفاتيح التعيين في كل فترة لتطابق الأسماء المُحدّثة
+    scheduleData = periods.map(p => ({
+      start: p.start,
+      end: p.end,
+      assignments: teamOrder.reduce((acc, tn, idx) => {
+        acc[teams[idx].name] = p.assignments[tn] || ''; // استخدم ترتيب الفريق بعد إعادة التسمية
+        return acc;
+      }, {})
+    }));
+  } else {
+    // لا توجد أسماء فرق في Markdown (سطر بدون (Team))
+    // نفترض الترتيب حسب الفرق الحالية، ونبني أعضاء الفريق من القيم الموجودة
+    if (teams.length === 0) {
+      alert(currentLang === "ar" ? "الرجاء ضبط عدد الفرق قبل الاستيراد" : "Please set team count before import");
+      return;
+    }
+
+    // جمع الأعضاء بحسب العمود
+    const colMembers = Array.from({ length: teams.length }, () => new Set());
+
+    scheduleData = []; // سنعيد بناءها الآن
+    periods.forEach(p => {
+      const assignments = {};
+      for (let i = 0; i < teams.length; i++) {
+        const teamName = teams[i].name;
+        const member = (p.ordered[i] || '').trim();
+        assignments[teamName] = member;
+        if (member) colMembers[i].add(member);
+      }
+      scheduleData.push({ start: p.start, end: p.end, assignments });
+    });
+
+    // مِل أعضاء كل فريق من القيم المجمعة
+    teams.forEach((t, i) => {
+      t.members = Array.from(colMembers[i]);
+    });
+  }
+
+  // أعِد بناء الجدول و Markdown
+  renderTeamsForm();
+  rebuildScheduleTable();
+  buildMarkdown();
+}
+
+function parseMarkdownToSchedule(md) {
+  const lines = md.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const periodHeaderRE = /^\*(\d{4}\/\d{2}\/\d{2})\s*-\s*(\d{4}\/\d{2}\/\d{2})\*\s*$/;
+  const assignmentRE = /^-\s*(.+?)(?:\s*\((.+)\))?$/;
+
+  const periods = [];
+  let current = null;
+  const teamOrderSet = new Set();
+  const teamMembersMap = new Map(); 
+
+  let collectingOrdered = false;
+
+  for (const line of lines) {
+    const mPeriod = line.match(periodHeaderRE);
+    if (mPeriod) {
+      if (current) periods.push(current);
+      const start = parseYMD(mPeriod[1]);
+      const end = parseYMD(mPeriod[2]);
+      current = { start, end, assignments: {}, ordered: [] };
+      collectingOrdered = true;
+      continue;
+    }
+
+    const mAssign = line.match(assignmentRE);
+    if (mAssign && current) {
+      const member = (mAssign[1] || '').trim();
+      const teamName = (mAssign[2] || '').trim();
+
+      if (teamName) {
+        current.assignments[teamName] = member;
+        teamOrderSet.add(teamName);
+        if (!teamMembersMap.has(teamName)) teamMembersMap.set(teamName, new Set());
+        if (member) teamMembersMap.get(teamName).add(member);
+        collectingOrdered = false; 
+      } else if (collectingOrdered) {
+        current.ordered.push(member);
+      }
+      continue;
+    }
+  }
+  if (current) periods.push(current);
+
+  const teamOrder = Array.from(teamOrderSet);
+  return { periods, teamOrder, teamMembersMap };
+}
+
+function parseYMD(s) {
+  const [y, m, d] = s.split('/').map(n => parseInt(n, 10));
+  return new Date(y, m - 1, d);
+}
+
+
+
 // ===== Translate static UI =====
 function translateStatic() {
     const t = i18n[currentLang];
@@ -404,4 +550,7 @@ function translateStatic() {
     document.getElementById('generateBtn').textContent = t.generateBtn;
     document.getElementById('copyBtn').textContent = t.copyBtn;
     document.getElementById('applyTeamCount').textContent = t.applyBtn;
+    document.getElementById('import-title').textContent = t.importTitle;
+  document.querySelector('label[for="markdownIn"]').textContent = t.importPasteLabel;
+  document.getElementById('importBtn').textContent = t.importBtn;
 }
