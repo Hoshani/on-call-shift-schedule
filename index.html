@@ -1,223 +1,77 @@
-<!--
-ملفان: احفظ المحتوى التالي كـ "index.html"، ثم احفظ محتوى ملف الأنماط في الأسفل كـ "styles.css".
-هذا يضمن أن التصميم في ملف منفصل كما طلبت.
--->
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>جدول المناوبات</title>
-  <!-- ملف الأنماط الخارجي (محلي/offline) -->
+  <title>مولد جدول المناوبات</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <header class="page">
-    <div class="container">
-      <h1>جدول المناوبات</h1>
-      <p class="subtitle">تنظيم مناوبات الفريقين وتوليد Markdown</p>
+<body class="bg-slate-50 text-slate-800">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="container py-4">
+      <h1 class="text-2xl font-bold">مولد جدول المناوبات</h1>
     </div>
   </header>
 
-  <main class="container">
-    <div class="grid-2">
-      <!-- الفريق A -->
-      <section class="section" id="sectionA">
-        <div class="section-head">
-          <label class="sr-only" for="teamNameA">اسم الفريق A</label>
-          <input class="team-name" id="teamNameA" value="فريق 1" oninput="renameTeam('A', this.value)" />
-        </div>
-        <div id="teamListA" class="team-list"></div>
-        <div class="controls">
-          <label class="sr-only" for="teamInputA">أضف عضوًا</label>
-          <input type="text" id="teamInputA" placeholder="أضف عضوًا إلى فريق 1" />
-          <button type="button" onclick="addMember('A')">+ أضف</button>
-        </div>
-      </section>
+  <main class="container space-y-6 py-4">
+    <section aria-labelledby="config-title" class="card">
+      <h2 id="config-title" class="card-title">الإعدادات</h2>
 
-      <!-- الفريق B -->
-      <section class="section" id="sectionB">
-        <div class="section-head">
-          <label class="sr-only" for="teamNameB">اسم الفريق B</label>
-          <input class="team-name" id="teamNameB" value="فريق 2" oninput="renameTeam('B', this.value)" />
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label for="teamCount" class="label">عدد الفرق</label>
+          <div class="flex items-center gap-2">
+            <input id="teamCount" type="number" min="1" value="2" class="input w-36" />
+            <button type="button" id="applyTeamCount" class="btn btn-outline">تطبيق</button>
+          </div>
         </div>
-        <div id="teamListB" class="team-list"></div>
-        <div class="controls">
-          <label class="sr-only" for="teamInputB">أضف عضوًا</label>
-          <input type="text" id="teamInputB" placeholder="أضف عضوًا إلى فريق 2" />
-          <button type="button" onclick="addMember('B')">+ أضف</button>
-        </div>
-      </section>
-    </div>
 
-    <section class="section">
-      <div class="schedule-controls">
-        <label for="weekCount">عدد الأسابيع:</label>
-        <input type="number" id="weekCount" min="1" max="52" value="4" />
-        <button type="button" onclick="generateSchedule()">توليد الجدول</button>
-        <button class="ghost" type="button" onclick="copyMarkdown()">نسخ الجدول (Markdown)</button>
-        <button class="subtle" type="button" onclick="window.print()">طباعة</button>
+        <div class="space-y-2">
+          <label for="periodCount" class="label">عدد الفترات</label>
+          <input id="periodCount" type="number" min="1" value="4" class="input w-36" />
+        </div>
+
+        <div class="space-y-2">
+          <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
+          <input id="shiftDays" type="number" min="1" value="7" class="input w-36" />
+        </div>
+
+        <div class="space-y-2">
+          <label for="startDate" class="label">تاريخ بداية الجدول</label>
+          <input id="startDate" type="date" class="input w-48" />
+        </div>
+
+        <div class="col-span-full">
+          <label class="inline-flex items-center gap-2 text-sm">
+            <input type="checkbox" id="includeTeamNames" checked class="checkbox" />
+            <span>إظهار اسم الفريق في Markdown</span>
+          </label>
+        </div>
       </div>
-      <div id="schedule" class="schedule-grid" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="teams-title" class="card">
+      <h2 id="teams-title" class="card-title">الفرق والأعضاء</h2>
+      <div id="teamsContainer" class="space-y-6"></div>
+    </section>
+
+    <section aria-labelledby="generate-title" class="card">
+      <h2 id="generate-title" class="card-title">التوليد</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="generateBtn" class="btn">توليد الجدول</button>
+        <button type="button" id="copyBtn" class="btn btn-outline">نسخ Markdown</button>
+      </div>
+
+      <div id="scheduleContainer" class="overflow-x-auto mt-4"></div>
+
+      <h3 class="text-base font-semibold mt-6">Markdown</h3>
+      <textarea id="markdownOut" rows="12" class="textarea w-full" placeholder="سيتم توليد Markdown هنا تلقائيًا"></textarea>
     </section>
   </main>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer class="container py-6 text-center text-xs text-slate-500">
+  </footer>
 
-  <script>
-    // ========================
-    // بيانات الفرق (افتراضيًا محمد1، محمد2 لكل فريق)
-    // ========================
-    const teams = {
-      A: { name: 'فريق 1', members: [] },
-      B: { name: 'فريق 2', members: [] }
-    };
-
-    // ========================
-    // وظائف الواجهة
-    // ========================
-    function renderTeamList(key) {
-      const list = document.getElementById(key === 'A' ? 'teamListA' : 'teamListB');
-      list.innerHTML = '';
-      teams[key].members.forEach((name, index) => {
-        const div = document.createElement('div');
-        div.className = 'member';
-        div.innerHTML = `
-          <span>${name}</span>
-          <button class="remove" title="حذف" onclick="removeMember('${key}', ${index})" aria-label="حذف ${name}">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#dc2626" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>`;
-        list.appendChild(div);
-      });
-    }
-
-    function addMember(key) {
-      const input = document.getElementById(key === 'A' ? 'teamInputA' : 'teamInputB');
-      const name = (input.value || '').trim();
-      if (!name) return;
-      teams[key].members.push(name);
-      input.value = '';
-      renderTeamList(key);
-      showToast(`تمت إضافة <b>${name}</b> إلى <b>${teams[key].name}</b>.`);
-    }
-
-    function removeMember(key, index) {
-      const [removed] = teams[key].members.splice(index, 1);
-      renderTeamList(key);
-      showToast(`تم حذف <b>${removed}</b> من <b>${teams[key].name}</b>.`);
-    }
-
-    function renameTeam(key, newName) {
-      teams[key].name = newName || (key === 'A' ? 'فريق 1' : 'فريق 2');
-      // تحديث نصوص العناصر المعتمدة على الاسم (placeholder)
-      const input = document.getElementById(key === 'A' ? 'teamInputA' : 'teamInputB');
-      input.placeholder = `أضف عضوًا إلى ${teams[key].name}`;
-    }
-
-    function formatDate(date) {
-      const dd = String(date.getDate()).padStart(2, '0');
-      const mm = String(date.getMonth() + 1).padStart(2, '0');
-      const yyyy = date.getFullYear();
-      return `${yyyy}/${mm}/${dd}`;
-    }
-
-    function generateSchedule() {
-      const weeks = parseInt(document.getElementById('weekCount').value, 10);
-      if (!Number.isInteger(weeks) || weeks < 1) {
-        showToast('الرجاء إدخال عدد أسابيع صالح.', 'warn');
-        return;
-      }
-
-      // إعادة ترتيب الفريق الأصغر إذا كانت الأعداد غير متوافقة (للتوزيع العادل)
-      const lenA = teams.A.members.length;
-      const lenB = teams.B.members.length;
-      const areEqualMembers = lenA === lenB;
-      const areDivisible = (lenA % lenB === 0) || (lenB % lenA === 0);
-      if (!areEqualMembers && !areDivisible) {
-        if (lenA < lenB) {
-          teams.A.members = shuffleArray(teams.A.members);
-        } else {
-          teams.B.members = shuffleArray(teams.B.members);
-        }
-      }
-
-      const today = new Date();
-      const dayOfWeek = today.getDay();
-      const baseSunday = new Date(today);
-      baseSunday.setDate(today.getDate() - dayOfWeek);
-
-      const scheduleContainer = document.getElementById('schedule');
-      scheduleContainer.innerHTML = '';
-      let mdOutput = '';
-
-      mdOutput += `\nتحديث جدول المناوبات للفترة التالية:`;
-
-      for (let i = 0; i < weeks; i++) {
-        const sunday = new Date(baseSunday);
-        sunday.setDate(baseSunday.getDate() + i * 7);
-        const saturday = new Date(sunday);
-        saturday.setDate(sunday.getDate() + 6);
-
-        const memberA = teams.A.members[i % teams.A.members.length] || 'N/A';
-        const memberB = teams.B.members[i % teams.B.members.length] || 'N/A';
-        const dateRange = `${formatDate(saturday)} - ${formatDate(sunday)}`;
-
-        const block = document.createElement('div');
-        block.className = 'week-block';
-        block.innerHTML = `
-          <div class="week-dates">${dateRange}</div>
-          <ul class="week-members">
-            <li>• ${memberA} <span class="tag">(${teams.A.name})</span></li>
-            <li>• ${memberB} <span class="tag">(${teams.B.name})</span></li>
-          </ul>
-        `;
-        scheduleContainer.appendChild(block);
-
-        mdOutput += `\n*${dateRange}* \n- ${memberA} \n- ${memberB} \n`;
-      }
-
-      mdOutput += `\nفي حال تعارض إجازة أو أمر طارئ، بالإمكان التنسيق مع البديل وتحديث المجموعة.`;
-      window._markdownOutput = mdOutput.trim();
-      showToast('تم توليد الجدول بنجاح.','ok');
-    }
-
-    function copyMarkdown() {
-      if (!window._markdownOutput) {
-        showToast('الرجاء توليد الجدول أولاً.','warn');
-        return;
-      }
-      navigator.clipboard.writeText(window._markdownOutput)
-        .then(() => showToast('تم النسخ بنجاح!','ok'))
-        .catch(() => showToast('فشل النسخ. يرجى المحاولة مرة أخرى.','error'));
-    }
-
-    function shuffleArray(array) {
-      const shuffled = array.slice();
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      return shuffled;
-    }
-
-    function showToast(message, type = 'info') {
-      const toast = document.getElementById('toast');
-      toast.innerHTML = message;
-      toast.style.borderColor = ({ ok: '#059669', error: '#dc2626', warn: '#d97706', info: '#e5e7eb' })[type] || '#e5e7eb';
-      toast.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    // بدءي
-    renderTeamList('A');
-    renderTeamList('B');
-    renameTeam('A', document.getElementById('teamNameA').value);
-    renameTeam('B', document.getElementById('teamNameB').value);
-    generateSchedule();
-  </script>
+  <script type="text/javascript" src="script.js"></script>
 </body>
 </html>
