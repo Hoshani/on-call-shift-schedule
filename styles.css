@@ -36,6 +36,10 @@ button, input, textarea, select {
   color: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --zen-body-bg: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 60%, #dbeafe 100%);
   --zen-body-text: #0f172a;

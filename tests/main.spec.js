@@ -129,5 +129,23 @@ suite('main bootstrap', () => {
     expect(helpOverlay.hidden).toBe(true);
     const resetModal = document.getElementById('resetModal');
     expect(resetModal.hidden).toBe(true);
+
+    const resetAll = document.getElementById('resetAll');
+    expect(resetAll.eventListeners.click.length).toBe(1);
+    resetAll.eventListeners.click[0]();
+    expect(resetModal.hidden).toBe(false);
+    const resetCancel = document.getElementById('resetCancel');
+    expect(resetCancel.eventListeners.click.length).toBe(1);
+    resetCancel.eventListeners.click[0]();
+    expect(resetModal.hidden).toBe(true);
+
+    const helpButton = document.getElementById('helpButton');
+    expect(helpButton.eventListeners.click.length).toBe(1);
+    helpButton.eventListeners.click[0]();
+    expect(helpOverlay.hidden).toBe(false);
+    const helpClose = document.getElementById('helpClose');
+    expect(helpClose.eventListeners.click.length).toBe(1);
+    helpClose.eventListeners.click[0]();
+    expect(helpOverlay.hidden).toBe(true);
   });
 });
