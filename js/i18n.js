@@ -3,6 +3,10 @@ const i18n = {
     sidebarBadge: "حزمة زن يو آي",
     sidebarSubtitle: "منصة واحدة لتصميم المناوبات، مشاركة التفاصيل، ومزامنة الفريق في دقائق.",
     languageLabel: "اللغة",
+    tabSchedule: "لوحة التوليد",
+    tabSettings: "الإعدادات",
+    tabTeams: "الفرق",
+    tabImport: "الاستيراد",
     journeyHint: "رحلة العمل",
     journeyList: [
       "اضبط الإعدادات وحدد الفرق",
@@ -62,6 +66,10 @@ const i18n = {
     sidebarBadge: "ZenUI Suite",
     sidebarSubtitle: "One hub to design shifts, share context, and sync your team in minutes.",
     languageLabel: "Language",
+    tabSchedule: "Schedule",
+    tabSettings: "Settings",
+    tabTeams: "Teams",
+    tabImport: "Import",
     journeyHint: "Workflow",
     journeyList: [
       "Configure settings and choose teams",

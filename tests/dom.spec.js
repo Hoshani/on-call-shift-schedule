@@ -87,7 +87,6 @@ suite('dom helpers', () => {
             'topbar-eyebrow',
             'topbar-caption',
             'config-subtitle',
-            'markdown-format-label',
             'teams-subtitle',
             'import-subtitle',
             'generate-subtitle',
@@ -95,7 +94,11 @@ suite('dom helpers', () => {
             'guidance-title',
             'guidance-subtitle',
             'footer-note',
-            'clear-import'
+            'clear-import',
+            'tab-schedule',
+            'tab-settings',
+            'tab-teams',
+            'tab-import'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           const labelTeam = new ElementStub('label', document);

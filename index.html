@@ -46,8 +46,60 @@
         <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
       </div>
 
-      <div class="zen-columns">
-        <div class="zen-column">
+      <nav class="zen-tabs" role="tablist">
+        <button type="button" class="zen-tab is-active" data-tab-target="schedule" id="tab-schedule">لوحة التوليد</button>
+        <button type="button" class="zen-tab" data-tab-target="settings" id="tab-settings">الإعدادات</button>
+        <button type="button" class="zen-tab" data-tab-target="teams" id="tab-teams">الفرق</button>
+        <button type="button" class="zen-tab" data-tab-target="import" id="tab-import">الاستيراد</button>
+      </nav>
+
+      <div class="zen-tab-panels">
+        <div class="zen-tab-panel is-active" data-tab-panel="schedule">
+          <section aria-labelledby="generate-title" class="zen-panel">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="generate-title">التوليد والمراجعة</h2>
+              <p class="zen-panel__subtitle" id="generate-subtitle">ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة الماركداون مباشرة مع فريقك.</p>
+            </div>
+
+            <div class="zen-panel__actions">
+              <button type="button" id="generateBtn" class="btn btn-primary">توليد الجدول</button>
+              <button type="button" id="copyBtn" class="btn btn-outline">نسخ الماركداون</button>
+            </div>
+
+            <div class="zen-panel__body">
+              <div class="table-wrapper overflow-x-auto">
+                <div id="scheduleContainer" class="overflow-x-auto"></div>
+              </div>
+            </div>
+
+            <div class="zen-panel__footer">
+              <div class="markdown-heading" id="markdown-heading-wrap">
+                <span id="markdown-heading">مخرجات الماركداون</span>
+                <label class="markdown-toggle">
+                  <input type="checkbox" id="includeTeamNames" class="checkbox" />
+                  <span id="includeTeamNamesLabel">إظهار اسم الفريق في الماركداون</span>
+                </label>
+              </div>
+              <div class="markdown-preview">
+                <textarea id="markdownOut" rows="12" class="textarea" disabled placeholder="سيتم توليد نص الماركداون هنا تلقائيًا"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="zen-panel" aria-label="إرشادات جودة المناوبة">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="guidance-title">إرشادات سريعة</h2>
+              <p class="zen-panel__subtitle" id="guidance-subtitle">حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.</p>
+            </div>
+            <ul class="zen-checklist" id="guidance-list">
+              <li data-i18n-list="guidance" data-index="0">راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.</li>
+              <li data-i18n-list="guidance" data-index="1">استخدم خيار الماركداون لتوثيق التغييرات ومن ثم أرشفتها.</li>
+              <li data-i18n-list="guidance" data-index="2">نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="zen-tab-panel" data-tab-panel="settings">
           <section aria-labelledby="config-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="config-title">الإعدادات</h2>
@@ -77,17 +129,11 @@
                 <label for="startDate" class="label">تاريخ بداية الجدول</label>
                 <input id="startDate" type="date" class="input" />
               </div>
-
-              <div class="form-field">
-                <label class="label" for="includeTeamNames" id="markdown-format-label">التنسيق في الماركداون</label>
-                <label class="control-inline">
-                  <input type="checkbox" id="includeTeamNames" class="checkbox" />
-                  <span id="includeTeamNamesLabel">إظهار اسم الفريق في الماركداون</span>
-                </label>
-              </div>
             </div>
           </section>
+        </div>
 
+        <div class="zen-tab-panel" data-tab-panel="teams">
           <section aria-labelledby="teams-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="teams-title">الفرق والأعضاء</h2>
@@ -95,11 +141,13 @@
             </div>
             <div id="teamsContainer" class="stack-lg"></div>
           </section>
+        </div>
 
+        <div class="zen-tab-panel" data-tab-panel="import">
           <section aria-labelledby="import-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="import-title">استيراد جدول سابق</h2>
-              <p class="zen-panel__subtitle" id="import-subtitle">ألصق Markdown صادرًا من الأداة سابقًا لإعادة البناء والتعديل عليه.</p>
+              <p class="zen-panel__subtitle" id="import-subtitle">ألصق مخرجات الماركداون الصادرة من الأداة سابقًا لإعادة البناء والتعديل عليها.</p>
             </div>
             <div class="form-grid">
               <div class="form-field">
@@ -113,50 +161,7 @@
             </div>
           </section>
         </div>
-
-        <div class="zen-column">
-          <section aria-labelledby="generate-title" class="zen-panel">
-            <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="generate-title">التوليد والمراجعة</h2>
-              <p class="zen-panel__subtitle" id="generate-subtitle">ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة Markdown مباشرة مع فريقك.</p>
-            </div>
-
-            <div class="zen-panel__actions">
-              <button type="button" id="generateBtn" class="btn btn-primary">توليد الجدول</button>
-              <button type="button" id="copyBtn" class="btn btn-outline">نسخ Markdown</button>
-            </div>
-
-            <div class="zen-panel__body">
-              <div class="table-wrapper overflow-x-auto">
-                <div id="scheduleContainer" class="overflow-x-auto"></div>
-              </div>
-            </div>
-
-            <div class="zen-panel__footer">
-              <div class="control-inline markdown-heading" id="markdown-heading-wrap">
-                <span id="markdown-heading">مخرجات الماركداون</span>
-              </div>
-              <div class="markdown-preview">
-                <textarea id="markdownOut" rows="12" class="textarea" disabled placeholder="سيتم توليد نص الماركداون هنا تلقائيًا"></textarea>
-              </div>
-            </div>
-          </section>
-
-          <section class="zen-panel" aria-label="إرشادات جودة المناوبة">
-            <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="guidance-title">إرشادات سريعة</h2>
-              <p class="zen-panel__subtitle" id="guidance-subtitle">حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.</p>
-            </div>
-            <ul class="zen-checklist" id="guidance-list">
-              <li data-i18n-list="guidance" data-index="0">راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.</li>
-              <li data-i18n-list="guidance" data-index="1">استخدم خيار الماركداون لتوثيق التغييرات ومن ثم أرشفتها.</li>
-              <li data-i18n-list="guidance" data-index="2">نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة.</li>
-            </ul>
-          </section>
-        </div>
-      </div>
-
-      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة.</footer>
+      </div>      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة.</footer>
     </main>
   </div>
 

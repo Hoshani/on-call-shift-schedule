@@ -9,7 +9,8 @@ class ElementStub {
     this._innerHTML = '';
     this._textContent = '';
     this.value = '';
-    this.className = '';
+    this._classSet = new Set();
+    this._className = '';
     this.id = '';
     this.placeholder = '';
     this.type = '';
@@ -83,6 +84,51 @@ class ElementStub {
 
   get outerHTML() {
     return `<${this.tagName}>${this.textContent}</${this.tagName}>`;
+  }
+
+  set className(value) {
+    const v = value == null ? '' : String(value);
+    this._className = v;
+    this._classSet = new Set(v.split(/\s+/).filter(Boolean));
+  }
+
+  get className() {
+    if (!this._classSet || this._classSet.size === 0) return '';
+    return Array.from(this._classSet).join(' ');
+  }
+
+  get classList() {
+    const self = this;
+    if (!this._classSet) this._classSet = new Set();
+    return {
+      add(...tokens) {
+        tokens.forEach((t) => {
+          if (t) self._classSet.add(String(t));
+        });
+        self._className = Array.from(self._classSet).join(' ');
+      },
+      remove(...tokens) {
+        tokens.forEach((t) => self._classSet.delete(String(t)));
+        self._className = Array.from(self._classSet).join(' ');
+      },
+      toggle(token, force) {
+        const value = String(token);
+        let shouldAdd;
+        if (force === true) shouldAdd = true;
+        else if (force === false) shouldAdd = false;
+        else shouldAdd = !self._classSet.has(value);
+        if (shouldAdd) {
+          self._classSet.add(value);
+        } else {
+          self._classSet.delete(value);
+        }
+        self._className = Array.from(self._classSet).join(' ');
+        return shouldAdd;
+      },
+      contains(token) {
+        return self._classSet.has(String(token));
+      }
+    };
   }
 }
 

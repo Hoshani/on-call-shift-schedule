@@ -24,6 +24,7 @@ test.describe('On-Call Shift Schedule', () => {
     await page.goto(APP_URL);
     await page.selectOption('#langSelect', 'en');
 
+    await page.click('#tab-teams');
     await page.fill('#teamName_0', 'Team Alpha');
     await page.fill('#teamName_1', 'Team Beta');
 
@@ -35,10 +36,12 @@ test.describe('On-Call Shift Schedule', () => {
     await page.fill('#memberInp_1', 'Bob');
     await page.press('#memberInp_1', 'Enter');
 
+    await page.click('#tab-settings');
     await page.fill('#periodCount', '2');
     await page.fill('#shiftDays', '7');
     await page.fill('#startDate', SAMPLE_START);
 
+    await page.click('#tab-schedule');
     await page.getByRole('button', { name: 'Generate Schedule' }).click();
 
     const rows = page.locator('#scheduleContainer tbody tr');

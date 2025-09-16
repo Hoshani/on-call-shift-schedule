@@ -25,6 +25,31 @@ window.addEventListener('DOMContentLoaded', () => {
     renderTeamsForm();
   });
 
+  const tabButtons = Array.from(document.querySelectorAll('.zen-tab'));
+  const tabPanels = Array.from(document.querySelectorAll('.zen-tab-panel'));
+
+  const activateTab = (target) => {
+    const next = target || 'schedule';
+    state.activeTab = next;
+    tabButtons.forEach((btn) => {
+      const isActive = btn.getAttribute('data-tab-target') === next;
+      btn.classList.toggle('is-active', isActive);
+    });
+    tabPanels.forEach((panel) => {
+      const isActive = panel.getAttribute('data-tab-panel') === next;
+      panel.classList.toggle('is-active', isActive);
+    });
+  };
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab-target');
+      if (target) activateTab(target);
+    });
+  });
+
+  activateTab(state.activeTab || 'schedule');
+
   document.getElementById('generateBtn').addEventListener('click', () => {
     generateSchedule();
     rebuildScheduleTable();

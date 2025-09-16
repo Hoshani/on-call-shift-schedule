@@ -170,6 +170,57 @@ button, input, textarea, select {
   position: relative;
 }
 
+.zen-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: var(--zen-surface-0);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  padding: 0.6rem;
+}
+
+.zen-tab {
+  flex: 1;
+  min-width: 150px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.75rem;
+  color: rgba(226, 232, 240, 0.78);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.zen-tab:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.zen-tab.is-active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.18));
+  border-color: rgba(56, 189, 248, 0.6);
+  color: var(--zen-text-strong);
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.25);
+}
+
+.zen-tab-panels {
+  display: grid;
+  gap: 2rem;
+}
+
+.zen-tab-panel {
+  display: none;
+  gap: 1.75rem;
+}
+
+.zen-tab-panel.is-active {
+  display: grid;
+}
+
 .zen-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -414,6 +465,24 @@ select.input:focus {
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: rgba(148, 163, 184, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.markdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(203, 213, 225, 0.85);
+  cursor: pointer;
+}
+
+.markdown-toggle .checkbox {
+  flex-shrink: 0;
 }
 
 .markdown-preview {
@@ -527,6 +596,16 @@ select.input:focus {
   .zen-lang,
   .zen-panel {
     border-radius: 0.9rem;
+  }
+
+  .zen-tabs {
+    overflow-x: auto;
+    padding: 0.5rem;
+  }
+
+  .zen-tab {
+    flex: 0 0 auto;
+    min-width: 140px;
   }
 }
 

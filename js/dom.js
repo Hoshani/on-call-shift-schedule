@@ -251,8 +251,6 @@ function translateStatic() {
   if (generateTitleEl) generateTitleEl.textContent = t.generate;
   const configSubtitleEl = document.getElementById('config-subtitle');
   if (configSubtitleEl) configSubtitleEl.textContent = t.configSubtitle;
-  const markdownFormatLabelEl = document.getElementById('markdown-format-label');
-  if (markdownFormatLabelEl) markdownFormatLabelEl.textContent = t.markdownFormatLabel;
   const teamsSubtitleEl = document.getElementById('teams-subtitle');
   if (teamsSubtitleEl) teamsSubtitleEl.textContent = t.teamsSubtitle;
   const importSubtitleEl = document.getElementById('import-subtitle');
@@ -265,6 +263,15 @@ function translateStatic() {
   if (guidanceTitleEl) guidanceTitleEl.textContent = t.guidanceTitle;
   const guidanceSubtitleEl = document.getElementById('guidance-subtitle');
   if (guidanceSubtitleEl) guidanceSubtitleEl.textContent = t.guidanceSubtitle;
+
+  const tabScheduleEl = document.getElementById('tab-schedule');
+  if (tabScheduleEl) tabScheduleEl.textContent = t.tabSchedule;
+  const tabSettingsEl = document.getElementById('tab-settings');
+  if (tabSettingsEl) tabSettingsEl.textContent = t.tabSettings;
+  const tabTeamsEl = document.getElementById('tab-teams');
+  if (tabTeamsEl) tabTeamsEl.textContent = t.tabTeams;
+  const tabImportEl = document.getElementById('tab-import');
+  if (tabImportEl) tabImportEl.textContent = t.tabImport;
 
   document.querySelectorAll('[data-i18n-list="guidance"]').forEach((el) => {
     const idx = parseInt(el.getAttribute('data-index') || '0', 10);
