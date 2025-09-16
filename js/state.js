@@ -16,6 +16,8 @@ const state = {
   currentLang: detectInitialLanguage(),
   teams: [],        // [{ name, members: [] }]
   scheduleData: [], // [{ start, end, assignments: { [teamName]: member } }]
-  activeTab: 'schedule',
-  theme: 'dark'
+  activeTab: 'generate',
+  theme: 'dark',
+  savedSchedules: [],
+  helpStep: 0
 };

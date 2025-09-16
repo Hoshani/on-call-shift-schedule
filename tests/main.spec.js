@@ -28,7 +28,22 @@ suite('main bootstrap', () => {
             'markdownIn',
             'lang-btn-ar',
             'lang-btn-en',
-            'themeToggle'
+            'themeToggle',
+            'resetAll',
+            'resetModal',
+            'resetCancel',
+            'resetCancelX',
+            'resetConfirm',
+            'helpButton',
+            'helpOverlay',
+            'helpClose',
+            'helpPrev',
+            'helpNext',
+            'helpTitle',
+            'helpBody',
+            'savedSchedulesTitle',
+            'savedSchedulesList',
+            'refreshSaved'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           // inputs need default types/values

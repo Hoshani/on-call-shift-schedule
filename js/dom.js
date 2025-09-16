@@ -238,6 +238,15 @@ function translateStatic() {
   const tabImportEl = document.getElementById('tab-import');
   if (tabImportEl) tabImportEl.textContent = t.tabImport;
 
+  const savedTitleEl = document.getElementById('savedSchedulesTitle');
+  if (savedTitleEl) savedTitleEl.textContent = t.savedSchedulesTitle;
+  const refreshSavedEl = document.getElementById('refreshSaved');
+  if (refreshSavedEl) {
+    refreshSavedEl.textContent = '↻';
+    refreshSavedEl.setAttribute('aria-label', t.refreshSaved);
+    refreshSavedEl.setAttribute('title', t.refreshSaved);
+  }
+
   document.querySelectorAll('[data-lang-button]').forEach((btn) => {
     const lang = btn.getAttribute('data-lang');
     if (lang === 'ar') {
@@ -264,6 +273,34 @@ function translateStatic() {
     themeToggle.setAttribute('title', nextLabel);
     themeToggle.setAttribute('aria-pressed', state.theme === 'dark' ? 'true' : 'false');
   }
+
+  const helpButton = document.getElementById('helpButton');
+  if (helpButton) {
+    helpButton.setAttribute('aria-label', t.helpButtonLabel);
+    helpButton.setAttribute('title', t.helpButtonLabel);
+  }
+  const helpTitle = document.getElementById('helpTitle');
+  if (helpTitle) helpTitle.textContent = t.helpTitle;
+  const helpBody = document.getElementById('helpBody');
+  if (helpBody) helpBody.textContent = t.helpSteps?.[state.helpStep ?? 0] || '';
+  const helpPrev = document.getElementById('helpPrev');
+  if (helpPrev) helpPrev.textContent = t.helpPrev;
+  const helpNext = document.getElementById('helpNext');
+  if (helpNext) helpNext.textContent = t.helpNext;
+  const helpClose = document.getElementById('helpClose');
+  if (helpClose) helpClose.setAttribute('aria-label', t.helpClose);
+  const resetBtn = document.getElementById('resetAll');
+  if (resetBtn) resetBtn.textContent = t.resetButton;
+  const resetTitle = document.getElementById('resetTitle');
+  if (resetTitle) resetTitle.textContent = t.resetTitle;
+  const resetMessage = document.getElementById('resetMessage');
+  if (resetMessage) resetMessage.textContent = t.resetMessage;
+  const resetCancel = document.getElementById('resetCancel');
+  if (resetCancel) resetCancel.textContent = t.resetCancel;
+  const resetCancelX = document.getElementById('resetCancelX');
+  if (resetCancelX) resetCancelX.setAttribute('aria-label', t.resetCancel);
+  const resetConfirm = document.getElementById('resetConfirm');
+  if (resetConfirm) resetConfirm.textContent = t.resetConfirm;
 
   const labelTeamCount = document.querySelector('label[for="teamCount"]');
   if (labelTeamCount) labelTeamCount.textContent = t.teamCount;

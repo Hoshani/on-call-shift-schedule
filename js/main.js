@@ -1,13 +1,15 @@
 
 window.addEventListener('DOMContentLoaded', () => {
+  const prefs = loadPreferences();
+  if (prefs.theme) state.theme = prefs.theme;
+  if (prefs.lang) state.currentLang = prefs.lang;
+  document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+
   // تهيئة عدد الفرق
   const teamCountEl = document.getElementById('teamCount');
   const n = parseInt(teamCountEl && teamCountEl.value, 10) || 2;
   initTeams(n);
   renderTeamsForm();
-
-  if (!state.theme) state.theme = 'dark';
-  document.documentElement.setAttribute('data-theme', state.theme);
 
   // التاريخ الافتراضي = الأحد من نفس أسبوع اليوم
   const startDateEl = document.getElementById('startDate');
@@ -32,7 +34,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const tabPanels = Array.from(document.querySelectorAll('.zen-tab-panel'));
 
   const activateTab = (target) => {
-    const next = target || 'schedule';
+    const next = target || 'generate';
     state.activeTab = next;
     tabButtons.forEach((btn) => {
       const isActive = btn.getAttribute('data-tab-target') === next;
@@ -51,7 +53,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  activateTab(state.activeTab || 'schedule');
+  activateTab(state.activeTab || 'generate');
 
   const langButtons = Array.from(document.querySelectorAll('[data-lang-button]'));
   langButtons.forEach((btn) => {
@@ -63,12 +65,17 @@ window.addEventListener('DOMContentLoaded', () => {
       if (state.scheduleData.length) rebuildScheduleTable();
       buildMarkdown();
       translateStatic();
+      state.helpStep = 0;
+      setHelpStep(0);
+      renderSavedSchedules();
+      savePreferences({ lang: state.currentLang });
     });
   });
 
   document.getElementById('generateBtn').addEventListener('click', () => {
     generateSchedule();
     rebuildScheduleTable();
+    persistCurrentSchedule('generate');
   });
 
   document.getElementById('copyBtn').addEventListener('click', () => {
@@ -103,15 +110,313 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const savedList = document.getElementById('savedSchedulesList');
+  if (savedList) {
+    savedList.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!target || typeof target.getAttribute !== 'function') return;
+      const action = target.getAttribute('data-action');
+      if (!action) return;
+      let card = target;
+      while (card && typeof card.getAttribute === 'function' && !card.getAttribute('data-id')) {
+        card = card.parentNode;
+      }
+      if (!card || typeof card.getAttribute !== 'function') return;
+      const id = card.getAttribute('data-id');
+      if (!id) return;
+      if (action === 'load') {
+        loadScheduleEntry(id);
+      } else if (action === 'delete') {
+        deleteScheduleEntry(id);
+      }
+    });
+  }
+
+  const refreshSavedBtn = document.getElementById('refreshSaved');
+  if (refreshSavedBtn) {
+    refreshSavedBtn.addEventListener('click', () => loadSavedSchedulesIntoState());
+  }
+
+  const helpButton = document.getElementById('helpButton');
+  const helpClose = document.getElementById('helpClose');
+  const helpPrev = document.getElementById('helpPrev');
+  const helpNext = document.getElementById('helpNext');
+  const helpOverlay = document.getElementById('helpOverlay');
+  if (helpButton) helpButton.addEventListener('click', openHelp);
+  if (helpClose) helpClose.addEventListener('click', closeHelp);
+  if (helpOverlay) {
+    helpOverlay.addEventListener('click', (event) => {
+      if (event.target === helpOverlay) closeHelp();
+    });
+  }
+  if (helpPrev) helpPrev.addEventListener('click', () => setHelpStep((state.helpStep || 0) - 1));
+  if (helpNext) {
+    helpNext.addEventListener('click', () => {
+      const steps = i18n[state.currentLang].helpSteps || [];
+      const max = Math.max(0, steps.length - 1);
+      if ((state.helpStep || 0) >= max) {
+        closeHelp();
+      } else {
+        setHelpStep((state.helpStep || 0) + 1);
+      }
+    });
+  }
+
+  const resetModal = document.getElementById('resetModal');
+  const resetAll = document.getElementById('resetAll');
+  const resetCancel = document.getElementById('resetCancel');
+  const resetCancelX = document.getElementById('resetCancelX');
+  const resetConfirm = document.getElementById('resetConfirm');
+  const hideResetModal = () => { if (resetModal) resetModal.hidden = true; };
+  if (resetAll && resetModal) {
+    resetAll.addEventListener('click', () => {
+      resetModal.hidden = false;
+    });
+  }
+  [resetCancel, resetCancelX].forEach((btn) => {
+    if (btn) btn.addEventListener('click', hideResetModal);
+  });
+  if (resetConfirm) {
+    resetConfirm.addEventListener('click', () => {
+      hideResetModal();
+      clearAllData();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeHelp();
+      hideResetModal();
+    }
+  });
+
+  loadSavedSchedulesIntoState();
+  window.handleSchedulePersist = (reason) => persistCurrentSchedule(reason);
+
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
       translateStatic();
+      savePreferences({ theme: state.theme });
     });
   }
 
   // ترجمة
   translateStatic();
+  renderSavedSchedules();
+  setHelpStep(state.helpStep || 0);
 });
+const STORAGE_KEYS = {
+  prefs: 'oncall_prefs_v1',
+  schedules: 'oncall_schedules_v1'
+};
+
+function readFromStorage(key, fallback) {
+  try {
+    if (typeof localStorage === 'undefined') return fallback;
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw);
+  } catch (err) {
+    return fallback;
+  }
+}
+
+function writeToStorage(key, value) {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (err) {
+    /* ignore */
+  }
+}
+
+function loadPreferences() {
+  return readFromStorage(STORAGE_KEYS.prefs, {});
+}
+
+function savePreferences(partial) {
+  const current = loadPreferences();
+  const next = { ...current, ...partial };
+  writeToStorage(STORAGE_KEYS.prefs, next);
+}
+
+function loadSavedSchedules() {
+  return readFromStorage(STORAGE_KEYS.schedules, []);
+}
+
+function saveSchedules(list) {
+  writeToStorage(STORAGE_KEYS.schedules, list);
+}
+
+function deepClone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function formatSavedLabel(startDate) {
+  const t = i18n[state.currentLang];
+  const prefix = t?.savedScheduleLabelPrefix || 'Schedule';
+  const base = startDate || formatDate(new Date());
+  return `${prefix} ${base}`;
+}
+
+function renderSavedSchedules() {
+  const listEl = document.getElementById('savedSchedulesList');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  const schedules = state.savedSchedules || [];
+  const t = i18n[state.currentLang];
+  if (!schedules.length) {
+    const empty = document.createElement('div');
+    empty.className = 'saved-schedules__empty';
+    empty.textContent = t.savedSchedulesEmpty;
+    listEl.appendChild(empty);
+    return;
+  }
+  schedules.forEach((item) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'saved-schedule';
+    wrapper.setAttribute('data-id', item.id);
+
+    const info = document.createElement('div');
+    info.className = 'saved-schedule__info';
+    const title = document.createElement('p');
+    title.className = 'saved-schedule__title';
+    title.textContent = item.label;
+    const meta = document.createElement('span');
+    meta.className = 'saved-schedule__meta';
+    const created = formatDate(new Date(item.createdAt));
+    meta.textContent = `${t.savedScheduleCreated}: ${created}`;
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    const actions = document.createElement('div');
+    actions.className = 'saved-schedule__actions';
+    const loadBtn = document.createElement('button');
+    loadBtn.type = 'button';
+    loadBtn.className = 'btn btn-outline btn-sm';
+    loadBtn.textContent = t.savedLoad;
+    loadBtn.setAttribute('data-action', 'load');
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'btn btn-ghost btn-sm';
+    deleteBtn.textContent = t.savedDelete;
+    deleteBtn.setAttribute('data-action', 'delete');
+    actions.appendChild(loadBtn);
+    actions.appendChild(deleteBtn);
+
+    wrapper.appendChild(info);
+    wrapper.appendChild(actions);
+    listEl.appendChild(wrapper);
+  });
+}
+
+function persistCurrentSchedule(trigger) {
+  if (!state.scheduleData.length) return;
+  const periodCount = document.getElementById('periodCount')?.value || '0';
+  const shiftDays = document.getElementById('shiftDays')?.value || '0';
+  const startDate = document.getElementById('startDate')?.value || '';
+  const entry = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    label: formatSavedLabel(startDate),
+    createdAt: new Date().toISOString(),
+    payload: {
+      teams: deepClone(state.teams),
+      scheduleData: state.scheduleData.map((row) => ({
+        start: row.start instanceof Date ? row.start.toISOString() : row.start,
+        end: row.end instanceof Date ? row.end.toISOString() : row.end,
+        assignments: { ...row.assignments }
+      })),
+      settings: {
+        periodCount,
+        shiftDays,
+        startDate
+      }
+    }
+  };
+  state.savedSchedules = [entry, ...state.savedSchedules].slice(0, 50);
+  saveSchedules(state.savedSchedules);
+  renderSavedSchedules();
+  if (trigger === 'load' || trigger === 'delete' || trigger === 'reset') return;
+  showToast(i18n[state.currentLang].savedSaved || '', 'success');
+}
+
+function loadSavedSchedulesIntoState() {
+  state.savedSchedules = loadSavedSchedules();
+  renderSavedSchedules();
+}
+
+function loadScheduleEntry(id) {
+  const entry = state.savedSchedules.find((item) => item.id === id);
+  if (!entry) return;
+  const { teams, scheduleData, settings } = entry.payload;
+  state.teams = deepClone(teams || []);
+  state.scheduleData = (scheduleData || []).map((row) => ({
+    start: row.start ? new Date(row.start) : new Date(),
+    end: row.end ? new Date(row.end) : new Date(),
+    assignments: { ...row.assignments }
+  }));
+  if (settings) {
+    const periodEl = document.getElementById('periodCount');
+    if (periodEl) periodEl.value = settings.periodCount || '';
+    const shiftEl = document.getElementById('shiftDays');
+    if (shiftEl) shiftEl.value = settings.shiftDays || '';
+    const startEl = document.getElementById('startDate');
+    if (startEl) startEl.value = settings.startDate || '';
+  }
+  renderTeamsForm();
+  rebuildScheduleTable();
+  buildMarkdown();
+  showToast(i18n[state.currentLang].savedLoaded, 'success');
+}
+
+function deleteScheduleEntry(id) {
+  state.savedSchedules = state.savedSchedules.filter((item) => item.id !== id);
+  saveSchedules(state.savedSchedules);
+  renderSavedSchedules();
+  showToast(i18n[state.currentLang].savedDeleted, 'info');
+}
+
+function clearAllData() {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(STORAGE_KEYS.prefs);
+      localStorage.removeItem(STORAGE_KEYS.schedules);
+    }
+  } catch (err) {
+    /* ignore */
+  }
+  showToast(i18n[state.currentLang].savedReset, 'warning');
+  setTimeout(() => {
+    window.location.reload();
+  }, 500);
+}
+
+function setHelpStep(step) {
+  const steps = i18n[state.currentLang].helpSteps || [];
+  const max = Math.max(0, steps.length - 1);
+  state.helpStep = Math.min(Math.max(step, 0), max);
+  const helpPrev = document.getElementById('helpPrev');
+  if (helpPrev) helpPrev.disabled = state.helpStep === 0;
+  const helpNext = document.getElementById('helpNext');
+  if (helpNext) {
+    helpNext.textContent = state.helpStep === max ? i18n[state.currentLang].helpClose : i18n[state.currentLang].helpNext;
+  }
+  const helpBody = document.getElementById('helpBody');
+  if (helpBody) helpBody.textContent = steps[state.helpStep] || '';
+}
+
+function openHelp() {
+  const overlay = document.getElementById('helpOverlay');
+  if (!overlay) return;
+  setHelpStep(0);
+  overlay.hidden = false;
+}
+
+function closeHelp() {
+  const overlay = document.getElementById('helpOverlay');
+  if (!overlay) return;
+  overlay.hidden = true;
+}

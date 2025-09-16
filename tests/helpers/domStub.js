@@ -138,6 +138,7 @@ class DocumentStub {
     this.queryMap = new Map();
     this.documentElement = new ElementStub('html', this);
     this.body = new ElementStub('body', this);
+    this._events = {};
   }
 
   createElement(tag) {
@@ -172,6 +173,16 @@ class DocumentStub {
     const value = this.queryMap.get(selector);
     if (!value) return [];
     return Array.isArray(value) ? value : [value];
+  }
+
+  addEventListener(type, handler) {
+    if (!this._events[type]) this._events[type] = [];
+    this._events[type].push(handler);
+  }
+
+  dispatchEvent(event) {
+    const handlers = this._events[event.type] || [];
+    handlers.forEach((fn) => fn(event));
   }
 }
 

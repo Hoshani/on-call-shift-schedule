@@ -89,6 +89,9 @@ function importMarkdown() {
   renderTeamsForm();
   rebuildScheduleTable();
   buildMarkdown();
+  if (typeof window !== 'undefined' && typeof window.handleSchedulePersist === 'function') {
+    window.handleSchedulePersist('import');
+  }
 }
 
 function parseMarkdownToSchedule(md) {

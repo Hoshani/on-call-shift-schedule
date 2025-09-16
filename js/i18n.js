@@ -42,7 +42,33 @@ const i18n = {
     markdownHeading: "مخرجات الماركداون",
     markdownPlaceholder: "سيتم توليد نص الماركداون هنا تلقائيًا",
     importPlaceholder: "الصق هنا نص الماركداون الذي نسخته سابقًا",
-    footerNote: "© 2025 زن أوبس للمناوبات"
+    footerNote: "© 2025 زن أوبس للمناوبات",
+    savedSchedulesTitle: "جداول محفوظة",
+    savedScheduleLabelPrefix: "جدول",
+    savedSchedulesEmpty: "لا توجد جداول محفوظة بعد",
+    savedScheduleCreated: "تم الإنشاء",
+    savedLoad: "تحميل",
+    savedDelete: "حذف",
+    savedSaved: "تم حفظ الجدول",
+    savedLoaded: "تم تحميل الجدول المحفوظ",
+    savedDeleted: "تم حذف الجدول",
+    savedReset: "تمت إعادة ضبط البيانات",
+    refreshSaved: "تحديث",
+    helpButtonLabel: "عرض الدليل",
+    helpTitle: "دليل سريع",
+    helpSteps: [
+      "أضف أعضاء الفرق ثم ولّد الجدول لتوزيع المناوبات تلقائيًا.",
+      "عدّل التعيينات مباشرة من الجدول ثم انسخ مخرجات الماركداون.",
+      "يمكنك حفظ الجداول ومراجعتها أو استيراد جدول سابق في أي وقت."
+    ],
+    helpPrev: "السابق",
+    helpNext: "التالي",
+    helpClose: "إغلاق",
+    resetButton: "إعادة ضبط البيانات",
+    resetTitle: "تأكيد إعادة الضبط",
+    resetMessage: "سيتم حذف جميع البيانات المحفوظة وإعادة تحميل الصفحة.",
+    resetCancel: "إلغاء",
+    resetConfirm: "حذف وإعادة تحميل"
   },
   en: {
     tabGenerate: "Generate",
@@ -87,6 +113,32 @@ const i18n = {
     markdownHeading: "Markdown Output",
     markdownPlaceholder: "Markdown output appears here automatically.",
     importPlaceholder: "Paste previously copied Markdown here.",
-    footerNote: "© 2025 ZenOps Schedules"
+    footerNote: "© 2025 ZenOps Schedules",
+    savedSchedulesTitle: "Saved Schedules",
+    savedScheduleLabelPrefix: "Schedule",
+    savedSchedulesEmpty: "No schedules saved yet",
+    savedScheduleCreated: "Created",
+    savedLoad: "Load",
+    savedDelete: "Delete",
+    savedSaved: "Schedule saved",
+    savedLoaded: "Saved schedule loaded",
+    savedDeleted: "Saved schedule deleted",
+    savedReset: "Stored data cleared",
+    refreshSaved: "Refresh",
+    helpButtonLabel: "Open help",
+    helpTitle: "Quick Tour",
+    helpSteps: [
+      "Add team members, then generate the schedule for an instant rotation.",
+      "Adjust assignments directly in the grid and copy Markdown when ready.",
+      "Reuse past schedules from the saved list or import Markdown anytime."
+    ],
+    helpPrev: "Previous",
+    helpNext: "Next",
+    helpClose: "Close",
+    resetButton: "Reset stored data",
+    resetTitle: "Confirm reset",
+    resetMessage: "All locally stored data will be removed and the page will reload.",
+    resetCancel: "Cancel",
+    resetConfirm: "Delete & Reload"
   }
 };

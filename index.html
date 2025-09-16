@@ -103,6 +103,10 @@
                 <input id="startDate" type="date" class="input" />
               </div>
             </div>
+
+            <div class="zen-panel__actions">
+              <button type="button" id="resetAll" class="btn btn-red">إعادة ضبط البيانات</button>
+            </div>
           </section>
         </div>
 
@@ -121,12 +125,52 @@
                 <button type="button" class="btn btn-ghost" id="clear-import">مسح الحقل</button>
               </div>
             </div>
+
+            <section class="saved-schedules" aria-labelledby="savedSchedulesTitle">
+              <div class="saved-schedules__header">
+                <h3 id="savedSchedulesTitle">جداول محفوظة</h3>
+                <button type="button" id="refreshSaved" class="btn btn-ghost btn-sm">↻</button>
+              </div>
+              <div id="savedSchedulesList" class="saved-schedules__list"></div>
+            </section>
           </section>
         </div>
       </div>      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة.</footer>
     </main>
   </div>
 
+
+  <button type="button" id="helpButton" class="help-fab" aria-haspopup="dialog" aria-controls="helpOverlay">?</button>
+
+  <div id="helpOverlay" class="help-overlay" hidden>
+    <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-dialog__header">
+        <h2 id="helpTitle">دليل سريع</h2>
+        <button type="button" id="helpClose" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
+      </div>
+      <div class="help-dialog__body">
+        <p id="helpBody"></p>
+      </div>
+      <div class="help-dialog__actions">
+        <button type="button" id="helpPrev" class="btn btn-ghost btn-sm">السابق</button>
+        <button type="button" id="helpNext" class="btn btn-primary btn-sm">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resetModal" class="modal-overlay" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="resetTitle" aria-describedby="resetMessage">
+      <div class="modal__header">
+        <h2 id="resetTitle">تأكيد إعادة الضبط</h2>
+        <button type="button" id="resetCancelX" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
+      </div>
+      <p id="resetMessage">سيتم حذف جميع البيانات المحفوظة في المتصفح وإعادة تحميل الصفحة.</p>
+      <div class="modal__actions">
+        <button type="button" id="resetCancel" class="btn btn-ghost">إلغاء</button>
+        <button type="button" id="resetConfirm" class="btn btn-red">حذف وإعادة تحميل</button>
+      </div>
+    </div>
+  </div>
 
   <script type="text/javascript" src="./js/i18n.js"></script>
   <script type="text/javascript" src="./js/dom.js"></script>

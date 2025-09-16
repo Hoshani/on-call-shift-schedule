@@ -85,7 +85,12 @@ suite('dom helpers', () => {
             'clear-import',
             'tab-generate',
             'tab-settings',
-            'tab-import'
+            'tab-import',
+            'savedSchedulesTitle',
+            'helpTitle',
+            'helpBody',
+            'resetTitle',
+            'resetMessage'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           const labelTeam = new ElementStub('label', document);
