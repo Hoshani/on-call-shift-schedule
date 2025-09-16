@@ -124,5 +124,10 @@ suite('main bootstrap', () => {
     expect(themeToggle.eventListeners.click.length).toBe(1);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+
+    const helpOverlay = document.getElementById('helpOverlay');
+    expect(helpOverlay.hidden).toBe(true);
+    const resetModal = document.getElementById('resetModal');
+    expect(resetModal.hidden).toBe(true);
   });
 });

@@ -142,6 +142,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const helpPrev = document.getElementById('helpPrev');
   const helpNext = document.getElementById('helpNext');
   const helpOverlay = document.getElementById('helpOverlay');
+  if (helpOverlay) helpOverlay.hidden = true;
   if (helpButton) helpButton.addEventListener('click', openHelp);
   if (helpClose) helpClose.addEventListener('click', closeHelp);
   if (helpOverlay) {

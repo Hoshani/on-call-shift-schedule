@@ -19,6 +19,7 @@ class ElementStub {
     this.rows = 0;
     this.dataset = {};
     this.focused = false;
+    this.hidden = false;
   }
 
   appendChild(child) {
