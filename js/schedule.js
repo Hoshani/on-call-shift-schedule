@@ -20,16 +20,20 @@ function generateSchedule() {
   const startDateStr = document.getElementById('startDate').value;
 
   if (!Number.isInteger(periodCount) || periodCount < 1) {
-    alert(state.currentLang === "ar" ? "عدد الفترات غير صالح" : "Invalid period count"); return;
+    showToast(state.currentLang === 'ar' ? "عدد الفترات غير صالح" : 'Invalid period count', 'error');
+    return;
   }
   if (!Number.isInteger(shiftDays) || shiftDays < 1) {
-    alert(state.currentLang === "ar" ? "مدة المناوبة غير صالحة" : "Invalid shift length"); return;
+    showToast(state.currentLang === 'ar' ? "مدة المناوبة غير صالحة" : 'Invalid shift length', 'error');
+    return;
   }
   if (!startDateStr) {
-    alert(state.currentLang === "ar" ? "اختر تاريخ البداية" : "Select a start date"); return;
+    showToast(state.currentLang === 'ar' ? "اختر تاريخ البداية" : 'Select a start date', 'error');
+    return;
   }
   if (state.teams.some(t => t.members.length === 0)) {
-    alert(state.currentLang === "ar" ? "أضف أعضاء لكل فريق" : "Add members to each team first"); return;
+    showToast(state.currentLang === 'ar' ? "أضف أعضاء لكل فريق" : 'Add members to each team first', 'warning');
+    return;
   }
 
   state.scheduleData = [];

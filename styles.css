@@ -560,6 +560,82 @@ html[dir="rtl"] .lang-select-wrap {
   direction: rtl;
 }
 
+.zen-toast-stack {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+html[dir="rtl"] .zen-toast-stack {
+  right: auto;
+  left: 1.5rem;
+}
+
+.zen-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: min(320px, 90vw);
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--zen-text-strong);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.zen-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.zen-toast--leaving {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.zen-toast--info {
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.zen-toast--success {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(22, 101, 52, 0.88);
+}
+
+.zen-toast--warning {
+  border-color: rgba(250, 204, 21, 0.45);
+  background: rgba(120, 53, 15, 0.9);
+}
+
+.zen-toast--error {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(127, 29, 29, 0.9);
+}
+
+.zen-toast__close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.zen-toast__close:focus {
+  outline: none;
+}
+
 /* Print overrides */
 @media print {
   .zen-body {

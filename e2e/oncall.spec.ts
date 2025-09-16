@@ -21,8 +21,6 @@ const hasLatin = (text: string) => /[A-Za-z]/.test(text);
 
 test.describe('On-Call Shift Schedule', () => {
   test('generates schedule, toggles markdown output, and re-imports blanks', async ({ page }) => {
-    page.on('dialog', (dialog) => dialog.accept());
-
     await page.goto(APP_URL);
     await page.selectOption('#langSelect', 'en');
 

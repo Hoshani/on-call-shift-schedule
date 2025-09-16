@@ -17,13 +17,16 @@ function createBaseContext({ withDom = false, alertFn } = {}) {
     }
   };
 
+  const noop = alertFn || (() => {});
+
   const context = {
     console,
     Date,
     Math,
     setTimeout,
     clearTimeout,
-    alert: alertFn || (() => {}),
+    alert: noop,
+    showToast: noop,
     navigator: {
       clipboard: {
         writeText: () => Promise.resolve()

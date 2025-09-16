@@ -33,12 +33,12 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('copyBtn').addEventListener('click', () => {
     const txt = document.getElementById('markdownOut').value || '';
     if (!txt) {
-      alert(state.currentLang === "ar" ? 'لا يوجد نص لنسخه' : 'No text to copy');
+      showToast(state.currentLang === 'ar' ? 'لا يوجد نص لنسخه' : 'No text to copy', 'warning');
       return;
     }
     navigator.clipboard.writeText(txt)
-      .then(() => alert(state.currentLang === "ar" ? 'تم النسخ' : 'Copied'))
-      .catch(() => alert(state.currentLang === "ar" ? 'تعذر النسخ' : 'Copy failed'));
+      .then(() => showToast(state.currentLang === 'ar' ? 'تم النسخ' : 'Copied', 'success'))
+      .catch(() => showToast(state.currentLang === 'ar' ? 'تعذر النسخ' : 'Copy failed', 'error'));
   });
 
   // تبديل اللغة

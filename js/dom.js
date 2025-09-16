@@ -69,7 +69,7 @@ function renderTeamsForm(focusId) {
       const name = (memberInp.value || '').trim();
       if (!name) return;
       if (memberExistsInTeam(tIndex, name)) {
-        alert(state.currentLang === "ar" ? "هذا العضو موجود بالفعل في نفس الفريق." : "Member already exists in this team.");
+        showToast(state.currentLang === "ar" ? "هذا العضو موجود بالفعل في نفس الفريق." : "Member already exists in this team.", 'warning');
         return;
       }
       state.teams[tIndex].members.push(name);

@@ -3,13 +3,13 @@ function importMarkdown() {
   const t = i18n[state.currentLang];
   const md = (document.getElementById('markdownIn').value || '').trim();
   if (!md) {
-    alert(state.currentLang === "ar" ? "الرجاء لصق Markdown أولاً" : "Please paste Markdown first");
+    showToast(state.currentLang === 'ar' ? "الرجاء لصق الماركداون أولاً" : 'Please paste Markdown first', 'warning');
     return;
   }
 
   const parsed = parseMarkdownToSchedule(md);
   if (!parsed || !parsed.periods || parsed.periods.length === 0) {
-    alert(t.parseError);
+    showToast(t.parseError, 'error');
     return;
   }
 
@@ -47,7 +47,7 @@ function importMarkdown() {
     }));
   } else {
     if (state.teams.length === 0) {
-      alert(state.currentLang === "ar" ? "الرجاء ضبط عدد الفرق قبل الاستيراد" : "Please set team count before import");
+      showToast(state.currentLang === 'ar' ? "الرجاء ضبط عدد الفرق قبل الاستيراد" : 'Please set team count before import', 'warning');
       return;
     }
     const colMembers = Array.from({ length: state.teams.length }, () => new Set());
@@ -81,8 +81,8 @@ function importMarkdown() {
     }
     const shiftDaysEl = document.getElementById('shiftDays');
     if (shiftDaysEl) shiftDaysEl.value = String(firstLen);
-    if (!allSame) alert(i18n[state.currentLang].importShiftInconsistent);
-    alert(i18n[state.currentLang].importSetInputs);
+    if (!allSame) showToast(i18n[state.currentLang].importShiftInconsistent, 'warning');
+    showToast(i18n[state.currentLang].importSetInputs, 'success');
   }
 
   // 4) إعادة الرسم
