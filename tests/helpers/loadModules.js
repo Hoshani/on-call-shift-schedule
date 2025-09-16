@@ -36,6 +36,25 @@ function createBaseContext({ withDom = false, alertFn } = {}) {
     window
   };
 
+  const storage = new Map();
+  const localStorage = {
+    getItem(key) {
+      return storage.has(key) ? storage.get(key) : null;
+    },
+    setItem(key, value) {
+      storage.set(key, String(value));
+    },
+    removeItem(key) {
+      storage.delete(key);
+    },
+    clear() {
+      storage.clear();
+    }
+  };
+
+  context.localStorage = localStorage;
+  context.window.localStorage = localStorage;
+
   if (document) context.document = document;
 
   vm.createContext(context);
