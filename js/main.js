@@ -59,6 +59,13 @@ window.addEventListener('DOMContentLoaded', () => {
     importBtn.addEventListener('click', importMarkdown);
   }
 
+  const includeTeamsCheckbox = document.getElementById('includeTeamNames');
+  if (includeTeamsCheckbox) {
+    includeTeamsCheckbox.addEventListener('change', () => {
+      buildMarkdown();
+    });
+  }
+
   // ترجمة
   translateStatic();
 });

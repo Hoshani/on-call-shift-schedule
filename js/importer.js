@@ -92,9 +92,9 @@ function importMarkdown() {
 }
 
 function parseMarkdownToSchedule(md) {
-  const lines = md.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const lines = md.split(/\r?\n/).map(s => s.trimEnd());
   const periodHeaderRE = /^\*(\d{4}\/\d{2}\/\d{2})\s*-\s*(\d{4}\/\d{2}\/\d{2})\*\s*$/;
-  const assignmentRE = /^-\s*(.+?)(?:\s*\((.+)\))?$/;
+  const assignmentRE = /^-\s*(.*?)(?:\s*\((.+)\))?$/;
 
   const periods = [];
   let current = null;
@@ -102,7 +102,10 @@ function parseMarkdownToSchedule(md) {
   const teamMembersMap = new Map();
   let collectingOrdered = false;
 
-  for (const line of lines) {
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
     const mPeriod = line.match(periodHeaderRE);
     if (mPeriod) {
       if (current) periods.push(current);
