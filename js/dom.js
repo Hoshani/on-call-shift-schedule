@@ -297,6 +297,11 @@ function translateStatic() {
   const clearBtn = document.getElementById('clear-import');
   if (clearBtn) clearBtn.textContent = t.importClear;
 
+  const markdownOutEl = document.getElementById('markdownOut');
+  if (markdownOutEl) markdownOutEl.setAttribute('placeholder', t.markdownPlaceholder);
+  const markdownInEl = document.getElementById('markdownIn');
+  if (markdownInEl) markdownInEl.setAttribute('placeholder', t.importPlaceholder);
+
   const footerEl = document.getElementById('footer-note');
   if (footerEl) footerEl.textContent = t.footerNote;
 }

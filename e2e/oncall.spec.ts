@@ -8,6 +8,17 @@ async function getMarkdown(page) {
   return page.locator('#markdownOut').evaluate((el: HTMLTextAreaElement) => el.value);
 }
 
+async function getBodySansLanguageSelect(page) {
+  const [bodyText, optionTexts] = await Promise.all([
+    page.evaluate(() => document.body.innerText),
+    page.evaluate(() => Array.from(document.querySelectorAll('#langSelect option')).map((opt) => opt.textContent || ''))
+  ]);
+  return optionTexts.reduce((acc, option) => (option ? acc.split(option).join('') : acc), bodyText);
+}
+
+const hasArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
+const hasLatin = (text: string) => /[A-Za-z]/.test(text);
+
 test.describe('On-Call Shift Schedule', () => {
   test('generates schedule, toggles markdown output, and re-imports blanks', async ({ page }) => {
     page.on('dialog', (dialog) => dialog.accept());
@@ -60,5 +71,16 @@ test.describe('On-Call Shift Schedule', () => {
     await expect(rows).toHaveCount(2);
     await expect(rows.nth(0).locator('td').nth(1).locator('select')).toHaveValue('Alice');
     await expect(rows.nth(1).locator('td').nth(1).locator('select')).toHaveValue('');
+  });
+
+  test('language toggle keeps locale-specific text isolated', async ({ page }) => {
+    await page.goto(APP_URL);
+
+    const arabicView = (await getBodySansLanguageSelect(page)).replace(/\s+/g, '');
+    expect(hasLatin(arabicView)).toBeFalsy();
+
+    await page.selectOption('#langSelect', 'en');
+    const englishView = (await getBodySansLanguageSelect(page)).replace(/\s+/g, '');
+    expect(hasArabic(englishView)).toBeFalsy();
   });
 });

@@ -8,7 +8,7 @@ const i18n = {
       "اضبط الإعدادات وحدد الفرق",
       "أضف الأعضاء ورتبهم بحسب تفضيلاتك",
       "ولّد الجدول وعدل التعينات يدويًا عند الحاجة",
-      "انسخ Markdown أو استورد جدولًا سابقًا وحدثه"
+      "انسخ الماركداون أو استورد جدولًا سابقًا وحدثه"
     ],
     settings: "الإعدادات",
     teams: "الفرق والأعضاء",
@@ -23,37 +23,39 @@ const i18n = {
     add: "أضف",
     delete: "حذف",
     generateBtn: "توليد الجدول",
-    copyBtn: "نسخ Markdown",
+    copyBtn: "نسخ الماركداون",
     selectMember: "— اختر عضو —",
     mdHeader: "تحديث جدول المناوبات للفترة التالية:",
     mdFooter: "في حال تعارض إجازة أو ظرف طارئ يمكن التنسيق مع الأعضاء وتحديث الجدول.",
     periodCol: "الفترة (من - إلى)",
     applyBtn: "تطبيق",
     mainTitle: "مولد جدول المناوبات",
-    includeTeamNamesLabel: "إظهار اسم الفريق في Markdown",
+    includeTeamNamesLabel: "إظهار اسم الفريق في الماركداون",
     importTitle: "استيراد جدول سابق",
-    importPasteLabel: "الصق Markdown هنا",
-    importBtn: "استيراد Markdown",
-    parseError: "تعذر قراءة Markdown المُلصق. تأكد من التنسيق.",
-    teamCountMismatch: "عدد الفرق في Markdown مختلف. تم ضبط الفرق تلقائيًا.",
+    importPasteLabel: "الصق الماركداون هنا",
+    importBtn: "استيراد الماركداون",
+    parseError: "تعذر قراءة نص الماركداون المُلصق. تأكد من التنسيق.",
+    teamCountMismatch: "عدد الفرق في الماركداون مختلف. تم ضبط الفرق تلقائيًا.",
     importSetInputs: "تم الاستيراد بنجاح",
     importShiftInconsistent: "تم اكتشاف مدد مناوَبة مختلفة بين الفترات. تم استخدام أول مدة كمؤشر.",
     topbarEyebrow: "مساحة إدارة المناوبات",
     topbarCaption: "تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.",
     configSubtitle: "حدد عدد الفرق، مدة المناوبة، وتاريخ البداية ليتم بناء الجدول حولها.",
-    markdownFormatLabel: "التنسيق في Markdown",
+    markdownFormatLabel: "التنسيق في الماركداون",
     teamsSubtitle: "ابنِ فرق المناوبة عبر إضافة الأعضاء وترتيبهم حسب أولوياتهم.",
-    importSubtitle: "ألصق Markdown صادرًا من الأداة سابقًا لإعادة البناء والتعديل عليه.",
+    importSubtitle: "ألصق مخرجات الماركداون الصادرة من الأداة سابقًا لإعادة البناء والتعديل عليها.",
     importClear: "مسح الحقل",
-    generateSubtitle: "ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة Markdown مباشرة مع فريقك.",
-    markdownHeading: "مخرجات Markdown",
+    generateSubtitle: "ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة الماركداون مباشرة مع فريقك.",
+    markdownHeading: "مخرجات الماركداون",
     guidanceTitle: "إرشادات سريعة",
     guidanceSubtitle: "حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.",
     guidanceList: [
       "راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.",
-      "استخدم خيار Markdown لتوثيق التغييرات ومن ثم أرشفتها.",
+      "استخدم خيار الماركداون لتوثيق التغييرات ومن ثم أرشفتها.",
       "نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة."
     ],
+    markdownPlaceholder: "سيتم توليد نص الماركداون هنا تلقائيًا",
+    importPlaceholder: "الصق هنا نص الماركداون الذي نسخته سابقًا",
     footerNote: "© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة."
   },
   en: {
@@ -111,6 +113,8 @@ const i18n = {
       "Use Markdown exports to document updates and archive snapshots.",
       "Align with the team before locking the schedule to reduce churn."
     ],
+    markdownPlaceholder: "Markdown output appears here automatically.",
+    importPlaceholder: "Paste previously copied Markdown here.",
     footerNote: "© 2025 ZenOps Schedules — Plan with clarity, let the team focus on response."
   }
 };
