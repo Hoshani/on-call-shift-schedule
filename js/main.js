@@ -167,6 +167,9 @@ window.addEventListener('DOMContentLoaded', () => {
   const resetCancel = document.getElementById('resetCancel');
   const resetCancelX = document.getElementById('resetCancelX');
   const resetConfirm = document.getElementById('resetConfirm');
+  if (resetModal) {
+    resetModal.hidden = true;
+  }
   const hideResetModal = () => { if (resetModal) resetModal.hidden = true; };
   if (resetAll && resetModal) {
     resetAll.addEventListener('click', () => {
