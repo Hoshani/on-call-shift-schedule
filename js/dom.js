@@ -64,7 +64,7 @@ function renderTeamsForm(focusId) {
     const addBtn = document.createElement('button');
     addBtn.type = 'button';
     addBtn.textContent = t.add;
-    addBtn.className = 'btn';
+    addBtn.className = 'btn btn-ghost';
     addBtn.addEventListener('click', () => {
       const name = (memberInp.value || '').trim();
       if (!name) return;
