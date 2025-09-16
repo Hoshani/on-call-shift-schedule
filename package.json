@@ -1,0 +1,24 @@
+{
+  "name": "on-call-shift-schedule",
+  "version": "1.0.0",
+  "description": "هذا المشروع هو تطبيق ويب لإنشاء جداول المناوبات في منظمة. يتيح للمستخدمين إنشاء جداول المناوبات بسهولة.",
+  "main": "script.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node tests/run.js",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.ssa.sa/alhoshani/on-call-shift-schedule.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}
