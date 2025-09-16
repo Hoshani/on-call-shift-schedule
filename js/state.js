@@ -3,13 +3,13 @@ function detectInitialLanguage() {
     const nav = (typeof navigator !== 'undefined' && navigator) || (typeof window !== 'undefined' && window.navigator);
     if (nav && typeof nav.language === 'string') {
       const lang = nav.language.toLowerCase();
-      if (lang.startsWith('en')) return 'en';
       if (lang.startsWith('ar')) return 'ar';
+      if (lang.startsWith('en')) return 'en';
     }
   } catch (_) {
     /* ignore */
   }
-  return 'ar';
+  return 'en';
 }
 
 const state = {

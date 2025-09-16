@@ -93,7 +93,9 @@ suite('dom helpers', () => {
             'helpTitle',
             'helpBody',
             'resetTitle',
-            'resetMessage'
+            'resetMessage',
+            'renameTitle',
+            'renameLabel'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           const labelTeam = new ElementStub('label', document);
@@ -127,6 +129,18 @@ suite('dom helpers', () => {
           calHijri.setAttribute('data-calendar-option', '');
           document.registerElement('calendar-umalqura', calHijri);
           document.setQuerySelector('[data-calendar-option]', [calGreg, calHijri]);
+
+          const importMembersBtn = new ElementStub('button', document);
+          document.registerElement('importMembersBtn', importMembersBtn);
+
+          const renameInput = new ElementStub('input', document);
+          document.registerElement('renameInput', renameInput);
+          const renameSave = new ElementStub('button', document);
+          document.registerElement('renameSave', renameSave);
+          const renameCancel = new ElementStub('button', document);
+          document.registerElement('renameCancel', renameCancel);
+          const renameCancelX = new ElementStub('button', document);
+          document.registerElement('renameCancelX', renameCancelX);
         }
       }
     );

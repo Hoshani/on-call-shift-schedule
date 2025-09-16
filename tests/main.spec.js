@@ -144,6 +144,10 @@ suite('main bootstrap', () => {
     expect(calendarGreg.eventListeners.click.length).toBe(1);
     const calendarHijri = document.getElementById('calendar-umalqura');
     expect(calendarHijri.eventListeners.click.length).toBe(1);
+    const importMembersBtn = document.getElementById('importMembersBtn');
+    expect(importMembersBtn.eventListeners.click.length).toBe(1);
+    const renameSave = document.getElementById('renameSave');
+    expect(renameSave.eventListeners.click.length).toBe(1);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
 

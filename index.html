@@ -136,6 +136,7 @@
               </div>
               <div class="zen-panel__actions">
                 <button type="button" id="importBtn" class="btn btn-primary">استيراد الماركداون</button>
+                <button type="button" id="importMembersBtn" class="btn btn-outline">استيراد الأعضاء فقط</button>
                 <button type="button" class="btn btn-ghost" id="clear-import">مسح الحقل</button>
               </div>
             </div>
@@ -183,6 +184,23 @@
       <div class="modal__actions">
         <button type="button" id="resetCancel" class="btn btn-ghost">إلغاء</button>
         <button type="button" id="resetConfirm" class="btn btn-red">حذف وإعادة تحميل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="renameModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+      <div class="modal__header">
+        <h2 id="renameTitle">تغيير اسم الفريق</h2>
+        <button type="button" id="renameCancelX" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal__body">
+        <label for="renameInput" class="label" id="renameLabel">الاسم الجديد</label>
+        <input type="text" id="renameInput" class="input" />
+      </div>
+      <div class="modal__actions">
+        <button type="button" id="renameCancel" class="btn btn-ghost">إلغاء</button>
+        <button type="button" id="renameSave" class="btn btn-primary">حفظ</button>
       </div>
     </div>
   </div>

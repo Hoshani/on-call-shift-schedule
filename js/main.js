@@ -139,6 +139,15 @@ window.addEventListener('DOMContentLoaded', () => {
     importBtn.addEventListener('click', importMarkdown);
   }
 
+  const importMembersBtn = document.getElementById('importMembersBtn');
+  if (importMembersBtn) {
+    importMembersBtn.addEventListener('click', () => {
+      if (typeof importMembersOnly === 'function') {
+        importMembersOnly();
+      }
+    });
+  }
+
   const clearImportBtn = document.getElementById('clear-import');
   if (clearImportBtn) {
     clearImportBtn.addEventListener('click', () => {
@@ -179,6 +188,22 @@ window.addEventListener('DOMContentLoaded', () => {
   const refreshSavedBtn = document.getElementById('refreshSaved');
   if (refreshSavedBtn) {
     refreshSavedBtn.addEventListener('click', () => loadSavedSchedulesIntoState());
+  }
+
+  const renameSaveBtn = document.getElementById('renameSave');
+  if (renameSaveBtn) renameSaveBtn.addEventListener('click', saveTeamRename);
+  const renameCancelBtn = document.getElementById('renameCancel');
+  if (renameCancelBtn) renameCancelBtn.addEventListener('click', closeTeamRename);
+  const renameCancelX = document.getElementById('renameCancelX');
+  if (renameCancelX) renameCancelX.addEventListener('click', closeTeamRename);
+  const renameInput = document.getElementById('renameInput');
+  if (renameInput) {
+    renameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        saveTeamRename();
+      }
+    });
   }
 
   const resetSettingsBtn = document.getElementById('resetSettings');
@@ -254,6 +279,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (event.key === 'Escape') {
       closeHelp();
       hideResetModal();
+      closeTeamRename();
     }
   });
 
@@ -274,11 +300,16 @@ window.addEventListener('DOMContentLoaded', () => {
   translateStatic();
   renderSavedSchedules();
   setHelpStep(state.helpStep || 0);
+  if (typeof window !== 'undefined') {
+    window.openTeamRename = openTeamRename;
+  }
 });
 const STORAGE_KEYS = {
   prefs: 'oncall_prefs_v1',
   schedules: 'oncall_schedules_v1'
 };
+
+let renameTargetIndex = null;
 
 function computeDefaultStartDate() {
   const today = new Date();
@@ -307,6 +338,48 @@ function setCalendarSelection(value, options = {}) {
     buildMarkdown();
   }
   renderSavedSchedules();
+}
+
+function openTeamRename(index) {
+  const modal = document.getElementById('renameModal');
+  const input = document.getElementById('renameInput');
+  if (!modal || !input) return;
+  renameTargetIndex = index;
+  input.value = state.teams[index]?.name || '';
+  modal.hidden = false;
+  setTimeout(() => input.focus(), 0);
+}
+
+function closeTeamRename() {
+  const modal = document.getElementById('renameModal');
+  if (modal) modal.hidden = true;
+  renameTargetIndex = null;
+}
+
+function saveTeamRename() {
+  if (renameTargetIndex == null) return;
+  const input = document.getElementById('renameInput');
+  if (!input) return;
+  const tIndex = renameTargetIndex;
+  const oldName = state.teams[tIndex]?.name || '';
+  const newName = (input.value || '').trim() || oldName;
+  if (newName !== oldName) {
+    state.teams[tIndex].name = newName;
+    if (state.scheduleData.length) {
+      state.scheduleData.forEach((row) => {
+        if (row.assignments[oldName] !== undefined) {
+          row.assignments[newName] = row.assignments[oldName];
+          delete row.assignments[oldName];
+        } else if (!(newName in row.assignments)) {
+          row.assignments[newName] = '';
+        }
+      });
+      rebuildScheduleTable();
+    }
+    renderTeamsForm();
+    showToast(i18n[state.currentLang].renameSaved || (state.currentLang === 'ar' ? 'تم حفظ الاسم' : 'Name updated'), 'success');
+  }
+  closeTeamRename();
 }
 
 function readFromStorage(key, fallback) {

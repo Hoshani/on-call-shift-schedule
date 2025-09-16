@@ -18,40 +18,17 @@ function renderTeamsForm(focusId) {
     const title = document.createElement('h3');
     title.className = 'team-card__title';
     title.textContent = team.name;
-    headerRow.appendChild(title);
-    card.appendChild(headerRow);
-
-    const nameRow = document.createElement('div');
-    nameRow.className = 'team-card__row';
-    const nameLabel = document.createElement('span');
-    nameLabel.className = 'team-card__label';
-    nameLabel.textContent = t.teamName;
-    const nameInput = document.createElement('input');
-    nameInput.id = 'teamName_' + tIndex;
-    nameInput.value = team.name;
-    nameInput.className = 'input';
-    nameInput.addEventListener('focusout', (e) => {
-      const oldName = team.name;
-      const newName = (e.target.value || (t.teamName + ' ' + (tIndex + 1))).trim();
-      if (oldName !== newName) {
-        state.teams[tIndex].name = newName;
-        if (state.scheduleData.length) {
-          state.scheduleData.forEach((row) => {
-            if (row.assignments[oldName] !== undefined) {
-              row.assignments[newName] = row.assignments[oldName];
-              delete row.assignments[oldName];
-            } else if (!(newName in row.assignments)) {
-              row.assignments[newName] = '';
-            }
-          });
-          rebuildScheduleTable();
-        }
-      }
-      renderTeamsForm();
+    const renameBtn = document.createElement('button');
+    renameBtn.type = 'button';
+    renameBtn.className = 'btn btn-ghost btn-sm team-rename-btn';
+    renameBtn.setAttribute('data-team-index', String(tIndex));
+    renameBtn.textContent = t.renameTeam;
+    renameBtn.addEventListener('click', () => {
+      if (typeof openTeamRename === 'function') openTeamRename(tIndex);
     });
-    nameRow.appendChild(nameLabel);
-    nameRow.appendChild(nameInput);
-    card.appendChild(nameRow);
+    headerRow.appendChild(title);
+    headerRow.appendChild(renameBtn);
+    card.appendChild(headerRow);
 
     const addRow = document.createElement('div');
     addRow.className = 'team-card__row team-card__row--add';
@@ -109,7 +86,7 @@ function renderTeamsForm(focusId) {
       const deleteBtn = document.createElement('button');
       deleteBtn.type = 'button';
       deleteBtn.textContent = t.delete;
-      deleteBtn.className = 'btn btn-ghost btn-sm';
+      deleteBtn.className = 'btn btn-remove btn-sm';
       deleteBtn.addEventListener('click', () => {
         state.teams[tIndex].members.splice(memberIndex, 1);
         renderTeamsForm();
@@ -323,6 +300,20 @@ function translateStatic() {
   if (resetCancelX) resetCancelX.setAttribute('aria-label', t.resetCancel);
   const resetConfirm = document.getElementById('resetConfirm');
   if (resetConfirm) resetConfirm.textContent = t.resetConfirm;
+  const importMembersBtn = document.getElementById('importMembersBtn');
+  if (importMembersBtn) importMembersBtn.textContent = t.importMembersBtn;
+  const renameTitle = document.getElementById('renameTitle');
+  if (renameTitle) renameTitle.textContent = t.renameTitle;
+  const renameLabel = document.getElementById('renameLabel');
+  if (renameLabel) renameLabel.textContent = t.renameLabel;
+  const renameInput = document.getElementById('renameInput');
+  if (renameInput) renameInput.setAttribute('placeholder', t.renameLabel);
+  const renameSave = document.getElementById('renameSave');
+  if (renameSave) renameSave.textContent = t.renameSave;
+  const renameCancel = document.getElementById('renameCancel');
+  if (renameCancel) renameCancel.textContent = t.renameCancel;
+  const renameCancelX = document.getElementById('renameCancelX');
+  if (renameCancelX) renameCancelX.setAttribute('aria-label', t.renameCancel);
 
   const labelTeamCount = document.querySelector('label[for="teamCount"]');
   if (labelTeamCount) labelTeamCount.textContent = t.teamCount;
