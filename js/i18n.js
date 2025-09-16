@@ -1,5 +1,15 @@
 const i18n = {
   ar: {
+    sidebarBadge: "حزمة زن يو آي",
+    sidebarSubtitle: "منصة واحدة لتصميم المناوبات، مشاركة التفاصيل، ومزامنة الفريق في دقائق.",
+    languageLabel: "اللغة",
+    journeyHint: "رحلة العمل",
+    journeyList: [
+      "اضبط الإعدادات وحدد الفرق",
+      "أضف الأعضاء ورتبهم بحسب تفضيلاتك",
+      "ولّد الجدول وعدل التعينات يدويًا عند الحاجة",
+      "انسخ Markdown أو استورد جدولًا سابقًا وحدثه"
+    ],
     settings: "الإعدادات",
     teams: "الفرق والأعضاء",
     generate: "التوليد",
@@ -27,9 +37,36 @@ const i18n = {
     parseError: "تعذر قراءة Markdown المُلصق. تأكد من التنسيق.",
     teamCountMismatch: "عدد الفرق في Markdown مختلف. تم ضبط الفرق تلقائيًا.",
     importSetInputs: "تم الاستيراد بنجاح",
-    importShiftInconsistent: "تم اكتشاف مدد مناوَبة مختلفة بين الفترات. تم استخدام أول مدة كمؤشر."
+    importShiftInconsistent: "تم اكتشاف مدد مناوَبة مختلفة بين الفترات. تم استخدام أول مدة كمؤشر.",
+    topbarEyebrow: "مساحة إدارة المناوبات",
+    topbarCaption: "تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.",
+    configSubtitle: "حدد عدد الفرق، مدة المناوبة، وتاريخ البداية ليتم بناء الجدول حولها.",
+    markdownFormatLabel: "التنسيق في Markdown",
+    teamsSubtitle: "ابنِ فرق المناوبة عبر إضافة الأعضاء وترتيبهم حسب أولوياتهم.",
+    importSubtitle: "ألصق Markdown صادرًا من الأداة سابقًا لإعادة البناء والتعديل عليه.",
+    importClear: "مسح الحقل",
+    generateSubtitle: "ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة Markdown مباشرة مع فريقك.",
+    markdownHeading: "مخرجات Markdown",
+    guidanceTitle: "إرشادات سريعة",
+    guidanceSubtitle: "حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.",
+    guidanceList: [
+      "راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.",
+      "استخدم خيار Markdown لتوثيق التغييرات ومن ثم أرشفتها.",
+      "نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة."
+    ],
+    footerNote: "© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة."
   },
   en: {
+    sidebarBadge: "ZenUI Suite",
+    sidebarSubtitle: "One hub to design shifts, share context, and sync your team in minutes.",
+    languageLabel: "Language",
+    journeyHint: "Workflow",
+    journeyList: [
+      "Configure settings and choose teams",
+      "Add members and order them by preference",
+      "Generate the schedule and fine-tune assignments",
+      "Copy Markdown or import a previous schedule to refresh"
+    ],
     settings: "Settings",
     teams: "Teams & Members",
     generate: "Generate",
@@ -57,6 +94,23 @@ const i18n = {
     parseError: "Couldn’t parse the pasted Markdown. Please check the format.",
     teamCountMismatch: "Team count differs in Markdown. Teams were adjusted automatically.",
     importSetInputs: "imported successfully",
-    importShiftInconsistent: "Detected varying shift lengths across periods. Used the first one as a reference."
+    importShiftInconsistent: "Detected varying shift lengths across periods. Used the first one as a reference.",
+    topbarEyebrow: "Scheduling Workspace",
+    topbarCaption: "Stay in control: review cadence, adjust assignments, and publish updates with clarity.",
+    configSubtitle: "Set the number of teams, shift duration, and start date to scaffold the plan.",
+    markdownFormatLabel: "Markdown Formatting",
+    teamsSubtitle: "Build on-call teams by listing members in preferred order.",
+    importSubtitle: "Paste Markdown exported earlier to rebuild and tweak instantly.",
+    importClear: "Clear field",
+    generateSubtitle: "Generate the schedule, make manual adjustments, then share Markdown instantly.",
+    markdownHeading: "Markdown Output",
+    guidanceTitle: "Quick Guidance",
+    guidanceSubtitle: "Keep workloads balanced and transparent across the team.",
+    guidanceList: [
+      "Review workload distribution weekly to maintain fairness.",
+      "Use Markdown exports to document updates and archive snapshots.",
+      "Align with the team before locking the schedule to reduce churn."
+    ],
+    footerNote: "© 2025 ZenOps Schedules — Plan with clarity, let the team focus on response."
   }
 };

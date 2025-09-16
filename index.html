@@ -8,99 +8,157 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body class="bg-slate-50 text-slate-800">
+<body class="zen-body">
 
-  <header class="border-b border-slate-200 bg-white">
-    <div class="container py-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <h1 class="text-2xl font-bold" id="appTitle">مولد جدول المناوبات</h1>
-
-        <!-- اختيار اللغة -->
-        <div class="lang-select-wrap flex items-center gap-2 mt-2">
-          <label for="langSelect" class="text-sm text-slate-600">اللغة / Language:</label>
-          <select id="langSelect" class="input w-36">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-          </select>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="container space-y-6 py-4">
-    <!-- الإعدادات -->
-    <section aria-labelledby="config-title" class="card">
-      <h2 id="config-title" class="card-title">الإعدادات</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="space-y-2">
-          <label for="teamCount" class="label">عدد الفرق</label>
-          <div class="flex items-center gap-2">
-            <input id="teamCount" type="number" min="1" value="2" class="input w-36" />
-            <button type="button" id="applyTeamCount" class="btn btn-outline">تطبيق</button>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <label for="periodCount" class="label">عدد الفترات</label>
-          <input id="periodCount" type="number" min="1" value="4" class="input w-36" />
-        </div>
-
-        <div class="space-y-2">
-          <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
-          <input id="shiftDays" type="number" min="1" value="7" class="input w-36" />
-        </div>
-
-        <div class="space-y-2">
-          <label for="startDate" class="label">تاريخ بداية الجدول</label>
-          <input id="startDate" type="date" class="input w-48" />
-        </div>
-
-        <div class="col-span-full">
-          <label class="inline-flex items-center gap-2 text-sm">
-            <input type="checkbox" id="includeTeamNames" class="checkbox" />
-            <span id="includeTeamNamesLabel">إظهار اسم الفريق في Markdown</span>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <!-- الفرق -->
-    <section aria-labelledby="teams-title" class="card">
-      <h2 id="teams-title" class="card-title">الفرق والأعضاء</h2>
-      <div id="teamsContainer" class="space-y-6"></div>
-    </section>
-
-    <!-- التوليد -->
-    <section aria-labelledby="generate-title" class="card">
-      <h2 id="generate-title" class="card-title">التوليد</h2>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="generateBtn" class="btn">توليد الجدول</button>
-        <button type="button" id="copyBtn" class="btn btn-outline">نسخ Markdown</button>
+  <div class="zen-shell">
+    <aside class="zen-sidebar">
+      <div class="zen-sidebar__meta">
+        <span class="zen-badge" id="sidebar-badge">حزمة زن يو آي</span>
+        <h1 class="zen-sidebar__title" id="appTitle">مولد جدول المناوبات</h1>
+        <p class="zen-sidebar__subtitle" id="sidebar-subtitle">منصة واحدة لتصميم المناوبات، مشاركة التفاصيل، ومزامنة الفريق في دقائق.</p>
       </div>
 
-      <div id="scheduleContainer" class="overflow-x-auto mt-4"></div>
-
-      <h3 class="text-base font-semibold mt-6">Markdown</h3>
-      <textarea id="markdownOut" rows="12" class="textarea w-full" disabled
-        placeholder="سيتم توليد Markdown هنا تلقائيًا"></textarea>
-    </section>
-
-    <!-- الاستيراد -->
-    <section aria-labelledby="import-title" class="card">
-      <h2 id="import-title" class="card-title">استيراد جدول سابق</h2>
-
-      <label for="markdownIn" class="label">الصق Markdown هنا</label>
-      <textarea id="markdownIn" rows="10" class="textarea w-full"
-        placeholder="الصق هنا النص الذي نسخته سابقًا"></textarea>
-
-      <div class="flex flex-wrap items-center gap-2 mt-4">
-        <button type="button" id="importBtn" class="btn">استيراد Markdown</button>
+      <div class="zen-lang">
+        <label for="langSelect" class="label" id="language-label">اللغة</label>
+        <select id="langSelect" class="input">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
       </div>
-    </section>
-  </main>
 
-  <footer class="container py-6 text-center text-xs text-slate-500"></footer>
+      <div class="zen-sidebar__list">
+        <p class="zen-sidebar__hint" id="journey-hint">رحلة العمل</p>
+        <ul class="zen-checklist" id="journey-list">
+          <li data-i18n-list="journey" data-index="0">اضبط الإعدادات وحدد الفرق</li>
+          <li data-i18n-list="journey" data-index="1">أضف الأعضاء ورتبهم بحسب تفضيلاتك</li>
+          <li data-i18n-list="journey" data-index="2">ولّد الجدول وعدل التعينات يدويًا عند الحاجة</li>
+          <li data-i18n-list="journey" data-index="3">انسخ Markdown أو استورد جدولًا سابقًا وحدثه</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="zen-main">
+      <div class="zen-topbar">
+        <div class="stack-sm">
+          <span class="zen-topbar__eyebrow" id="topbar-eyebrow">مساحة إدارة المناوبات</span>
+          <h2 class="zen-topbar__title" id="main-title">مولد جدول المناوبات</h2>
+        </div>
+        <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
+      </div>
+
+      <div class="zen-columns">
+        <div class="zen-column">
+          <section aria-labelledby="config-title" class="zen-panel">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="config-title">الإعدادات</h2>
+              <p class="zen-panel__subtitle" id="config-subtitle">حدد عدد الفرق، مدة المناوبة، وتاريخ البداية ليتم بناء الجدول حولها.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="teamCount" class="label">عدد الفرق</label>
+                <div class="control-inline">
+                  <input id="teamCount" type="number" min="1" value="2" class="input" />
+                  <button type="button" id="applyTeamCount" class="btn btn-outline btn-sm">تطبيق</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="periodCount" class="label">عدد الفترات</label>
+                <input id="periodCount" type="number" min="1" value="4" class="input" />
+              </div>
+
+              <div class="form-field">
+                <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
+                <input id="shiftDays" type="number" min="1" value="7" class="input" />
+              </div>
+
+              <div class="form-field">
+                <label for="startDate" class="label">تاريخ بداية الجدول</label>
+                <input id="startDate" type="date" class="input" />
+              </div>
+
+              <div class="form-field">
+                <label class="label" for="includeTeamNames" id="markdown-format-label">التنسيق في Markdown</label>
+                <label class="control-inline">
+                  <input type="checkbox" id="includeTeamNames" class="checkbox" />
+                  <span id="includeTeamNamesLabel">إظهار اسم الفريق في Markdown</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="teams-title" class="zen-panel">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="teams-title">الفرق والأعضاء</h2>
+              <p class="zen-panel__subtitle" id="teams-subtitle">ابنِ فرق المناوبة عبر إضافة الأعضاء وترتيبهم حسب أولوياتهم.</p>
+            </div>
+            <div id="teamsContainer" class="stack-lg"></div>
+          </section>
+
+          <section aria-labelledby="import-title" class="zen-panel">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="import-title">استيراد جدول سابق</h2>
+              <p class="zen-panel__subtitle" id="import-subtitle">ألصق Markdown صادرًا من الأداة سابقًا لإعادة البناء والتعديل عليه.</p>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="markdownIn" class="label">الصق Markdown هنا</label>
+                <textarea id="markdownIn" rows="10" class="textarea" placeholder="الصق هنا النص الذي نسخته سابقًا"></textarea>
+              </div>
+              <div class="zen-panel__actions">
+                <button type="button" id="importBtn" class="btn btn-primary">استيراد Markdown</button>
+                <button type="button" class="btn btn-ghost" id="clear-import">مسح الحقل</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zen-column">
+          <section aria-labelledby="generate-title" class="zen-panel">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="generate-title">التوليد والمراجعة</h2>
+              <p class="zen-panel__subtitle" id="generate-subtitle">ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة Markdown مباشرة مع فريقك.</p>
+            </div>
+
+            <div class="zen-panel__actions">
+              <button type="button" id="generateBtn" class="btn btn-primary">توليد الجدول</button>
+              <button type="button" id="copyBtn" class="btn btn-outline">نسخ Markdown</button>
+            </div>
+
+            <div class="zen-panel__body">
+              <div class="table-wrapper overflow-x-auto">
+                <div id="scheduleContainer" class="overflow-x-auto"></div>
+              </div>
+            </div>
+
+            <div class="zen-panel__footer">
+              <div class="control-inline markdown-heading" id="markdown-heading-wrap">
+                <span id="markdown-heading">مخرجات Markdown</span>
+              </div>
+              <div class="markdown-preview">
+                <textarea id="markdownOut" rows="12" class="textarea" disabled placeholder="سيتم توليد Markdown هنا تلقائيًا"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="zen-panel" aria-label="إرشادات جودة المناوبة">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="guidance-title">إرشادات سريعة</h2>
+              <p class="zen-panel__subtitle" id="guidance-subtitle">حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.</p>
+            </div>
+            <ul class="zen-checklist" id="guidance-list">
+              <li data-i18n-list="guidance" data-index="0">راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.</li>
+              <li data-i18n-list="guidance" data-index="1">استخدم خيار Markdown لتوثيق التغييرات ومن ثم أرشفتها.</li>
+              <li data-i18n-list="guidance" data-index="2">نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة.</footer>
+    </main>
+  </div>
 
 
   <script type="text/javascript" src="./js/i18n.js"></script>

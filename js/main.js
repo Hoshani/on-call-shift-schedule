@@ -59,6 +59,14 @@ window.addEventListener('DOMContentLoaded', () => {
     importBtn.addEventListener('click', importMarkdown);
   }
 
+  const clearImportBtn = document.getElementById('clear-import');
+  if (clearImportBtn) {
+    clearImportBtn.addEventListener('click', () => {
+      const importArea = document.getElementById('markdownIn');
+      if (importArea) importArea.value = '';
+    });
+  }
+
   const includeTeamsCheckbox = document.getElementById('includeTeamNames');
   if (includeTeamsCheckbox) {
     includeTeamsCheckbox.addEventListener('change', () => {

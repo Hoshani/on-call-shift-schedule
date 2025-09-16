@@ -1,356 +1,540 @@
-/* --- Reset أساسي + RTL ثابت --- */
-* {
-  box-sizing: border-box
+/* =====================
+   ZenUI Design System
+   ===================== */
+
+/* Core reset */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html {
   line-height: 1.5;
-  -webkit-text-size-adjust: 100%
+  -webkit-text-size-adjust: 100%;
+  font-family: 'Inter', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
 }
 
 body {
-  margin: 0
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f172a 0%, #020617 55%, #111827 100%);
+  color: #e2e8f0;
 }
 
-img,
-svg,
-video,
-canvas {
+img, svg, video, canvas {
   display: block;
-  max-width: 100%
+  max-width: 100%;
 }
 
 table {
   border-collapse: collapse;
-  border-spacing: 0;
-  width: 100%
+  width: 100%;
 }
 
-/* ألوان أساسية */
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
 :root {
-  --slate-50: #f8fafc;
-  --slate-100: #f1f5f9;
-  --slate-200: #e2e8f0;
-  --slate-300: #cbd5e1;
-  --slate-600: #475569;
-  --slate-700: #334155;
-  --slate-800: #1f2937;
-  --primary: #2563eb;
-  --primary-600: #1d4ed8;
-  --ring: rgba(37, 99, 235, .35);
-  --white: #fff
+  --zen-surface-0: rgba(15, 23, 42, 0.72);
+  --zen-surface-1: rgba(22, 30, 46, 0.78);
+  --zen-surface-2: rgba(30, 41, 59, 0.5);
+  --zen-border: rgba(148, 163, 184, 0.22);
+  --zen-divider: rgba(148, 163, 184, 0.12);
+  --zen-soft: rgba(148, 163, 184, 0.08);
+  --zen-primary: #38bdf8;
+  --zen-primary-strong: #0ea5e9;
+  --zen-accent: #c084fc;
+  --zen-danger: #f87171;
+  --zen-danger-strong: #dc2626;
+  --zen-text-strong: #f8fafc;
+  --zen-text-muted: #cbd5f5;
+  --zen-shadow: 0 25px 60px rgba(15, 23, 42, 0.45);
+  --zen-radius-lg: 1.5rem;
+  --zen-radius: 1rem;
 }
 
-/* حاوية */
-.container {
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: 1rem
+/* Layout shell */
+.zen-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem;
 }
 
-/* نص وخلفية */
-.bg-slate-50 {
-  background-color: var(--slate-50)
+.zen-shell {
+  width: min(1180px, 100%);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 8, 23, 0.8) 100%);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius-lg);
+  box-shadow: var(--zen-shadow);
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) 1fr;
+  overflow: hidden;
+  backdrop-filter: blur(22px);
 }
 
-.bg-white {
-  background-color: var(--white)
+.zen-sidebar {
+  padding: 2.5rem 2rem;
+  border-inline-end: 1px solid var(--zen-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.75) 0%, rgba(17, 24, 39, 0.65) 100%);
 }
 
-.text-slate-800 {
-  color: var(--slate-800)
+.zen-sidebar__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.text-slate-600 {
-  color: var(--slate-600)
+.zen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--zen-primary);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
 }
 
-/* مسافات */
-.p-2 {
-  padding: .5rem
-}
-
-.p-3 {
-  padding: .75rem
-}
-
-.p-4 {
-  padding: 1rem
-}
-
-.py-4 {
-  padding-block: 1rem
-}
-
-.py-6 {
-  padding-block: 1.5rem
-}
-
-.mt-4 {
-  margin-top: 1rem
-}
-
-.mt-6 {
-  margin-top: 1.5rem
-}
-
-.space-y-2>*+* {
-  margin-top: .5rem
-}
-
-.space-y-6>*+* {
-  margin-top: 1.5rem
-}
-
-/* شبكة */
-.grid {
-  display: grid
-}
-
-.grid-cols-1 {
-  grid-template-columns: 1fr
-}
-
-.gap-4 {
-  gap: 1rem
-}
-
-@media(min-width:768px) {
-  .md\:grid-cols-2 {
-    grid-template-columns: 1fr 1fr
-  }
-}
-
-/* فليكس */
-.flex {
-  display: flex
-}
-
-.inline-flex {
-  display: inline-flex
-}
-
-.items-center {
-  align-items: center
-}
-
-.justify-between {
-  justify-content: space-between
-}
-
-.flex-wrap {
-  flex-wrap: wrap
-}
-
-.gap-2 {
-  gap: .5rem
-}
-
-/* أحجام */
-.w-36 {
-  width: 9rem
-}
-
-.w-48 {
-  width: 12rem
-}
-
-.w-full {
-  width: 100%
-}
-
-/* حدود وزوايا */
-.border {
-  border: 1px solid
-}
-
-.border-slate-200 {
-  border-color: var(--slate-200)
-}
-
-.rounded {
-  border-radius: .5rem
-}
-
-.rounded-lg {
-  border-radius: .75rem
-}
-
-/* نص */
-.text-sm {
-  font-size: .875rem
-}
-
-.text-base {
-  font-size: 1rem
-}
-
-.text-2xl {
-  font-size: 1.5rem
-}
-
-.font-bold {
-  font-weight: 700
-}
-
-.font-semibold {
-  font-weight: 600
-}
-
-/* تنسيق خاص لمربع تغيير اللغة */
-.lang-select-wrap {
-  direction: ltr; /* يخلي الـ select والليبل يمشوا يسار ليمين */
-  text-align: left;
-}
-
-html[dir="rtl"] .lang-select-wrap {
-  direction: rtl; /* يرجع للوضع الطبيعي */
-  text-align: right;
-}
-
-
-/* بطاقات */
-.card {
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: .75rem;
-  padding: 1rem
-}
-
-.card-title {
-  font-size: 1.125rem;
+.zen-sidebar__title {
+  font-size: 2rem;
   font-weight: 700;
-  margin: .25rem 0 1rem
+  color: var(--zen-text-strong);
+  margin: 0.25rem 0 0.35rem;
+  line-height: 1.2;
 }
 
-/* عناصر الإدخال */
+.zen-sidebar__subtitle {
+  font-size: 0.95rem;
+  color: rgba(226, 232, 240, 0.78);
+  margin: 0;
+}
+
+.zen-sidebar__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.zen-sidebar__hint {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(148, 163, 184, 0.7);
+  margin: 0;
+}
+
+.zen-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.zen-checklist li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.zen-checklist li::before {
+  content: '✔';
+  color: var(--zen-primary);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.zen-lang {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  padding: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.zen-main {
+  padding: 2.5rem 2.75rem;
+  display: grid;
+  gap: 2.5rem;
+  position: relative;
+}
+
+.zen-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.zen-topbar__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.zen-topbar__title {
+  margin: 0.25rem 0 0;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--zen-text-strong);
+}
+
+.zen-topbar__caption {
+  margin: 0;
+  color: rgba(226, 232, 240, 0.75);
+  font-size: 0.95rem;
+  max-width: 38rem;
+}
+
+.zen-columns {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.zen-column {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.zen-panel {
+  background: var(--zen-surface-0);
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  padding: 1.75rem;
+  display: grid;
+  gap: 1.5rem;
+  box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.1);
+}
+
+.zen-panel__header {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.zen-panel__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--zen-text-strong);
+  margin: 0;
+}
+
+.zen-panel__subtitle {
+  font-size: 0.95rem;
+  color: rgba(203, 213, 225, 0.85);
+  margin: 0;
+}
+
+.zen-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.zen-panel__body,
+.zen-panel__footer {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--zen-text-muted);
+}
+
+.control-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .input,
-.textarea {
+.textarea,
+select.input {
   appearance: none;
-  background: var(--white);
-  border: 1px solid var(--slate-200);
-  border-radius: .5rem;
-  padding: .5rem .75rem;
-  color: var(--slate-800);
+  width: 100%;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  color: var(--zen-text-strong);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .input:focus,
-.textarea:focus {
-  outline: 0;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 .2rem var(--ring)
+.textarea:focus,
+select.input:focus {
+  outline: none;
+  border-color: var(--zen-primary);
+  box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.15);
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.input[disabled],
+.textarea[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .textarea {
-  min-height: 10rem
+  min-height: 12rem;
+  resize: vertical;
 }
 
 .checkbox {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--slate-300);
-  border-radius: .25rem;
-  vertical-align: middle
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.6);
 }
 
-/* أزرار */
 .btn {
-  background: var(--primary);
-  color: #fff;
-  border: 1px solid var(--primary);
-  padding: .5rem .9rem;
-  border-radius: .5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid transparent;
+  padding: 0.65rem 1.1rem;
   font-weight: 600;
-  cursor: pointer
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn:hover {
-  background: var(--primary-600);
-  border-color: var(--primary-600)
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--zen-primary-strong), var(--zen-primary));
+  color: #0b1120;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 30px rgba(14, 165, 233, 0.4);
 }
 
 .btn-outline {
-  background: #fff;
-  color: var(--primary);
-  border: 1px solid var(--primary)
+  background: transparent;
+  color: var(--zen-primary);
+  border-color: rgba(56, 189, 248, 0.5);
 }
 
 .btn-outline:hover {
-  background: rgba(37, 99, 235, .08)
+  background: rgba(56, 189, 248, 0.12);
 }
 
 .btn-ghost {
-  background: transparent;
-  border: 1px solid var(--slate-200);
-  color: var(--slate-700)
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.12);
+  color: rgba(226, 232, 240, 0.86);
 }
 
 .btn-ghost:hover {
-  background: var(--slate-100)
+  background: rgba(148, 163, 184, 0.16);
 }
 
 .btn-red {
-  background: #dc2626;
+  background: linear-gradient(135deg, var(--zen-danger-strong), var(--zen-danger));
+  border-color: rgba(248, 113, 113, 0.45);
   color: #fff;
-  border: 1px solid #dc2626;
-  padding: .5rem .9rem;
-  border-radius: .5rem;
-  font-weight: 600;
-  cursor: pointer
 }
 
 .btn-red-outline {
-  background: #fff;
-  color: #dc2626;
-  border: 1px solid #dc2626
+  background: transparent;
+  color: var(--zen-danger);
+  border-color: rgba(248, 113, 113, 0.45);
 }
 
-.btn-red:hover {
-  background: #b91c1c;
-  color: #fff;
-  border-color: #b91c1c
+.btn-sm {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.8rem;
+  border-radius: 0.7rem;
 }
 
-/* جداول */
-.table {
-  width: 100%;
-  border-collapse: collapse
+.table-wrapper {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.table thead th {
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--zen-text-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
 }
 
 .table th,
 .table td {
-  border: 1px solid var(--slate-200);
-  padding: .5rem;
-  text-align: inherit
+  padding: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  color: rgba(226, 232, 240, 0.95);
 }
 
-.table thead th {
-  background: var(--slate-100)
+.table tbody tr:nth-child(even) {
+  background: rgba(56, 189, 248, 0.04);
 }
 
-/* تمرير أفقي */
+.markdown-heading {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.markdown-preview {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.zen-footer {
+  font-size: 0.8rem;
+  color: rgba(148, 163, 184, 0.7);
+}
+
+/* Utilities */
 .overflow-x-auto {
-  overflow-x: auto
+  overflow-x: auto;
 }
 
-/* أدوات إضافية */
-.border-b {
-  border-bottom: 1px solid
+.stack-sm {
+  display: grid;
+  gap: 0.5rem;
 }
 
-.border-slate-200 {
-  border-color: var(--slate-200)
+.stack-md {
+  display: grid;
+  gap: 0.85rem;
 }
 
-/* طباعة */
-@media print {
+.stack-lg {
+  display: grid;
+  gap: 1.25rem;
+}
 
-  .btn,
-  .checkbox {
-    display: none
+@media (max-width: 1080px) {
+  .zen-shell {
+    grid-template-columns: minmax(240px, 280px) 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .zen-body {
+    padding: 2.25rem 1rem;
   }
 
-  textarea {
-    min-height: 0
+  .zen-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .zen-sidebar {
+    border-inline-end: none;
+    border-block-end: 1px solid var(--zen-divider);
+    padding: 2rem 1.5rem;
+  }
+
+  .zen-main {
+    padding: 2rem 1.5rem 2.5rem;
+  }
+
+  .zen-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[dir="rtl"] .zen-shell {
+  direction: rtl;
+}
+
+html[dir="rtl"] .zen-sidebar {
+  border-inline-end: none;
+  border-inline-start: 1px solid var(--zen-divider);
+}
+
+html[dir="rtl"] .zen-columns {
+  direction: rtl;
+}
+
+html[dir="rtl"] .zen-checklist li {
+  grid-template-columns: 1fr 1.5rem;
+}
+
+html[dir="rtl"] .zen-checklist li::before {
+  order: 1;
+  justify-self: end;
+}
+
+.lang-select-wrap {
+  direction: ltr;
+}
+
+html[dir="rtl"] .lang-select-wrap {
+  direction: rtl;
+}
+
+/* Print overrides */
+@media print {
+  .zen-body {
+    padding: 0;
+  }
+
+  .zen-shell {
+    box-shadow: none;
+    border: none;
+  }
+
+  .zen-sidebar,
+  .zen-panel__actions,
+  .btn,
+  .checkbox,
+  .zen-lang,
+  .zen-sidebar__list {
+    display: none !important;
+  }
+
+  .zen-main {
+    padding: 1rem;
+  }
+
+  .markdown-preview,
+  .table-wrapper {
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.35);
   }
 }

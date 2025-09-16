@@ -211,32 +211,92 @@ function buildMarkdown() {
 
 function translateStatic() {
   const t = i18n[state.currentLang];
-  document.documentElement.setAttribute("lang", state.currentLang);
-  document.documentElement.setAttribute("dir", state.currentLang === "ar" ? "rtl" : "ltr");
+  document.documentElement.setAttribute('lang', state.currentLang);
+  document.documentElement.setAttribute('dir', state.currentLang === 'ar' ? 'rtl' : 'ltr');
 
   const titleEl = document.getElementById('appTitle');
   if (titleEl) titleEl.textContent = t.mainTitle;
   const mainTitleEl = document.getElementById('main-title');
   if (mainTitleEl) mainTitleEl.textContent = t.mainTitle;
 
+  const badgeEl = document.getElementById('sidebar-badge');
+  if (badgeEl) badgeEl.textContent = t.sidebarBadge;
+  const sidebarSubtitleEl = document.getElementById('sidebar-subtitle');
+  if (sidebarSubtitleEl) sidebarSubtitleEl.textContent = t.sidebarSubtitle;
+  const languageLabelEl = document.getElementById('language-label');
+  if (languageLabelEl) languageLabelEl.textContent = t.languageLabel;
+
+  const journeyHintEl = document.getElementById('journey-hint');
+  if (journeyHintEl) journeyHintEl.textContent = t.journeyHint;
+  document.querySelectorAll('[data-i18n-list="journey"]').forEach((el) => {
+    const idx = parseInt(el.getAttribute('data-index') || '0', 10);
+    if (Number.isFinite(idx) && t.journeyList && t.journeyList[idx]) {
+      el.textContent = t.journeyList[idx];
+    }
+  });
+
+  const topbarEyebrowEl = document.getElementById('topbar-eyebrow');
+  if (topbarEyebrowEl) topbarEyebrowEl.textContent = t.topbarEyebrow;
+  const topbarCaptionEl = document.getElementById('topbar-caption');
+  if (topbarCaptionEl) topbarCaptionEl.textContent = t.topbarCaption;
+
   const includeLbl = document.getElementById('includeTeamNamesLabel');
   if (includeLbl) includeLbl.textContent = t.includeTeamNamesLabel;
 
-  document.getElementById('config-title').textContent = t.settings;
-  document.getElementById('teams-title').textContent = t.teams;
-  document.getElementById('generate-title').textContent = t.generate;
-  document.querySelector('label[for="teamCount"]').textContent = t.teamCount;
-  document.querySelector('label[for="periodCount"]').textContent = t.periods;
-  document.querySelector('label[for="shiftDays"]').textContent = t.shiftDays;
-  document.querySelector('label[for="startDate"]').textContent = t.startDate;
-  document.getElementById('generateBtn').textContent = t.generateBtn;
-  document.getElementById('copyBtn').textContent = t.copyBtn;
-  document.getElementById('applyTeamCount').textContent = t.applyBtn;
+  const configTitleEl = document.getElementById('config-title');
+  if (configTitleEl) configTitleEl.textContent = t.settings;
+  const teamsTitleEl = document.getElementById('teams-title');
+  if (teamsTitleEl) teamsTitleEl.textContent = t.teams;
+  const generateTitleEl = document.getElementById('generate-title');
+  if (generateTitleEl) generateTitleEl.textContent = t.generate;
+  const configSubtitleEl = document.getElementById('config-subtitle');
+  if (configSubtitleEl) configSubtitleEl.textContent = t.configSubtitle;
+  const markdownFormatLabelEl = document.getElementById('markdown-format-label');
+  if (markdownFormatLabelEl) markdownFormatLabelEl.textContent = t.markdownFormatLabel;
+  const teamsSubtitleEl = document.getElementById('teams-subtitle');
+  if (teamsSubtitleEl) teamsSubtitleEl.textContent = t.teamsSubtitle;
+  const importSubtitleEl = document.getElementById('import-subtitle');
+  if (importSubtitleEl) importSubtitleEl.textContent = t.importSubtitle;
+  const generateSubtitleEl = document.getElementById('generate-subtitle');
+  if (generateSubtitleEl) generateSubtitleEl.textContent = t.generateSubtitle;
+  const markdownHeadingEl = document.getElementById('markdown-heading');
+  if (markdownHeadingEl) markdownHeadingEl.textContent = t.markdownHeading;
+  const guidanceTitleEl = document.getElementById('guidance-title');
+  if (guidanceTitleEl) guidanceTitleEl.textContent = t.guidanceTitle;
+  const guidanceSubtitleEl = document.getElementById('guidance-subtitle');
+  if (guidanceSubtitleEl) guidanceSubtitleEl.textContent = t.guidanceSubtitle;
 
+  document.querySelectorAll('[data-i18n-list="guidance"]').forEach((el) => {
+    const idx = parseInt(el.getAttribute('data-index') || '0', 10);
+    if (Number.isFinite(idx) && t.guidanceList && t.guidanceList[idx]) {
+      el.textContent = t.guidanceList[idx];
+    }
+  });
+
+  const labelTeamCount = document.querySelector('label[for="teamCount"]');
+  if (labelTeamCount) labelTeamCount.textContent = t.teamCount;
+  const labelPeriodCount = document.querySelector('label[for="periodCount"]');
+  if (labelPeriodCount) labelPeriodCount.textContent = t.periods;
+  const labelShiftDays = document.querySelector('label[for="shiftDays"]');
+  if (labelShiftDays) labelShiftDays.textContent = t.shiftDays;
+  const labelStartDate = document.querySelector('label[for="startDate"]');
+  if (labelStartDate) labelStartDate.textContent = t.startDate;
+  const labelMarkdownIn = document.querySelector('label[for="markdownIn"]');
+  if (labelMarkdownIn) labelMarkdownIn.textContent = t.importPasteLabel;
+
+  const generateBtn = document.getElementById('generateBtn');
+  if (generateBtn) generateBtn.textContent = t.generateBtn;
+  const copyBtn = document.getElementById('copyBtn');
+  if (copyBtn) copyBtn.textContent = t.copyBtn;
+  const applyBtn = document.getElementById('applyTeamCount');
+  if (applyBtn) applyBtn.textContent = t.applyBtn;
   const importTitleEl = document.getElementById('import-title');
   if (importTitleEl) importTitleEl.textContent = t.importTitle;
-  const importLbl = document.querySelector('label[for="markdownIn"]');
-  if (importLbl) importLbl.textContent = t.importPasteLabel;
   const importBtn = document.getElementById('importBtn');
   if (importBtn) importBtn.textContent = t.importBtn;
+  const clearBtn = document.getElementById('clear-import');
+  if (clearBtn) clearBtn.textContent = t.importClear;
+
+  const footerEl = document.getElementById('footer-note');
+  if (footerEl) footerEl.textContent = t.footerNote;
 }

@@ -79,7 +79,23 @@ suite('dom helpers', () => {
             'copyBtn',
             'applyTeamCount',
             'includeTeamNamesLabel',
-            'import-title'
+            'import-title',
+            'sidebar-badge',
+            'sidebar-subtitle',
+            'language-label',
+            'journey-hint',
+            'topbar-eyebrow',
+            'topbar-caption',
+            'config-subtitle',
+            'markdown-format-label',
+            'teams-subtitle',
+            'import-subtitle',
+            'generate-subtitle',
+            'markdown-heading',
+            'guidance-title',
+            'guidance-subtitle',
+            'footer-note',
+            'clear-import'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           const labelTeam = new ElementStub('label', document);
@@ -92,6 +108,18 @@ suite('dom helpers', () => {
           document.setQuerySelector('label[for="shiftDays"]', labelShift);
           document.setQuerySelector('label[for="startDate"]', labelStart);
           document.setQuerySelector('label[for="markdownIn"]', labelImport);
+          const journeyItems = Array.from({ length: 4 }, (_, idx) => {
+            const el = new ElementStub('li', document);
+            el.setAttribute('data-index', String(idx));
+            return el;
+          });
+          document.setQuerySelector('[data-i18n-list="journey"]', journeyItems);
+          const guidanceItems = Array.from({ length: 3 }, (_, idx) => {
+            const el = new ElementStub('li', document);
+            el.setAttribute('data-index', String(idx));
+            return el;
+          });
+          document.setQuerySelector('[data-i18n-list="guidance"]', guidanceItems);
         }
       }
     );

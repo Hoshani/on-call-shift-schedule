@@ -113,11 +113,19 @@ class DocumentStub {
   }
 
   querySelector(selector) {
-    return this.queryMap.get(selector) || null;
+    const value = this.queryMap.get(selector);
+    if (!value) return null;
+    return Array.isArray(value) ? value[0] : value;
   }
 
   setQuerySelector(selector, element) {
     this.queryMap.set(selector, element);
+  }
+
+  querySelectorAll(selector) {
+    const value = this.queryMap.get(selector);
+    if (!value) return [];
+    return Array.isArray(value) ? value : [value];
   }
 }
 
