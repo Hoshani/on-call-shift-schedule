@@ -8,12 +8,12 @@ async function getMarkdown(page) {
   return page.locator('#markdownOut').evaluate((el: HTMLTextAreaElement) => el.value);
 }
 
-async function getBodySansLanguageSelect(page) {
-  const [bodyText, optionTexts] = await Promise.all([
+async function getBodySansLanguageControls(page) {
+  const [bodyText, langTexts] = await Promise.all([
     page.evaluate(() => document.body.innerText),
-    page.evaluate(() => Array.from(document.querySelectorAll('#langSelect option')).map((opt) => opt.textContent || ''))
+    page.evaluate(() => Array.from(document.querySelectorAll('[data-lang-button]')).map((btn) => btn.textContent || ''))
   ]);
-  return optionTexts.reduce((acc, option) => (option ? acc.split(option).join('') : acc), bodyText);
+  return langTexts.reduce((acc, label) => (label ? acc.split(label).join('') : acc), bodyText);
 }
 
 const hasArabic = (text: string) => /[\u0600-\u06FF]/.test(text);
@@ -22,7 +22,7 @@ const hasLatin = (text: string) => /[A-Za-z]/.test(text);
 test.describe('On-Call Shift Schedule', () => {
   test('generates schedule, toggles markdown output, and re-imports blanks', async ({ page }) => {
     await page.goto(APP_URL);
-    await page.selectOption('#langSelect', 'en');
+    await page.click('#lang-btn-en');
 
     await page.click('#tab-teams');
     await page.fill('#teamName_0', 'Team Alpha');
@@ -77,11 +77,11 @@ test.describe('On-Call Shift Schedule', () => {
   test('language toggle keeps locale-specific text isolated', async ({ page }) => {
     await page.goto(APP_URL);
 
-    const arabicView = (await getBodySansLanguageSelect(page)).replace(/\s+/g, '');
+    const arabicView = (await getBodySansLanguageControls(page)).replace(/\s+/g, '');
     expect(hasLatin(arabicView)).toBeFalsy();
 
-    await page.selectOption('#langSelect', 'en');
-    const englishView = (await getBodySansLanguageSelect(page)).replace(/\s+/g, '');
+    await page.click('#lang-btn-en');
+    const englishView = (await getBodySansLanguageControls(page)).replace(/\s+/g, '');
     expect(hasArabic(englishView)).toBeFalsy();
   });
 });

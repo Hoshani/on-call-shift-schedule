@@ -6,6 +6,9 @@ window.addEventListener('DOMContentLoaded', () => {
   initTeams(n);
   renderTeamsForm();
 
+  if (!state.theme) state.theme = 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+
   // التاريخ الافتراضي = الأحد من نفس أسبوع اليوم
   const startDateEl = document.getElementById('startDate');
   if (startDateEl) {
@@ -50,6 +53,19 @@ window.addEventListener('DOMContentLoaded', () => {
 
   activateTab(state.activeTab || 'schedule');
 
+  const langButtons = Array.from(document.querySelectorAll('[data-lang-button]'));
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.getAttribute('data-lang');
+      if (!lang || lang === state.currentLang) return;
+      state.currentLang = lang;
+      renderTeamsForm();
+      if (state.scheduleData.length) rebuildScheduleTable();
+      buildMarkdown();
+      translateStatic();
+    });
+  });
+
   document.getElementById('generateBtn').addEventListener('click', () => {
     generateSchedule();
     rebuildScheduleTable();
@@ -65,18 +81,6 @@ window.addEventListener('DOMContentLoaded', () => {
       .then(() => showToast(state.currentLang === 'ar' ? 'تم النسخ' : 'Copied', 'success'))
       .catch(() => showToast(state.currentLang === 'ar' ? 'تعذر النسخ' : 'Copy failed', 'error'));
   });
-
-  // تبديل اللغة
-  const langSel = document.getElementById('langSelect');
-  if (langSel) {
-    langSel.addEventListener('change', (e) => {
-      state.currentLang = e.target.value;
-      renderTeamsForm();
-      if (state.scheduleData.length) rebuildScheduleTable();
-      buildMarkdown();
-      translateStatic();
-    });
-  }
 
   // زر الاستيراد
   const importBtn = document.getElementById('importBtn');
@@ -96,6 +100,15 @@ window.addEventListener('DOMContentLoaded', () => {
   if (includeTeamsCheckbox) {
     includeTeamsCheckbox.addEventListener('change', () => {
       buildMarkdown();
+    });
+  }
+
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      translateStatic();
     });
   }
 

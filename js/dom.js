@@ -257,6 +257,33 @@ function translateStatic() {
   const tabImportEl = document.getElementById('tab-import');
   if (tabImportEl) tabImportEl.textContent = t.tabImport;
 
+  document.querySelectorAll('[data-lang-button]').forEach((btn) => {
+    const lang = btn.getAttribute('data-lang');
+    if (lang === 'ar') {
+      if (t.langButtonAr) btn.textContent = t.langButtonAr;
+      if (t.langButtonArLabel) {
+        btn.setAttribute('aria-label', t.langButtonArLabel);
+        btn.setAttribute('title', t.langButtonArLabel);
+      }
+    } else if (lang === 'en') {
+      if (t.langButtonEn) btn.textContent = t.langButtonEn;
+      if (t.langButtonEnLabel) {
+        btn.setAttribute('aria-label', t.langButtonEnLabel);
+        btn.setAttribute('title', t.langButtonEnLabel);
+      }
+    }
+    btn.classList.toggle('is-active', lang === state.currentLang);
+  });
+
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    const nextLabel = state.theme === 'dark' ? t.themeToggleLight : t.themeToggleDark;
+    themeToggle.textContent = state.theme === 'dark' ? '🌙' : '☀';
+    themeToggle.setAttribute('aria-label', nextLabel);
+    themeToggle.setAttribute('title', nextLabel);
+    themeToggle.setAttribute('aria-pressed', state.theme === 'dark' ? 'true' : 'false');
+  }
+
   document.querySelectorAll('[data-i18n-list="guidance"]').forEach((el) => {
     const idx = parseInt(el.getAttribute('data-index') || '0', 10);
     if (Number.isFinite(idx) && t.guidanceList && t.guidanceList[idx]) {

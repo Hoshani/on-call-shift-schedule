@@ -13,12 +13,19 @@
   <div class="zen-shell">
     <main class="zen-main">
       <div class="zen-topbar">
-        <div class="stack-sm">
+        <div class="zen-topbar__info stack-sm">
           <span class="zen-topbar__eyebrow" id="topbar-eyebrow">مساحة إدارة المناوبات</span>
           <h2 class="zen-topbar__title" id="main-title">مولد جدول المناوبات</h2>
         </div>
-        <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
+        <div class="zen-topbar__actions" role="toolbar" aria-label="تخصيص الواجهة">
+          <div class="zen-pill-group" role="group" aria-label="تغيير اللغة">
+            <button type="button" class="zen-pill is-active" id="lang-btn-ar" data-lang-button data-lang="ar">ع</button>
+            <button type="button" class="zen-pill" id="lang-btn-en" data-lang-button data-lang="en">En</button>
+          </div>
+          <button type="button" id="themeToggle" class="btn btn-ghost btn-icon" aria-pressed="true">🌙</button>
+        </div>
       </div>
+      <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
 
       <nav class="zen-tabs" role="tablist">
         <button type="button" class="zen-tab is-active" data-tab-target="schedule" id="tab-schedule">لوحة التوليد</button>

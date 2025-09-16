@@ -113,6 +113,18 @@ suite('dom helpers', () => {
             return el;
           });
           document.setQuerySelector('[data-i18n-list="guidance"]', guidanceItems);
+
+          const langAr = new ElementStub('button', document);
+          langAr.setAttribute('data-lang', 'ar');
+          langAr.setAttribute('data-lang-button', '');
+          document.registerElement('lang-btn-ar', langAr);
+          const langEn = new ElementStub('button', document);
+          langEn.setAttribute('data-lang', 'en');
+          langEn.setAttribute('data-lang-button', '');
+          document.registerElement('lang-btn-en', langEn);
+          const themeToggle = new ElementStub('button', document);
+          document.registerElement('themeToggle', themeToggle);
+          document.setQuerySelector('[data-lang-button]', [langAr, langEn]);
         }
       }
     );

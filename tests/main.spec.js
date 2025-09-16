@@ -17,17 +17,18 @@ suite('main bootstrap', () => {
             'generateBtn',
             'copyBtn',
             'markdownOut',
-            'langSelect',
             'importBtn',
             'teamsContainer',
             'scheduleContainer',
-            'includeTeamNames',
             'includeTeamNamesLabel',
             'config-title',
             'teams-title',
             'generate-title',
             'import-title',
-            'markdownIn'
+            'markdownIn',
+            'lang-btn-ar',
+            'lang-btn-en',
+            'themeToggle'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           // inputs need default types/values
@@ -74,6 +75,19 @@ suite('main bootstrap', () => {
 
           document.setQuerySelector('.zen-tab', [tabSchedule, tabSettings, tabTeams, tabImport]);
           document.setQuerySelector('.zen-tab-panel', [schedulePanel, settingsPanel, teamsPanel, importPanel]);
+
+          const langAr = document.getElementById('lang-btn-ar');
+          langAr.className = 'zen-pill is-active';
+          langAr.setAttribute('data-lang', 'ar');
+          langAr.setAttribute('data-lang-button', '');
+          const langEn = document.getElementById('lang-btn-en');
+          langEn.className = 'zen-pill';
+          langEn.setAttribute('data-lang', 'en');
+          langEn.setAttribute('data-lang-button', '');
+          document.setQuerySelector('[data-lang-button]', [langAr, langEn]);
+
+          const themeToggle = document.getElementById('themeToggle');
+          themeToggle.className = 'btn btn-ghost btn-icon';
         }
       }
     );
@@ -93,5 +107,13 @@ suite('main bootstrap', () => {
     // ensure generate button wired
     const generateBtn = document.getElementById('generateBtn');
     expect(generateBtn.eventListeners.click.length).toBe(1);
+
+    const langEn = document.getElementById('lang-btn-en');
+    expect(langEn.eventListeners.click.length).toBe(1);
+
+    const themeToggle = document.getElementById('themeToggle');
+    expect(themeToggle.eventListeners.click.length).toBe(1);
+
+    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 });

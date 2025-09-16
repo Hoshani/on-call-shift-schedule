@@ -2,5 +2,6 @@ const state = {
   currentLang: 'ar',
   teams: [],        // [{ name, members: [] }]
   scheduleData: [], // [{ start, end, assignments: { [teamName]: member } }]
-  activeTab: 'schedule'
+  activeTab: 'schedule',
+  theme: 'dark'
 };
