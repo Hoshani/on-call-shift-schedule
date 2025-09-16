@@ -35,6 +35,13 @@
 
       <div class="zen-tab-panels">
         <div class="zen-tab-panel is-active" data-tab-panel="generate">
+          <section class="zen-panel" aria-labelledby="teams-title">
+            <div class="zen-panel__header">
+              <h2 class="zen-panel__title" id="teams-title">الفرق</h2>
+            </div>
+            <div id="teamsContainer" class="teams-grid"></div>
+          </section>
+
           <section aria-labelledby="generate-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="generate-title">التوليد</h2>
@@ -63,13 +70,6 @@
                 <textarea id="markdownOut" rows="12" class="textarea" disabled placeholder="سيتم توليد نص الماركداون هنا تلقائيًا"></textarea>
               </div>
             </div>
-          </section>
-
-          <section class="zen-panel" aria-labelledby="teams-title">
-            <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="teams-title">الفرق</h2>
-            </div>
-            <div id="teamsContainer" class="stack-lg"></div>
           </section>
         </div>
 

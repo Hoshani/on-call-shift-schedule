@@ -10,31 +10,33 @@ function renderTeamsForm(focusId) {
   container.innerHTML = '';
 
   state.teams.forEach((team, tIndex) => {
-    const section = document.createElement('section');
-    section.className = 'card';
+    const card = document.createElement('section');
+    card.className = 'team-card';
 
-    const h3 = document.createElement('h3');
-    h3.className = 'card-title';
-    h3.textContent = team.name;
-    section.appendChild(h3);
+    const headerRow = document.createElement('div');
+    headerRow.className = 'team-card__header';
+    const title = document.createElement('h3');
+    title.className = 'team-card__title';
+    title.textContent = team.name;
+    headerRow.appendChild(title);
+    card.appendChild(headerRow);
 
-    // اسم الفريق
-    const nameWrap = document.createElement('div');
-    nameWrap.className = 'space-y-2';
-    const nameLbl = document.createElement('label');
-    nameLbl.className = 'label';
-    nameLbl.textContent = t.teamName + ":";
-    const nameInp = document.createElement('input');
-    nameInp.id = 'teamName_' + tIndex;
-    nameInp.value = team.name;
-    nameInp.className = 'input w-48';
-    nameInp.addEventListener('focusout', (e) => {
+    const nameRow = document.createElement('div');
+    nameRow.className = 'team-card__row';
+    const nameLabel = document.createElement('span');
+    nameLabel.className = 'team-card__label';
+    nameLabel.textContent = t.teamName;
+    const nameInput = document.createElement('input');
+    nameInput.id = 'teamName_' + tIndex;
+    nameInput.value = team.name;
+    nameInput.className = 'input';
+    nameInput.addEventListener('focusout', (e) => {
       const oldName = team.name;
       const newName = (e.target.value || (t.teamName + ' ' + (tIndex + 1))).trim();
       if (oldName !== newName) {
         state.teams[tIndex].name = newName;
         if (state.scheduleData.length) {
-          state.scheduleData.forEach(row => {
+          state.scheduleData.forEach((row) => {
             if (row.assignments[oldName] !== undefined) {
               row.assignments[newName] = row.assignments[oldName];
               delete row.assignments[oldName];
@@ -47,73 +49,79 @@ function renderTeamsForm(focusId) {
       }
       renderTeamsForm();
     });
-    nameWrap.appendChild(nameLbl);
-    nameWrap.appendChild(nameInp);
-    section.appendChild(nameWrap);
+    nameRow.appendChild(nameLabel);
+    nameRow.appendChild(nameInput);
+    card.appendChild(nameRow);
 
-    // إضافة عضو
-    const addWrap = document.createElement('div');
-    addWrap.className = 'flex items-center gap-2 mt-4';
-    const addLbl = document.createElement('label');
-    addLbl.className = 'label';
-    addLbl.textContent = t.newMember + ":";
-    const memberInp = document.createElement('input');
-    memberInp.id = 'memberInp_' + tIndex;
-    memberInp.placeholder = t.newMember;
-    memberInp.className = 'input w-48';
+    const addRow = document.createElement('div');
+    addRow.className = 'team-card__row team-card__row--add';
+    const addLabel = document.createElement('span');
+    addLabel.className = 'team-card__label';
+    addLabel.textContent = t.newMember;
+    const addInput = document.createElement('input');
+    addInput.id = 'memberInp_' + tIndex;
+    addInput.placeholder = t.newMember;
+    addInput.className = 'input';
     const addBtn = document.createElement('button');
     addBtn.type = 'button';
     addBtn.textContent = t.add;
-    addBtn.className = 'btn btn-ghost';
+    addBtn.className = 'btn btn-outline btn-sm';
     addBtn.addEventListener('click', () => {
-      const name = (memberInp.value || '').trim();
+      const name = (addInput.value || '').trim();
       if (!name) return;
       if (memberExistsInTeam(tIndex, name)) {
-        showToast(state.currentLang === "ar" ? "هذا العضو موجود بالفعل في نفس الفريق." : "Member already exists in this team.", 'warning');
+        showToast(state.currentLang === 'ar' ? 'هذا العضو موجود بالفعل في نفس الفريق.' : 'Member already exists in this team.', 'warning');
         return;
       }
       state.teams[tIndex].members.push(name);
-      memberInp.value = '';
-      renderTeamsForm(memberInp.id);
+      addInput.value = '';
+      renderTeamsForm(addInput.id);
     });
-    memberInp.addEventListener('keydown', (e) => {
+    addInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
         addBtn.click();
       }
     });
-    addWrap.appendChild(addLbl);
-    addWrap.appendChild(memberInp);
-    addWrap.appendChild(addBtn);
-    section.appendChild(addWrap);
+    addRow.appendChild(addLabel);
+    addRow.appendChild(addInput);
+    const addActions = document.createElement('div');
+    addActions.className = 'team-card__actions';
+    addActions.appendChild(addBtn);
+    addRow.appendChild(addActions);
+    card.appendChild(addRow);
 
-    // قائمة الأعضاء
-    const listTitle = document.createElement('h4');
-    listTitle.className = 'text-base font-semibold mt-6';
-    listTitle.textContent = t.members;
-    const ul = document.createElement('ul');
-    ul.className = 'space-y-2';
-    team.members.forEach((m, mIndex) => {
-      const li = document.createElement('li');
-      li.className = 'flex items-center gap-2';
+    const membersHeader = document.createElement('div');
+    membersHeader.className = 'team-card__section-title';
+    membersHeader.textContent = t.members;
+    card.appendChild(membersHeader);
+
+    const membersList = document.createElement('div');
+    membersList.className = 'team-members';
+    team.members.forEach((member, memberIndex) => {
+      const row = document.createElement('div');
+      row.className = 'team-member-row';
       const nameSpan = document.createElement('span');
-      nameSpan.textContent = m;
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.textContent = t.delete;
-      delBtn.className = 'btn-red btn-red-outline btn-sm';
-      delBtn.addEventListener('click', () => {
-        state.teams[tIndex].members.splice(mIndex, 1);
+      nameSpan.className = 'team-member-name';
+      nameSpan.textContent = member;
+      const actions = document.createElement('div');
+      actions.className = 'team-member-actions';
+      const deleteBtn = document.createElement('button');
+      deleteBtn.type = 'button';
+      deleteBtn.textContent = t.delete;
+      deleteBtn.className = 'btn btn-ghost btn-sm';
+      deleteBtn.addEventListener('click', () => {
+        state.teams[tIndex].members.splice(memberIndex, 1);
         renderTeamsForm();
       });
-      li.appendChild(nameSpan);
-      li.appendChild(delBtn);
-      ul.appendChild(li);
+      actions.appendChild(deleteBtn);
+      row.appendChild(nameSpan);
+      row.appendChild(actions);
+      membersList.appendChild(row);
     });
-    section.appendChild(listTitle);
-    section.appendChild(ul);
+    card.appendChild(membersList);
 
-    container.appendChild(section);
+    container.appendChild(card);
   });
 
   if (focusId) {
