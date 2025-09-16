@@ -13,7 +13,7 @@ suite('main bootstrap', () => {
             'periodCount',
             'shiftDays',
             'startDate',
-            'applyTeamCount',
+            'applySettings',
             'generateBtn',
             'copyBtn',
             'markdownOut',
@@ -122,6 +122,11 @@ suite('main bootstrap', () => {
 
     const themeToggle = document.getElementById('themeToggle');
     expect(themeToggle.eventListeners.click.length).toBe(1);
+
+    const applySettings = document.getElementById('applySettings');
+    expect(applySettings.eventListeners.click.length).toBe(1);
+    const resetSettings = document.getElementById('resetSettings');
+    expect(resetSettings.eventListeners.click.length).toBe(1);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
 

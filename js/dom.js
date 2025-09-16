@@ -320,13 +320,18 @@ function translateStatic() {
   if (labelStartDate) labelStartDate.textContent = t.startDate;
   const labelMarkdownIn = document.querySelector('label[for="markdownIn"]');
   if (labelMarkdownIn) labelMarkdownIn.textContent = t.importPasteLabel;
-
   const generateBtn = document.getElementById('generateBtn');
   if (generateBtn) generateBtn.textContent = t.generateBtn;
   const copyBtn = document.getElementById('copyBtn');
   if (copyBtn) copyBtn.textContent = t.copyBtn;
-  const applyBtn = document.getElementById('applyTeamCount');
+  const applyBtn = document.getElementById('applySettings');
   if (applyBtn) applyBtn.textContent = t.applyBtn;
+  const resetSettingsBtn = document.getElementById('resetSettings');
+  if (resetSettingsBtn) resetSettingsBtn.textContent = t.resetSettingsBtn;
+  const resetDataTitle = document.getElementById('resetDataTitle');
+  if (resetDataTitle) resetDataTitle.textContent = t.resetDataTitle;
+  const resetDataDescription = document.getElementById('resetDataDescription');
+  if (resetDataDescription) resetDataDescription.textContent = t.resetDataDescription;
   const importTitleEl = document.getElementById('import-title');
   if (importTitleEl) importTitleEl.textContent = t.importTitle;
   const importBtn = document.getElementById('importBtn');

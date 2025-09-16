@@ -77,7 +77,7 @@ suite('dom helpers', () => {
             'generate-title',
             'generateBtn',
             'copyBtn',
-            'applyTeamCount',
+            'applySettings',
             'includeTeamNamesLabel',
             'import-title',
             'markdown-heading',

@@ -40,6 +40,16 @@ button, input, textarea, select {
   display: none !important;
 }
 
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 :root {
   --zen-body-bg: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 60%, #dbeafe 100%);
   --zen-body-text: #0f172a;
@@ -275,6 +285,37 @@ button, input, textarea, select {
 .team-member-actions {
   display: flex;
   gap: 0.5rem;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.settings-danger {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--zen-radius);
+  border: 1px solid var(--zen-border);
+  background: var(--zen-surface-0);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings-danger__info h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--zen-text-strong);
+}
+
+.settings-danger__info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--zen-text-muted);
 }
 
 .zen-topbar {

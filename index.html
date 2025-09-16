@@ -82,29 +82,35 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="teamCount" class="label">عدد الفرق</label>
-                <div class="control-inline">
-                  <input id="teamCount" type="number" min="1" value="2" class="input" />
-                  <button type="button" id="applyTeamCount" class="btn btn-outline btn-sm">تطبيق</button>
-                </div>
+                <input id="teamCount" type="number" min="1" value="2" class="input" inputmode="numeric" />
               </div>
 
               <div class="form-field">
                 <label for="periodCount" class="label">عدد الفترات</label>
-                <input id="periodCount" type="number" min="1" value="4" class="input" />
+                <input id="periodCount" type="number" min="1" value="4" class="input" inputmode="numeric" />
               </div>
 
               <div class="form-field">
                 <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
-                <input id="shiftDays" type="number" min="1" value="7" class="input" />
+                <input id="shiftDays" type="number" min="1" value="7" class="input" inputmode="numeric" />
               </div>
 
               <div class="form-field">
                 <label for="startDate" class="label">تاريخ بداية الجدول</label>
-                <input id="startDate" type="date" class="input" />
+                <input id="startDate" type="date" class="input" pattern="\d{4}-\d{2}-\d{2}" />
               </div>
             </div>
 
-            <div class="zen-panel__actions">
+            <div class="zen-panel__actions settings-actions">
+              <button type="button" id="applySettings" class="btn btn-primary">تطبيق الإعدادات</button>
+              <button type="button" id="resetSettings" class="btn btn-ghost">إرجاع القيم الافتراضية</button>
+            </div>
+
+            <div class="settings-danger" aria-labelledby="resetDataTitle">
+              <div class="settings-danger__info">
+                <h3 id="resetDataTitle">حذف بيانات المتصفح</h3>
+                <p id="resetDataDescription">سيتم حذف الجداول المحفوظة والتفضيلات المخزنة عند الضغط على الزر أدناه.</p>
+              </div>
               <button type="button" id="resetAll" class="btn btn-red">إعادة ضبط البيانات</button>
             </div>
           </section>
@@ -135,7 +141,8 @@
             </section>
           </section>
         </div>
-      </div>      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة.</footer>
+      </div>
+      <footer class="zen-footer" id="footer-note">© 2025 زن أوبس للمناوبات</footer>
     </main>
   </div>
 

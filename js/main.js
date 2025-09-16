@@ -13,22 +13,55 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // التاريخ الافتراضي = الأحد من نفس أسبوع اليوم
   const startDateEl = document.getElementById('startDate');
-  if (startDateEl) {
-    const today = new Date();
-    const dayOfWeek = today.getDay(); // 0 = الأحد
-    const sunday = new Date(today);
-    sunday.setHours(0, 0, 0, 0);
-    sunday.setDate(today.getDate() - dayOfWeek);
-    startDateEl.value = formatDateInput(sunday);
+  if (startDateEl && !startDateEl.value) {
+    startDateEl.value = computeDefaultStartDate();
   }
 
-  // أحداث رئيسية
-  document.getElementById('applyTeamCount').addEventListener('click', () => {
-    const n2 = parseInt(document.getElementById('teamCount').value, 10);
-    if (!Number.isInteger(n2) || n2 < 1) return;
-    resizeTeams(n2);
-    renderTeamsForm();
-  });
+  const applySettingsBtn = document.getElementById('applySettings');
+  if (applySettingsBtn) {
+    applySettingsBtn.addEventListener('click', () => {
+      const teamCountEl = document.getElementById('teamCount');
+      const periodCountEl = document.getElementById('periodCount');
+      const shiftDaysEl = document.getElementById('shiftDays');
+      const startDateEl = document.getElementById('startDate');
+
+      const teamCount = parseInt(teamCountEl && teamCountEl.value, 10);
+      if (!Number.isInteger(teamCount) || teamCount < 1) {
+        showToast(state.currentLang === 'ar' ? 'عدد الفرق غير صالح' : 'Invalid team count', 'error');
+        return;
+      }
+
+      const periodCount = parseInt(periodCountEl && periodCountEl.value, 10);
+      if (!Number.isInteger(periodCount) || periodCount < 1) {
+        showToast(i18n[state.currentLang].applyPeriodError || (state.currentLang === 'ar' ? 'عدد الفترات غير صالح' : 'Invalid period count'), 'error');
+        return;
+      }
+
+      const shiftDays = parseInt(shiftDaysEl && shiftDaysEl.value, 10);
+      if (!Number.isInteger(shiftDays) || shiftDays < 1) {
+        showToast(i18n[state.currentLang].applyShiftError || (state.currentLang === 'ar' ? 'مدة المناوبة غير صالحة' : 'Invalid shift length'), 'error');
+        return;
+      }
+
+      if (startDateEl) {
+        const raw = (startDateEl.value || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+          showToast(state.currentLang === 'ar' ? 'صيغة تاريخ البداية غير صالحة' : 'Invalid start date format', 'error');
+          return;
+        }
+        const parsed = new Date(raw + 'T00:00:00');
+        if (Number.isNaN(parsed.getTime())) {
+          showToast(state.currentLang === 'ar' ? 'تاريخ البداية غير صالح' : 'Invalid start date', 'error');
+          return;
+        }
+        startDateEl.value = formatDateInput(parsed);
+      }
+
+      resizeTeams(teamCount);
+      renderTeamsForm();
+      showToast(i18n[state.currentLang].settingsApplied, 'success');
+    });
+  }
 
   const tabButtons = Array.from(document.querySelectorAll('.zen-tab'));
   const tabPanels = Array.from(document.querySelectorAll('.zen-tab-panel'));
@@ -137,6 +170,23 @@ window.addEventListener('DOMContentLoaded', () => {
     refreshSavedBtn.addEventListener('click', () => loadSavedSchedulesIntoState());
   }
 
+  const resetSettingsBtn = document.getElementById('resetSettings');
+  if (resetSettingsBtn) {
+    resetSettingsBtn.addEventListener('click', () => {
+      const teamCountEl = document.getElementById('teamCount');
+      const periodCountEl = document.getElementById('periodCount');
+      const shiftDaysEl = document.getElementById('shiftDays');
+      const startDateEl = document.getElementById('startDate');
+      if (teamCountEl) teamCountEl.value = '2';
+      if (periodCountEl) periodCountEl.value = '4';
+      if (shiftDaysEl) shiftDaysEl.value = '7';
+      if (startDateEl) startDateEl.value = computeDefaultStartDate();
+      resizeTeams(2);
+      renderTeamsForm();
+      showToast(i18n[state.currentLang].settingsReset, 'info');
+    });
+  }
+
   const helpButton = document.getElementById('helpButton');
   const helpClose = document.getElementById('helpClose');
   const helpPrev = document.getElementById('helpPrev');
@@ -216,6 +266,15 @@ const STORAGE_KEYS = {
   prefs: 'oncall_prefs_v1',
   schedules: 'oncall_schedules_v1'
 };
+
+function computeDefaultStartDate() {
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const sunday = new Date(today);
+  sunday.setHours(0, 0, 0, 0);
+  sunday.setDate(today.getDate() - dayOfWeek);
+  return formatDateInput(sunday);
+}
 
 function readFromStorage(key, fallback) {
   try {
