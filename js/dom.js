@@ -159,7 +159,7 @@ function rebuildScheduleTable() {
     const tr = document.createElement('tr');
 
     const tdDate = document.createElement('td');
-    tdDate.textContent = formatDate(row.start) + ' - ' + formatDate(row.end);
+    tdDate.textContent = formatDateForCalendar(row.start, state.calendar) + ' - ' + formatDateForCalendar(row.end, state.calendar);
     tr.appendChild(tdDate);
 
     state.teams.forEach((team) => {
@@ -202,10 +202,12 @@ function rebuildScheduleTable() {
 function buildMarkdown() {
   const t = i18n[state.currentLang];
   let md = t.mdHeader + "\n\n";
+  const calendarTag = state.calendar === 'umalqura' ? 'umalqura' : 'gregorian';
+  md += `[Calendar: ${calendarTag}]\n\n`;
   const includeTeams = document.getElementById('includeTeamNames').checked;
 
   state.scheduleData.forEach(row => {
-    md += `*${formatDate(row.start)} - ${formatDate(row.end)}*\n`;
+    md += `*${formatDateForCalendar(row.start, state.calendar)} - ${formatDateForCalendar(row.end, state.calendar)}*\n`;
     state.teams.forEach(team => {
       const val = row.assignments[team.name] || '';
       md += includeTeams ? `- ${val} (${team.name})\n` : `- ${val}\n`;
@@ -254,6 +256,18 @@ function translateStatic() {
     refreshSavedEl.setAttribute('aria-label', t.refreshSaved);
     refreshSavedEl.setAttribute('title', t.refreshSaved);
   }
+
+  const calendarLabel = document.getElementById('calendar-label');
+  if (calendarLabel) calendarLabel.textContent = t.calendarLabel;
+  document.querySelectorAll('[data-calendar-option]').forEach((btn) => {
+    const value = btn.getAttribute('data-calendar');
+    if (value === 'umalqura') {
+      btn.textContent = t.calendarHijri;
+    } else {
+      btn.textContent = t.calendarGregorian;
+    }
+    btn.classList.toggle('is-active', value === state.calendar);
+  });
 
   document.querySelectorAll('[data-lang-button]').forEach((btn) => {
     const lang = btn.getAttribute('data-lang');

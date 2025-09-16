@@ -19,5 +19,6 @@ const state = {
   activeTab: 'generate',
   theme: 'dark',
   savedSchedules: [],
-  helpStep: 0
+  helpStep: 0,
+  calendar: 'gregorian'
 };

@@ -43,7 +43,10 @@ suite('main bootstrap', () => {
             'helpBody',
             'savedSchedulesTitle',
             'savedSchedulesList',
-            'refreshSaved'
+            'refreshSaved',
+            'calendar-label',
+            'calendar-gregorian',
+            'calendar-umalqura'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           // inputs need default types/values
@@ -95,6 +98,16 @@ suite('main bootstrap', () => {
           langEn.setAttribute('data-lang-button', '');
           document.setQuerySelector('[data-lang-button]', [langAr, langEn]);
 
+          const calGreg = document.getElementById('calendar-gregorian');
+          calGreg.className = 'zen-pill is-active';
+          calGreg.setAttribute('data-calendar', 'gregorian');
+          calGreg.setAttribute('data-calendar-option', '');
+          const calHijri = document.getElementById('calendar-umalqura');
+          calHijri.className = 'zen-pill';
+          calHijri.setAttribute('data-calendar', 'umalqura');
+          calHijri.setAttribute('data-calendar-option', '');
+          document.setQuerySelector('[data-calendar-option]', [calGreg, calHijri]);
+
           const themeToggle = document.getElementById('themeToggle');
           themeToggle.className = 'btn btn-ghost btn-icon';
         }
@@ -127,6 +140,10 @@ suite('main bootstrap', () => {
     expect(applySettings.eventListeners.click.length).toBe(1);
     const resetSettings = document.getElementById('resetSettings');
     expect(resetSettings.eventListeners.click.length).toBe(1);
+    const calendarGreg = document.getElementById('calendar-gregorian');
+    expect(calendarGreg.eventListeners.click.length).toBe(1);
+    const calendarHijri = document.getElementById('calendar-umalqura');
+    expect(calendarHijri.eventListeners.click.length).toBe(1);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
 

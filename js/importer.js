@@ -13,7 +13,14 @@ function importMarkdown() {
     return;
   }
 
-  const { periods, teamOrder, teamMembersMap } = parsed;
+  const { periods, teamOrder, teamMembersMap, calendar } = parsed;
+
+  if (calendar) {
+    state.calendar = calendar;
+    if (typeof setCalendarSelection === 'function') {
+      setCalendarSelection(calendar, { persist: true, silent: false });
+    }
+  }
 
   // 1) عدد الفرق
   let desiredTeamCount = 0;
@@ -95,25 +102,30 @@ function importMarkdown() {
 }
 
 function parseMarkdownToSchedule(md) {
-  const lines = md.split(/\r?\n/).map(s => s.trimEnd());
-  const periodHeaderRE = /^\*(\d{4}\/\d{2}\/\d{2})\s*-\s*(\d{4}\/\d{2}\/\d{2})\*\s*$/;
+  const lines = md.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const periodHeaderRE = /^\*(.+?)\s*-\s*(.+?)\*$/;
   const assignmentRE = /^-\s*(.*?)(?:\s*\((.+)\))?$/;
+  const calendarRE = /^\[calendar:\s*(.+)\]$/i;
 
   const periods = [];
   let current = null;
   const teamOrderSet = new Set();
   const teamMembersMap = new Map();
   let collectingOrdered = false;
+  let calendar = 'gregorian';
 
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line) continue;
+  for (const line of lines) {
+    const mCalendar = line.match(calendarRE);
+    if (mCalendar) {
+      calendar = mCalendar[1].trim().toLowerCase();
+      continue;
+    }
 
     const mPeriod = line.match(periodHeaderRE);
     if (mPeriod) {
       if (current) periods.push(current);
-      const start = parseYMD(mPeriod[1]);
-      const end = parseYMD(mPeriod[2]);
+      const start = parseCalendarToken(mPeriod[1], calendar);
+      const end = parseCalendarToken(mPeriod[2], calendar);
       current = { start, end, assignments: {}, ordered: [] };
       collectingOrdered = true;
       continue;
@@ -139,11 +151,17 @@ function parseMarkdownToSchedule(md) {
   if (current) periods.push(current);
 
   const teamOrder = Array.from(teamOrderSet);
-  return { periods, teamOrder, teamMembersMap };
+  return { periods, teamOrder, teamMembersMap, calendar };
 }
 
 function parseYMD(s) {
   // محلي للمستورد (لتقليل التبعيات). إن أردت استخدم utils.parseYMD وامسح هذا.
   const [y, m, d] = s.split('/').map(n => parseInt(n, 10));
   return new Date(y, m - 1, d);
+}
+
+function parseCalendarToken(token, calendar) {
+  const match = token.match(/\((\d{4}\/\d{2}\/\d{2})\)/);
+  const base = match ? match[1] : token.trim();
+  return parseYMD(base);
 }

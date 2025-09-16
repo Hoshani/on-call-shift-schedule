@@ -86,6 +86,9 @@ suite('dom helpers', () => {
             'tab-generate',
             'tab-settings',
             'tab-import',
+            'calendar-label',
+            'calendar-gregorian',
+            'calendar-umalqura',
             'savedSchedulesTitle',
             'helpTitle',
             'helpBody',
@@ -114,6 +117,16 @@ suite('dom helpers', () => {
           const themeToggle = new ElementStub('button', document);
           document.registerElement('themeToggle', themeToggle);
           document.setQuerySelector('[data-lang-button]', [langAr, langEn]);
+
+          const calGreg = new ElementStub('button', document);
+          calGreg.setAttribute('data-calendar', 'gregorian');
+          calGreg.setAttribute('data-calendar-option', '');
+          document.registerElement('calendar-gregorian', calGreg);
+          const calHijri = new ElementStub('button', document);
+          calHijri.setAttribute('data-calendar', 'umalqura');
+          calHijri.setAttribute('data-calendar-option', '');
+          document.registerElement('calendar-umalqura', calHijri);
+          document.setQuerySelector('[data-calendar-option]', [calGreg, calHijri]);
         }
       }
     );

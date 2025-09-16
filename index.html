@@ -99,6 +99,14 @@
                 <label for="startDate" class="label">تاريخ بداية الجدول</label>
                 <input id="startDate" type="date" class="input" pattern="\d{4}-\d{2}-\d{2}" />
               </div>
+
+              <div class="form-field">
+                <span class="label" id="calendar-label">نظام التقويم</span>
+                <div class="zen-pill-group calendar-toggle" role="group" aria-label="نظام التقويم">
+                  <button type="button" id="calendar-gregorian" class="zen-pill is-active" data-calendar-option data-calendar="gregorian">ميلادي</button>
+                  <button type="button" id="calendar-umalqura" class="zen-pill" data-calendar-option data-calendar="umalqura">أم القرى</button>
+                </div>
+              </div>
             </div>
 
             <div class="zen-panel__actions settings-actions">

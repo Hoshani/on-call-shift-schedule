@@ -23,3 +23,26 @@ function parseYMD(s) {
   const [y, m, d] = s.split('/').map(n => parseInt(n, 10));
   return new Date(y, m - 1, d);
 }
+
+function formatDateForCalendar(date, calendar) {
+  if (!(date instanceof Date)) return '';
+  if (calendar === 'umalqura' && typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+    try {
+      const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
+      const parts = formatter.formatToParts(date);
+      const map = {};
+      parts.forEach((part) => { map[part.type] = part.value; });
+      if (map.year && map.month && map.day) {
+        const hijri = `${map.year}/${map.month}/${map.day}`;
+        return `${hijri} (${formatDate(date)})`;
+      }
+    } catch (err) {
+      // ignore and fall back
+    }
+  }
+  return formatDate(date);
+}

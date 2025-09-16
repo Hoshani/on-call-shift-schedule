@@ -341,6 +341,15 @@ input[type=number]::-webkit-outer-spin-button {
   padding: 0.2rem;
 }
 
+.calendar-toggle {
+  width: 100%;
+}
+
+.calendar-toggle .zen-pill {
+  flex: 1;
+  text-align: center;
+}
+
 .zen-pill {
   border: none;
   background: transparent;

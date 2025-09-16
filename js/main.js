@@ -3,6 +3,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const prefs = loadPreferences();
   if (prefs.theme) state.theme = prefs.theme;
   if (prefs.lang) state.currentLang = prefs.lang;
+  if (prefs.calendar) state.calendar = prefs.calendar;
   document.documentElement.setAttribute('data-theme', state.theme || 'dark');
 
   // تهيئة عدد الفرق
@@ -87,6 +88,16 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   activateTab(state.activeTab || 'generate');
+
+  setCalendarSelection(state.calendar || 'gregorian', { silent: true });
+
+  const calendarButtons = Array.from(document.querySelectorAll('[data-calendar-option]'));
+  calendarButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const calendar = btn.getAttribute('data-calendar');
+      setCalendarSelection(calendar, { persist: true });
+    });
+  });
 
   const langButtons = Array.from(document.querySelectorAll('[data-lang-button]'));
   langButtons.forEach((btn) => {
@@ -183,6 +194,8 @@ window.addEventListener('DOMContentLoaded', () => {
       if (startDateEl) startDateEl.value = computeDefaultStartDate();
       resizeTeams(2);
       renderTeamsForm();
+      setCalendarSelection('gregorian', { persist: false, silent: false });
+      savePreferences({ calendar: 'gregorian' });
       showToast(i18n[state.currentLang].settingsReset, 'info');
     });
   }
@@ -276,6 +289,26 @@ function computeDefaultStartDate() {
   return formatDateInput(sunday);
 }
 
+function setCalendarSelection(value, options = {}) {
+  const calendar = value === 'umalqura' ? 'umalqura' : 'gregorian';
+  state.calendar = calendar;
+  if (typeof document !== 'undefined') {
+    const buttons = document.querySelectorAll('[data-calendar-option]');
+    buttons.forEach((btn) => {
+      const btnValue = btn.getAttribute('data-calendar');
+      btn.classList.toggle('is-active', btnValue === calendar);
+    });
+  }
+  if (options.persist) {
+    savePreferences({ calendar });
+  }
+  if (!options.silent) {
+    if (state.scheduleData.length) rebuildScheduleTable();
+    buildMarkdown();
+  }
+  renderSavedSchedules();
+}
+
 function readFromStorage(key, fallback) {
   try {
     if (typeof localStorage === 'undefined') return fallback;
@@ -318,10 +351,11 @@ function deepClone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function formatSavedLabel(startDate) {
+function formatSavedLabel(startDate, calendarOverride) {
   const t = i18n[state.currentLang];
   const prefix = t?.savedScheduleLabelPrefix || 'Schedule';
-  const base = startDate || formatDate(new Date());
+  const dateValue = startDate ? new Date(startDate) : new Date();
+  const base = formatDateForCalendar(dateValue, calendarOverride || state.calendar);
   return `${prefix} ${base}`;
 }
 
@@ -347,7 +381,10 @@ function renderSavedSchedules() {
     info.className = 'saved-schedule__info';
     const title = document.createElement('p');
     title.className = 'saved-schedule__title';
-    const label = formatSavedLabel(item.payload?.settings?.startDate || '');
+    const label = formatSavedLabel(
+      item.payload?.settings?.startDate || '',
+      item.payload?.settings?.calendar || state.calendar
+    );
     title.textContent = label;
     const meta = document.createElement('span');
     meta.className = 'saved-schedule__meta';
@@ -384,7 +421,7 @@ function persistCurrentSchedule(trigger) {
   const startDate = document.getElementById('startDate')?.value || '';
   const entry = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    label: formatSavedLabel(startDate),
+    label: formatSavedLabel(startDate, state.calendar),
     createdAt: new Date().toISOString(),
     payload: {
       teams: deepClone(state.teams),
@@ -396,7 +433,8 @@ function persistCurrentSchedule(trigger) {
       settings: {
         periodCount,
         shiftDays,
-        startDate
+        startDate,
+        calendar: state.calendar
       }
     }
   };
@@ -429,6 +467,9 @@ function loadScheduleEntry(id) {
     if (shiftEl) shiftEl.value = settings.shiftDays || '';
     const startEl = document.getElementById('startDate');
     if (startEl) startEl.value = settings.startDate || '';
+    if (settings.calendar) {
+      setCalendarSelection(settings.calendar, { persist: false });
+    }
   }
   renderTeamsForm();
   rebuildScheduleTable();
