@@ -284,7 +284,8 @@ function renderSavedSchedules() {
     info.className = 'saved-schedule__info';
     const title = document.createElement('p');
     title.className = 'saved-schedule__title';
-    title.textContent = item.label;
+    const label = formatSavedLabel(item.payload?.settings?.startDate || '');
+    title.textContent = label;
     const meta = document.createElement('span');
     meta.className = 'saved-schedule__meta';
     const created = formatDate(new Date(item.createdAt));
