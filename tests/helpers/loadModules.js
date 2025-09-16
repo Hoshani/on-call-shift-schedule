@@ -30,7 +30,8 @@ function createBaseContext({ withDom = false, alertFn } = {}) {
     navigator: {
       clipboard: {
         writeText: () => Promise.resolve()
-      }
+      },
+      language: 'en-US'
     },
     window
   };

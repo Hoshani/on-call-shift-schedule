@@ -23,8 +23,6 @@ test.describe('On-Call Shift Schedule', () => {
   test('generates schedule, toggles markdown output, and re-imports blanks', async ({ page }) => {
     await page.goto(APP_URL);
     await page.click('#lang-btn-en');
-
-    await page.click('#tab-teams');
     await page.fill('#teamName_0', 'Team Alpha');
     await page.fill('#teamName_1', 'Team Beta');
 
@@ -41,7 +39,7 @@ test.describe('On-Call Shift Schedule', () => {
     await page.fill('#shiftDays', '7');
     await page.fill('#startDate', SAMPLE_START);
 
-    await page.click('#tab-schedule');
+    await page.click('#tab-generate');
     await page.getByRole('button', { name: 'Generate Schedule' }).click();
 
     const rows = page.locator('#scheduleContainer tbody tr');

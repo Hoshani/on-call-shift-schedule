@@ -219,11 +219,6 @@ function translateStatic() {
   const mainTitleEl = document.getElementById('main-title');
   if (mainTitleEl) mainTitleEl.textContent = t.mainTitle;
 
-  const topbarEyebrowEl = document.getElementById('topbar-eyebrow');
-  if (topbarEyebrowEl) topbarEyebrowEl.textContent = t.topbarEyebrow;
-  const topbarCaptionEl = document.getElementById('topbar-caption');
-  if (topbarCaptionEl) topbarCaptionEl.textContent = t.topbarCaption;
-
   const includeLbl = document.getElementById('includeTeamNamesLabel');
   if (includeLbl) includeLbl.textContent = t.includeTeamNamesLabel;
 
@@ -233,27 +228,13 @@ function translateStatic() {
   if (teamsTitleEl) teamsTitleEl.textContent = t.teams;
   const generateTitleEl = document.getElementById('generate-title');
   if (generateTitleEl) generateTitleEl.textContent = t.generate;
-  const configSubtitleEl = document.getElementById('config-subtitle');
-  if (configSubtitleEl) configSubtitleEl.textContent = t.configSubtitle;
-  const teamsSubtitleEl = document.getElementById('teams-subtitle');
-  if (teamsSubtitleEl) teamsSubtitleEl.textContent = t.teamsSubtitle;
-  const importSubtitleEl = document.getElementById('import-subtitle');
-  if (importSubtitleEl) importSubtitleEl.textContent = t.importSubtitle;
-  const generateSubtitleEl = document.getElementById('generate-subtitle');
-  if (generateSubtitleEl) generateSubtitleEl.textContent = t.generateSubtitle;
   const markdownHeadingEl = document.getElementById('markdown-heading');
   if (markdownHeadingEl) markdownHeadingEl.textContent = t.markdownHeading;
-  const guidanceTitleEl = document.getElementById('guidance-title');
-  if (guidanceTitleEl) guidanceTitleEl.textContent = t.guidanceTitle;
-  const guidanceSubtitleEl = document.getElementById('guidance-subtitle');
-  if (guidanceSubtitleEl) guidanceSubtitleEl.textContent = t.guidanceSubtitle;
 
-  const tabScheduleEl = document.getElementById('tab-schedule');
-  if (tabScheduleEl) tabScheduleEl.textContent = t.tabSchedule;
+  const tabGenerateEl = document.getElementById('tab-generate');
+  if (tabGenerateEl) tabGenerateEl.textContent = t.tabGenerate;
   const tabSettingsEl = document.getElementById('tab-settings');
   if (tabSettingsEl) tabSettingsEl.textContent = t.tabSettings;
-  const tabTeamsEl = document.getElementById('tab-teams');
-  if (tabTeamsEl) tabTeamsEl.textContent = t.tabTeams;
   const tabImportEl = document.getElementById('tab-import');
   if (tabImportEl) tabImportEl.textContent = t.tabImport;
 
@@ -283,13 +264,6 @@ function translateStatic() {
     themeToggle.setAttribute('title', nextLabel);
     themeToggle.setAttribute('aria-pressed', state.theme === 'dark' ? 'true' : 'false');
   }
-
-  document.querySelectorAll('[data-i18n-list="guidance"]').forEach((el) => {
-    const idx = parseInt(el.getAttribute('data-index') || '0', 10);
-    if (Number.isFinite(idx) && t.guidanceList && t.guidanceList[idx]) {
-      el.textContent = t.guidanceList[idx];
-    }
-  });
 
   const labelTeamCount = document.querySelector('label[for="teamCount"]');
   if (labelTeamCount) labelTeamCount.textContent = t.teamCount;

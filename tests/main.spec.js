@@ -47,34 +47,28 @@ suite('main bootstrap', () => {
             document.setQuerySelector(selector, new ElementStub('label', document));
           });
 
-          const tabSchedule = document.getElementById('tab-schedule');
-          tabSchedule.className = 'zen-tab is-active';
-          tabSchedule.setAttribute('data-tab-target', 'schedule');
+          const tabGenerate = document.getElementById('tab-generate');
+          tabGenerate.className = 'zen-tab is-active';
+          tabGenerate.setAttribute('data-tab-target', 'generate');
           const tabSettings = document.getElementById('tab-settings');
           tabSettings.className = 'zen-tab';
           tabSettings.setAttribute('data-tab-target', 'settings');
-          const tabTeams = document.getElementById('tab-teams');
-          tabTeams.className = 'zen-tab';
-          tabTeams.setAttribute('data-tab-target', 'teams');
           const tabImport = document.getElementById('tab-import');
           tabImport.className = 'zen-tab';
           tabImport.setAttribute('data-tab-target', 'import');
 
           const schedulePanel = new ElementStub('div', document);
           schedulePanel.className = 'zen-tab-panel is-active';
-          schedulePanel.setAttribute('data-tab-panel', 'schedule');
+          schedulePanel.setAttribute('data-tab-panel', 'generate');
           const settingsPanel = new ElementStub('div', document);
           settingsPanel.className = 'zen-tab-panel';
           settingsPanel.setAttribute('data-tab-panel', 'settings');
-          const teamsPanel = new ElementStub('div', document);
-          teamsPanel.className = 'zen-tab-panel';
-          teamsPanel.setAttribute('data-tab-panel', 'teams');
           const importPanel = new ElementStub('div', document);
           importPanel.className = 'zen-tab-panel';
           importPanel.setAttribute('data-tab-panel', 'import');
 
-          document.setQuerySelector('.zen-tab', [tabSchedule, tabSettings, tabTeams, tabImport]);
-          document.setQuerySelector('.zen-tab-panel', [schedulePanel, settingsPanel, teamsPanel, importPanel]);
+          document.setQuerySelector('.zen-tab', [tabGenerate, tabSettings, tabImport]);
+          document.setQuerySelector('.zen-tab-panel', [schedulePanel, settingsPanel, importPanel]);
 
           const langAr = document.getElementById('lang-btn-ar');
           langAr.className = 'zen-pill is-active';

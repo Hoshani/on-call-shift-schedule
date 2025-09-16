@@ -28,18 +28,16 @@
       <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
 
       <nav class="zen-tabs" role="tablist">
-        <button type="button" class="zen-tab is-active" data-tab-target="schedule" id="tab-schedule">لوحة التوليد</button>
+        <button type="button" class="zen-tab is-active" data-tab-target="generate" id="tab-generate">التوليد</button>
         <button type="button" class="zen-tab" data-tab-target="settings" id="tab-settings">الإعدادات</button>
-        <button type="button" class="zen-tab" data-tab-target="teams" id="tab-teams">الفرق</button>
         <button type="button" class="zen-tab" data-tab-target="import" id="tab-import">الاستيراد</button>
       </nav>
 
       <div class="zen-tab-panels">
-        <div class="zen-tab-panel is-active" data-tab-panel="schedule">
+        <div class="zen-tab-panel is-active" data-tab-panel="generate">
           <section aria-labelledby="generate-title" class="zen-panel">
             <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="generate-title">التوليد والمراجعة</h2>
-              <p class="zen-panel__subtitle" id="generate-subtitle">ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة الماركداون مباشرة مع فريقك.</p>
+              <h2 class="zen-panel__title" id="generate-title">التوليد</h2>
             </div>
 
             <div class="zen-panel__actions">
@@ -67,16 +65,11 @@
             </div>
           </section>
 
-          <section class="zen-panel" aria-label="إرشادات جودة المناوبة">
+          <section class="zen-panel" aria-labelledby="teams-title">
             <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="guidance-title">إرشادات سريعة</h2>
-              <p class="zen-panel__subtitle" id="guidance-subtitle">حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.</p>
+              <h2 class="zen-panel__title" id="teams-title">الفرق</h2>
             </div>
-            <ul class="zen-checklist" id="guidance-list">
-              <li data-i18n-list="guidance" data-index="0">راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.</li>
-              <li data-i18n-list="guidance" data-index="1">استخدم خيار الماركداون لتوثيق التغييرات ومن ثم أرشفتها.</li>
-              <li data-i18n-list="guidance" data-index="2">نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة.</li>
-            </ul>
+            <div id="teamsContainer" class="stack-lg"></div>
           </section>
         </div>
 
@@ -84,7 +77,6 @@
           <section aria-labelledby="config-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="config-title">الإعدادات</h2>
-              <p class="zen-panel__subtitle" id="config-subtitle">حدد عدد الفرق، مدة المناوبة، وتاريخ البداية ليتم بناء الجدول حولها.</p>
             </div>
 
             <div class="form-grid">
@@ -114,21 +106,10 @@
           </section>
         </div>
 
-        <div class="zen-tab-panel" data-tab-panel="teams">
-          <section aria-labelledby="teams-title" class="zen-panel">
-            <div class="zen-panel__header">
-              <h2 class="zen-panel__title" id="teams-title">الفرق والأعضاء</h2>
-              <p class="zen-panel__subtitle" id="teams-subtitle">ابنِ فرق المناوبة عبر إضافة الأعضاء وترتيبهم حسب أولوياتهم.</p>
-            </div>
-            <div id="teamsContainer" class="stack-lg"></div>
-          </section>
-        </div>
-
         <div class="zen-tab-panel" data-tab-panel="import">
           <section aria-labelledby="import-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="import-title">استيراد جدول سابق</h2>
-              <p class="zen-panel__subtitle" id="import-subtitle">ألصق مخرجات الماركداون الصادرة من الأداة سابقًا لإعادة البناء والتعديل عليها.</p>
             </div>
             <div class="form-grid">
               <div class="form-field">

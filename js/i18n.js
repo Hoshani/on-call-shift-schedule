@@ -1,8 +1,7 @@
 const i18n = {
   ar: {
-    tabSchedule: "لوحة التوليد",
+    tabGenerate: "التوليد",
     tabSettings: "الإعدادات",
-    tabTeams: "الفرق",
     tabImport: "الاستيراد",
     langButtonAr: "ع",
     langButtonEn: "En",
@@ -26,7 +25,7 @@ const i18n = {
     copyBtn: "نسخ الماركداون",
     selectMember: "— اختر عضو —",
     mdHeader: "تحديث جدول المناوبات للفترة التالية:",
-    mdFooter: "في حال تعارض إجازة أو ظرف طارئ يمكن التنسيق مع الأعضاء وتحديث الجدول.",
+    mdFooter: "",
     periodCol: "الفترة (من - إلى)",
     applyBtn: "تطبيق",
     mainTitle: "مولد جدول المناوبات",
@@ -38,30 +37,16 @@ const i18n = {
     teamCountMismatch: "عدد الفرق في الماركداون مختلف. تم ضبط الفرق تلقائيًا.",
     importSetInputs: "تم الاستيراد بنجاح",
     importShiftInconsistent: "تم اكتشاف مدد مناوَبة مختلفة بين الفترات. تم استخدام أول مدة كمؤشر.",
-    topbarEyebrow: "مساحة إدارة المناوبات",
-    topbarCaption: "تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.",
-    configSubtitle: "حدد عدد الفرق، مدة المناوبة، وتاريخ البداية ليتم بناء الجدول حولها.",
     markdownFormatLabel: "التنسيق في الماركداون",
-    teamsSubtitle: "ابنِ فرق المناوبة عبر إضافة الأعضاء وترتيبهم حسب أولوياتهم.",
-    importSubtitle: "ألصق مخرجات الماركداون الصادرة من الأداة سابقًا لإعادة البناء والتعديل عليها.",
     importClear: "مسح الحقل",
-    generateSubtitle: "ولّد الجدول، عدل التعينات يدويًا، ثم شارك نسخة الماركداون مباشرة مع فريقك.",
     markdownHeading: "مخرجات الماركداون",
-    guidanceTitle: "إرشادات سريعة",
-    guidanceSubtitle: "حافظ على دورة تغطية عادلة ومنسقة بين أعضاء الفريق.",
-    guidanceList: [
-      "راجع توزيع الأعباء أسبوعيًا لضمان العدالة بين الأعضاء.",
-      "استخدم خيار الماركداون لتوثيق التغييرات ومن ثم أرشفتها.",
-      "نسق مع الفريق قبل تثبيت الجدول النهائي لتقليل التعديلات اللاحقة."
-    ],
     markdownPlaceholder: "سيتم توليد نص الماركداون هنا تلقائيًا",
     importPlaceholder: "الصق هنا نص الماركداون الذي نسخته سابقًا",
-    footerNote: "© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة."
+    footerNote: "© 2025 زن أوبس للمناوبات"
   },
   en: {
-    tabSchedule: "Schedule",
+    tabGenerate: "Generate",
     tabSettings: "Settings",
-    tabTeams: "Teams",
     tabImport: "Import",
     langButtonAr: "AR",
     langButtonEn: "EN",
@@ -97,24 +82,11 @@ const i18n = {
     teamCountMismatch: "Team count differs in Markdown. Teams were adjusted automatically.",
     importSetInputs: "imported successfully",
     importShiftInconsistent: "Detected varying shift lengths across periods. Used the first one as a reference.",
-    topbarEyebrow: "Scheduling Workspace",
-    topbarCaption: "Stay in control: review cadence, adjust assignments, and publish updates with clarity.",
-    configSubtitle: "Set the number of teams, shift duration, and start date to scaffold the plan.",
     markdownFormatLabel: "Markdown Formatting",
-    teamsSubtitle: "Build on-call teams by listing members in preferred order.",
-    importSubtitle: "Paste Markdown exported earlier to rebuild and tweak instantly.",
     importClear: "Clear field",
-    generateSubtitle: "Generate the schedule, make manual adjustments, then share Markdown instantly.",
     markdownHeading: "Markdown Output",
-    guidanceTitle: "Quick Guidance",
-    guidanceSubtitle: "Keep workloads balanced and transparent across the team.",
-    guidanceList: [
-      "Review workload distribution weekly to maintain fairness.",
-      "Use Markdown exports to document updates and archive snapshots.",
-      "Align with the team before locking the schedule to reduce churn."
-    ],
     markdownPlaceholder: "Markdown output appears here automatically.",
     importPlaceholder: "Paste previously copied Markdown here.",
-    footerNote: "© 2025 ZenOps Schedules — Plan with clarity, let the team focus on response."
+    footerNote: "© 2025 ZenOps Schedules"
   }
 };

@@ -80,20 +80,11 @@ suite('dom helpers', () => {
             'applyTeamCount',
             'includeTeamNamesLabel',
             'import-title',
-            'topbar-eyebrow',
-            'topbar-caption',
-            'config-subtitle',
-            'teams-subtitle',
-            'import-subtitle',
-            'generate-subtitle',
             'markdown-heading',
-            'guidance-title',
-            'guidance-subtitle',
             'footer-note',
             'clear-import',
-            'tab-schedule',
+            'tab-generate',
             'tab-settings',
-            'tab-teams',
             'tab-import'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
@@ -107,13 +98,6 @@ suite('dom helpers', () => {
           document.setQuerySelector('label[for="shiftDays"]', labelShift);
           document.setQuerySelector('label[for="startDate"]', labelStart);
           document.setQuerySelector('label[for="markdownIn"]', labelImport);
-          const guidanceItems = Array.from({ length: 3 }, (_, idx) => {
-            const el = new ElementStub('li', document);
-            el.setAttribute('data-index', String(idx));
-            return el;
-          });
-          document.setQuerySelector('[data-i18n-list="guidance"]', guidanceItems);
-
           const langAr = new ElementStub('button', document);
           langAr.setAttribute('data-lang', 'ar');
           langAr.setAttribute('data-lang-button', '');
