@@ -219,22 +219,6 @@ function translateStatic() {
   const mainTitleEl = document.getElementById('main-title');
   if (mainTitleEl) mainTitleEl.textContent = t.mainTitle;
 
-  const badgeEl = document.getElementById('sidebar-badge');
-  if (badgeEl) badgeEl.textContent = t.sidebarBadge;
-  const sidebarSubtitleEl = document.getElementById('sidebar-subtitle');
-  if (sidebarSubtitleEl) sidebarSubtitleEl.textContent = t.sidebarSubtitle;
-  const languageLabelEl = document.getElementById('language-label');
-  if (languageLabelEl) languageLabelEl.textContent = t.languageLabel;
-
-  const journeyHintEl = document.getElementById('journey-hint');
-  if (journeyHintEl) journeyHintEl.textContent = t.journeyHint;
-  document.querySelectorAll('[data-i18n-list="journey"]').forEach((el) => {
-    const idx = parseInt(el.getAttribute('data-index') || '0', 10);
-    if (Number.isFinite(idx) && t.journeyList && t.journeyList[idx]) {
-      el.textContent = t.journeyList[idx];
-    }
-  });
-
   const topbarEyebrowEl = document.getElementById('topbar-eyebrow');
   if (topbarEyebrowEl) topbarEyebrowEl.textContent = t.topbarEyebrow;
   const topbarCaptionEl = document.getElementById('topbar-caption');

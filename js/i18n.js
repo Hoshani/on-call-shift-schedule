@@ -1,19 +1,9 @@
 const i18n = {
   ar: {
-    sidebarBadge: "حزمة زن يو آي",
-    sidebarSubtitle: "منصة واحدة لتصميم المناوبات، مشاركة التفاصيل، ومزامنة الفريق في دقائق.",
-    languageLabel: "اللغة",
     tabSchedule: "لوحة التوليد",
     tabSettings: "الإعدادات",
     tabTeams: "الفرق",
     tabImport: "الاستيراد",
-    journeyHint: "رحلة العمل",
-    journeyList: [
-      "اضبط الإعدادات وحدد الفرق",
-      "أضف الأعضاء ورتبهم بحسب تفضيلاتك",
-      "ولّد الجدول وعدل التعينات يدويًا عند الحاجة",
-      "انسخ الماركداون أو استورد جدولًا سابقًا وحدثه"
-    ],
     settings: "الإعدادات",
     teams: "الفرق والأعضاء",
     generate: "التوليد",
@@ -63,20 +53,10 @@ const i18n = {
     footerNote: "© 2025 زن أوبس للمناوبات — خطط بوضوح، واسمح للفريق بالتركيز على الاستجابة."
   },
   en: {
-    sidebarBadge: "ZenUI Suite",
-    sidebarSubtitle: "One hub to design shifts, share context, and sync your team in minutes.",
-    languageLabel: "Language",
     tabSchedule: "Schedule",
     tabSettings: "Settings",
     tabTeams: "Teams",
     tabImport: "Import",
-    journeyHint: "Workflow",
-    journeyList: [
-      "Configure settings and choose teams",
-      "Add members and order them by preference",
-      "Generate the schedule and fine-tune assignments",
-      "Copy Markdown or import a previous schedule to refresh"
-    ],
     settings: "Settings",
     teams: "Teams & Members",
     generate: "Generate",

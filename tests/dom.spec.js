@@ -80,10 +80,6 @@ suite('dom helpers', () => {
             'applyTeamCount',
             'includeTeamNamesLabel',
             'import-title',
-            'sidebar-badge',
-            'sidebar-subtitle',
-            'language-label',
-            'journey-hint',
             'topbar-eyebrow',
             'topbar-caption',
             'config-subtitle',
@@ -111,12 +107,6 @@ suite('dom helpers', () => {
           document.setQuerySelector('label[for="shiftDays"]', labelShift);
           document.setQuerySelector('label[for="startDate"]', labelStart);
           document.setQuerySelector('label[for="markdownIn"]', labelImport);
-          const journeyItems = Array.from({ length: 4 }, (_, idx) => {
-            const el = new ElementStub('li', document);
-            el.setAttribute('data-index', String(idx));
-            return el;
-          });
-          document.setQuerySelector('[data-i18n-list="journey"]', journeyItems);
           const guidanceItems = Array.from({ length: 3 }, (_, idx) => {
             const el = new ElementStub('li', document);
             el.setAttribute('data-index', String(idx));

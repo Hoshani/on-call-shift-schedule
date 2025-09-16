@@ -63,104 +63,13 @@ button, input, textarea, select {
 }
 
 .zen-shell {
-  width: min(1180px, 100%);
+  width: min(1100px, 100%);
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(2, 8, 23, 0.8) 100%);
   border: 1px solid var(--zen-border);
   border-radius: var(--zen-radius-lg);
   box-shadow: var(--zen-shadow);
-  display: grid;
-  grid-template-columns: minmax(250px, 320px) 1fr;
   overflow: hidden;
   backdrop-filter: blur(22px);
-}
-
-.zen-sidebar {
-  padding: 2.5rem 2rem;
-  border-inline-end: 1px solid var(--zen-divider);
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  background: linear-gradient(160deg, rgba(30, 41, 59, 0.75) 0%, rgba(17, 24, 39, 0.65) 100%);
-}
-
-.zen-sidebar__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.zen-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--zen-primary);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-}
-
-.zen-sidebar__title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--zen-text-strong);
-  margin: 0.25rem 0 0.35rem;
-  line-height: 1.2;
-}
-
-.zen-sidebar__subtitle {
-  font-size: 0.95rem;
-  color: rgba(226, 232, 240, 0.78);
-  margin: 0;
-}
-
-.zen-sidebar__list {
-  display: grid;
-  gap: 1rem;
-}
-
-.zen-sidebar__hint {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(148, 163, 184, 0.7);
-  margin: 0;
-}
-
-.zen-checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.zen-checklist li {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  align-items: start;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: rgba(226, 232, 240, 0.9);
-}
-
-.zen-checklist li::before {
-  content: '✔';
-  color: var(--zen-primary);
-  font-size: 0.85rem;
-  margin-top: 0.15rem;
-}
-
-.zen-lang {
-  background: rgba(148, 163, 184, 0.08);
-  border: 1px solid var(--zen-border);
-  border-radius: var(--zen-radius);
-  padding: 1rem;
-  display: grid;
-  gap: 0.5rem;
 }
 
 .zen-main {
@@ -300,6 +209,29 @@ button, input, textarea, select {
 .zen-panel__footer {
   display: grid;
   gap: 1rem;
+}
+
+.zen-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.zen-checklist li {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  font-size: 0.9rem;
+  color: rgba(226, 232, 240, 0.9);
+}
+
+.zen-checklist li::before {
+  content: '\2713';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--zen-primary);
+  font-size: 0.85rem;
 }
 
 .form-grid {
@@ -517,25 +449,9 @@ select.input:focus {
   gap: 1.25rem;
 }
 
-@media (max-width: 1080px) {
-  .zen-shell {
-    grid-template-columns: minmax(240px, 280px) 1fr;
-  }
-}
-
 @media (max-width: 960px) {
   .zen-body {
     padding: 2.25rem 1rem;
-  }
-
-  .zen-shell {
-    grid-template-columns: 1fr;
-  }
-
-  .zen-sidebar {
-    border-inline-end: none;
-    border-block-end: 1px solid var(--zen-divider);
-    padding: 2rem 1.5rem;
   }
 
   .zen-main {
@@ -589,11 +505,6 @@ select.input:focus {
     padding: 0.85rem;
   }
 
-  .zen-sidebar {
-    padding: 1.75rem 1.25rem;
-  }
-
-  .zen-lang,
   .zen-panel {
     border-radius: 0.9rem;
   }
@@ -611,11 +522,6 @@ select.input:focus {
 
 html[dir="rtl"] .zen-shell {
   direction: rtl;
-}
-
-html[dir="rtl"] .zen-sidebar {
-  border-inline-end: none;
-  border-inline-start: 1px solid var(--zen-divider);
 }
 
 html[dir="rtl"] .zen-columns {
@@ -726,12 +632,9 @@ html[dir="rtl"] .zen-toast-stack {
     border: none;
   }
 
-  .zen-sidebar,
   .zen-panel__actions,
   .btn,
-  .checkbox,
-  .zen-lang,
-  .zen-sidebar__list {
+  .checkbox {
     display: none !important;
   }
 
