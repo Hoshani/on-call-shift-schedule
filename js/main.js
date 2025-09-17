@@ -217,6 +217,8 @@ window.addEventListener('DOMContentLoaded', () => {
       if (!id) return;
       if (action === 'load') {
         loadScheduleEntry(id);
+      } else if (action === 'preview') {
+        openSavedPreview(id);
       } else if (action === 'load-members') {
         loadScheduleEntry(id, { membersOnly: true });
       } else if (action === 'delete') {
@@ -243,6 +245,31 @@ window.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         saveTeamRename();
       }
+    });
+  }
+
+  const quickViewCloseBtn = document.getElementById('quickViewClose');
+  if (quickViewCloseBtn) quickViewCloseBtn.addEventListener('click', closeSavedPreview);
+  const quickViewCancelBtn = document.getElementById('quickViewCancel');
+  if (quickViewCancelBtn) quickViewCancelBtn.addEventListener('click', closeSavedPreview);
+  const quickViewModal = document.getElementById('quickViewModal');
+  if (quickViewModal) {
+    quickViewModal.addEventListener('click', (event) => {
+      if (event.target === quickViewModal) closeSavedPreview();
+    });
+  }
+  const quickViewLoadBtn = document.getElementById('quickViewLoad');
+  if (quickViewLoadBtn) {
+    quickViewLoadBtn.addEventListener('click', () => {
+      if (quickViewTargetId) loadScheduleEntry(quickViewTargetId);
+      closeSavedPreview();
+    });
+  }
+  const quickViewLoadMembersBtn = document.getElementById('quickViewLoadMembers');
+  if (quickViewLoadMembersBtn) {
+    quickViewLoadMembersBtn.addEventListener('click', () => {
+      if (quickViewTargetId) loadScheduleEntry(quickViewTargetId, { membersOnly: true });
+      closeSavedPreview();
     });
   }
 
@@ -320,6 +347,7 @@ window.addEventListener('DOMContentLoaded', () => {
       closeHelp();
       hideResetModal();
       closeTeamRename();
+      closeSavedPreview();
     }
   });
 
@@ -350,6 +378,7 @@ const STORAGE_KEYS = {
 };
 
 let renameTargetIndex = null;
+let quickViewTargetId = null;
 
 function computeDefaultStartDate() {
   const today = new Date();
@@ -561,6 +590,11 @@ function renderSavedSchedules() {
 
     const actions = document.createElement('div');
     actions.className = 'saved-schedule__actions';
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
+    previewBtn.className = 'btn btn-ghost btn-sm';
+    previewBtn.textContent = t.savedQuickView;
+    previewBtn.setAttribute('data-action', 'preview');
     const loadBtn = document.createElement('button');
     loadBtn.type = 'button';
     loadBtn.className = 'btn btn-outline btn-sm';
@@ -576,6 +610,7 @@ function renderSavedSchedules() {
     deleteBtn.className = 'btn btn-ghost btn-sm';
     deleteBtn.textContent = t.savedDelete;
     deleteBtn.setAttribute('data-action', 'delete');
+    actions.appendChild(previewBtn);
     actions.appendChild(loadBtn);
     actions.appendChild(loadMembersBtn);
     actions.appendChild(deleteBtn);
@@ -584,6 +619,47 @@ function renderSavedSchedules() {
     wrapper.appendChild(actions);
     listEl.appendChild(wrapper);
   });
+}
+
+function openSavedPreview(id) {
+  const modal = document.getElementById('quickViewModal');
+  const textarea = document.getElementById('quickViewTextarea');
+  if (!modal || !textarea) return;
+  const entry = state.savedSchedules.find((item) => item.id === id);
+  const t = i18n[state.currentLang];
+  if (!entry) {
+    textarea.value = t.quickViewEmpty || '';
+    modal.hidden = false;
+    quickViewTargetId = null;
+    return;
+  }
+  quickViewTargetId = id;
+  const includeTeams = document.getElementById('includeTeamNames')?.checked ?? false;
+  const showBoth = document.getElementById('markdownShowBothCalendars')?.checked ?? false;
+  const calendar = entry.payload?.settings?.calendar || state.calendar;
+  const teams = entry.payload?.teams || [];
+  const scheduleData = (entry.payload?.scheduleData || []).map((row) => ({
+    start: row?.start ? new Date(row.start) : row?.start,
+    end: row?.end ? new Date(row.end) : row?.end,
+    assignments: { ...(row?.assignments || {}) }
+  }));
+  const markdown = typeof createMarkdownText === 'function'
+    ? createMarkdownText(scheduleData, teams, calendar, {
+        includeTeams,
+        showBoth,
+        lang: state.currentLang
+      })
+    : '';
+  textarea.value = markdown || (t.quickViewEmpty || '');
+  modal.hidden = false;
+  const closeBtn = document.getElementById('quickViewClose');
+  if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
+}
+
+function closeSavedPreview() {
+  const modal = document.getElementById('quickViewModal');
+  if (modal) modal.hidden = true;
+  quickViewTargetId = null;
 }
 
 function persistCurrentSchedule(trigger) {

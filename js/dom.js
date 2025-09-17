@@ -176,18 +176,19 @@ function rebuildScheduleTable() {
   buildMarkdown();
 }
 
-function buildMarkdown() {
-  const t = i18n[state.currentLang];
-  let md = t.mdHeader + "\n\n";
-  const includeTeams = document.getElementById('includeTeamNames').checked;
-  const showBothToggle = document.getElementById('markdownShowBothCalendars');
-  const showBothCalendars = showBothToggle ? showBothToggle.checked : true;
-  const formatPeriodDate = (date) => {
-    if (!(date instanceof Date)) return '';
-    if (state.calendar === 'umalqura') {
+function createMarkdownText(scheduleRows = [], teams = [], calendar = 'gregorian', options = {}) {
+  const lang = options.lang || state.currentLang || 'en';
+  const t = i18n[lang] || i18n[state.currentLang] || i18n.en;
+  const includeTeams = Boolean(options.includeTeams);
+  const showBothCalendars = Boolean(options.showBoth);
+
+  const formatPeriodDate = (value) => {
+    const date = value instanceof Date ? value : new Date(value);
+    if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
+    if (calendar === 'umalqura') {
       if (showBothCalendars) return formatDateForCalendar(date, 'umalqura');
-      const hijriOnly = formatDateHijri(date);
-      return hijriOnly || formatDate(date);
+      const hijri = formatDateHijri(date);
+      return hijri || formatDate(date);
     }
     const gregorian = formatDate(date);
     if (!showBothCalendars) return gregorian;
@@ -198,17 +199,42 @@ function buildMarkdown() {
     return gregorian;
   };
 
-  state.scheduleData.forEach(row => {
-    md += `*${formatPeriodDate(row.start)} - ${formatPeriodDate(row.end)}*\n`;
-    state.teams.forEach(team => {
-      const val = row.assignments[team.name] || '';
-      md += includeTeams ? `- ${val} (${team.name})\n` : `- ${val}\n`;
+  let md = (t.mdHeader || '') + "\n\n";
+
+  (Array.isArray(scheduleRows) ? scheduleRows : []).forEach((row) => {
+    const startText = formatPeriodDate(row?.start);
+    const endText = formatPeriodDate(row?.end);
+    if (!startText && !endText) return;
+    md += `*${startText} - ${endText}*\n`;
+    (Array.isArray(teams) ? teams : []).forEach((team) => {
+      const teamName = team?.name || '';
+      const assignments = row?.assignments || {};
+      const val = assignments[teamName] || '';
+      md += includeTeams ? `- ${val} (${teamName})\n` : `- ${val}\n`;
     });
     md += "\n";
   });
 
-  md += "\n" + t.mdFooter;
-  document.getElementById('markdownOut').value = md.trim();
+  md += "\n" + (t.mdFooter || '');
+  return md.trim();
+}
+
+function buildMarkdown() {
+  const includeTeams = document.getElementById('includeTeamNames').checked;
+  const showBothToggle = document.getElementById('markdownShowBothCalendars');
+  const showBothCalendars = showBothToggle ? showBothToggle.checked : true;
+  const markdown = createMarkdownText(
+    state.scheduleData,
+    state.teams,
+    state.calendar,
+    {
+      includeTeams,
+      showBoth: showBothCalendars,
+      lang: state.currentLang
+    }
+  );
+  const markdownOut = document.getElementById('markdownOut');
+  if (markdownOut) markdownOut.value = markdown;
 }
 
 function translateStatic() {
@@ -368,6 +394,17 @@ function translateStatic() {
   if (importBtn) importBtn.textContent = t.importBtn;
   const clearBtn = document.getElementById('clear-import');
   if (clearBtn) clearBtn.textContent = t.importClear;
+
+  const quickViewTitle = document.getElementById('quickViewTitle');
+  if (quickViewTitle) quickViewTitle.textContent = t.quickViewTitle;
+  const quickViewCloseBtn = document.getElementById('quickViewClose');
+  if (quickViewCloseBtn) quickViewCloseBtn.setAttribute('aria-label', t.quickViewClose);
+  const quickViewCancelBtn = document.getElementById('quickViewCancel');
+  if (quickViewCancelBtn) quickViewCancelBtn.textContent = t.quickViewClose;
+  const quickViewLoadBtn = document.getElementById('quickViewLoad');
+  if (quickViewLoadBtn) quickViewLoadBtn.textContent = t.savedLoad;
+  const quickViewLoadMembersBtn = document.getElementById('quickViewLoadMembers');
+  if (quickViewLoadMembersBtn) quickViewLoadMembersBtn.textContent = t.savedLoadMembers;
 
   const markdownOutEl = document.getElementById('markdownOut');
   if (markdownOutEl) markdownOutEl.setAttribute('placeholder', t.markdownPlaceholder);

@@ -1113,6 +1113,10 @@ html[dir="rtl"] .zen-toast-stack {
   padding: 1.5rem;
 }
 
+.modal--wide {
+  width: min(600px, 95vw);
+}
+
 .help-dialog__header,
 .modal__header {
   display: flex;
@@ -1130,6 +1134,11 @@ html[dir="rtl"] .zen-toast-stack {
 .help-dialog__body {
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.modal__body {
+  display: grid;
+  gap: 1rem;
 }
 
 .help-dialog__actions,
