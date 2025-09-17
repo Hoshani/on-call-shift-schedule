@@ -4,7 +4,36 @@ function memberExistsInTeam(teamIndex, name) {
   return state.teams[teamIndex].members.some(m => m.trim() === n);
 }
 
+let renderTeamsScheduled = false;
+let renderTeamsHandle = null;
+let pendingTeamsFocusId = null;
+
 function renderTeamsForm(focusId) {
+  if (focusId) pendingTeamsFocusId = focusId;
+  if (typeof window === 'undefined' || typeof window.requestAnimationFrame !== 'function') {
+    const targetFocus = pendingTeamsFocusId;
+    pendingTeamsFocusId = null;
+    renderTeamsScheduled = false;
+    renderTeamsFormImmediate(targetFocus);
+    return;
+  }
+  if (renderTeamsScheduled) return;
+  renderTeamsScheduled = true;
+
+  const flush = () => {
+    renderTeamsScheduled = false;
+    const targetFocus = pendingTeamsFocusId;
+    pendingTeamsFocusId = null;
+    renderTeamsFormImmediate(targetFocus);
+  };
+
+  renderTeamsHandle = window.requestAnimationFrame(() => {
+    renderTeamsHandle = null;
+    flush();
+  });
+}
+
+function renderTeamsFormImmediate(focusId) {
   const t = i18n[state.currentLang];
   const container = document.getElementById('teamsContainer');
   container.innerHTML = '';

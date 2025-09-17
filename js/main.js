@@ -167,15 +167,23 @@ window.addEventListener('DOMContentLoaded', () => {
   // زر الاستيراد
   const importBtn = document.getElementById('importBtn');
   if (importBtn) {
-    importBtn.addEventListener('click', importMarkdown);
+    importBtn.addEventListener('click', () => {
+      withImporter(() => {
+        if (typeof importMarkdown === 'function') {
+          importMarkdown();
+        }
+      });
+    });
   }
 
   const importMembersBtn = document.getElementById('importMembersBtn');
   if (importMembersBtn) {
     importMembersBtn.addEventListener('click', () => {
-      if (typeof importMembersOnly === 'function') {
-        importMembersOnly();
-      }
+      withImporter(() => {
+        if (typeof importMembersOnly === 'function') {
+          importMembersOnly();
+        }
+      });
     });
   }
 
@@ -379,7 +387,45 @@ const STORAGE_KEYS = {
 
 let renameTargetIndex = null;
 let quickViewTargetId = null;
+let importerModulePromise = null;
 
+function ensureImporterLoaded() {
+  if (typeof window !== 'undefined' && typeof window.importMarkdown === 'function') {
+    return Promise.resolve();
+  }
+  if (importerModulePromise) return importerModulePromise;
+  importerModulePromise = new Promise((resolve, reject) => {
+    if (typeof document === 'undefined') {
+      reject(new Error('Document unavailable'));
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = './js/importer.js';
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Failed to load importer'));
+    const parent = document.head || document.body || document.documentElement;
+    parent.appendChild(script);
+  }).catch((error) => {
+    importerModulePromise = null;
+    throw error;
+  });
+  return importerModulePromise;
+}
+
+function withImporter(action) {
+  return ensureImporterLoaded()
+    .then(() => {
+      if (typeof action === 'function') {
+        return action();
+      }
+      return undefined;
+    })
+    .catch(() => {
+      const t = i18n[state.currentLang] || {};
+      showToast(t.importerLoadError || 'Failed to load importer module', 'error');
+    });
+}
 function computeDefaultStartDate() {
   const today = new Date();
   const dayOfWeek = today.getDay();
