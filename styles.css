@@ -80,6 +80,20 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-text: rgba(30, 41, 59, 0.85);
   --zen-pill-text: rgba(51, 65, 85, 0.85);
   --zen-pill-text-active: var(--zen-text-strong);
+  --zen-btn-primary-text: #ffffff;
+  --zen-help-fab-text: #ffffff;
+  --zen-toast-text: #0f172a;
+  --zen-toast-bg: rgba(255, 255, 255, 0.95);
+  --zen-toast-border: rgba(148, 163, 184, 0.25);
+  --zen-toast-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+  --zen-toast-info-bg: #e0f2fe;
+  --zen-toast-info-border: #bae6fd;
+  --zen-toast-success-bg: #dcfce7;
+  --zen-toast-success-border: #34d399;
+  --zen-toast-warning-bg: #fef3c7;
+  --zen-toast-warning-border: #facc15;
+  --zen-toast-error-bg: #fee2e2;
+  --zen-toast-error-border: #f87171;
   --zen-tab-bg: rgba(37, 99, 235, 0.08);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
@@ -132,6 +146,20 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-text: rgba(226, 232, 240, 0.86);
   --zen-pill-text: rgba(148, 163, 184, 0.9);
   --zen-pill-text-active: var(--zen-text-strong);
+  --zen-btn-primary-text: #0b1120;
+  --zen-help-fab-text: #0b1120;
+  --zen-toast-text: var(--zen-text-strong);
+  --zen-toast-bg: rgba(15, 23, 42, 0.9);
+  --zen-toast-border: rgba(148, 163, 184, 0.25);
+  --zen-toast-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+  --zen-toast-info-bg: rgba(14, 165, 233, 0.18);
+  --zen-toast-info-border: rgba(14, 165, 233, 0.45);
+  --zen-toast-success-bg: rgba(22, 101, 52, 0.88);
+  --zen-toast-success-border: rgba(34, 197, 94, 0.5);
+  --zen-toast-warning-bg: rgba(120, 53, 15, 0.9);
+  --zen-toast-warning-border: rgba(250, 204, 21, 0.45);
+  --zen-toast-error-bg: rgba(127, 29, 29, 0.9);
+  --zen-toast-error-border: rgba(239, 68, 68, 0.55);
   --zen-tab-bg: rgba(15, 23, 42, 0.45);
   --zen-tab-border: rgba(148, 163, 184, 0.2);
   --zen-tab-text: rgba(226, 232, 240, 0.78);
@@ -628,7 +656,7 @@ select.input:focus {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--zen-primary-strong), var(--zen-primary));
-  color: #0b1120;
+  color: var(--zen-btn-primary-text);
   box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
 }
 
@@ -959,10 +987,10 @@ html[dir="rtl"] .zen-toast-stack {
   min-width: min(320px, 90vw);
   padding: 0.85rem 1rem;
   border-radius: 0.85rem;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 23, 42, 0.9);
-  color: var(--zen-text-strong);
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+  border: 1px solid var(--zen-toast-border);
+  background: var(--zen-toast-bg);
+  color: var(--zen-toast-text);
+  box-shadow: var(--zen-toast-shadow);
   transform: translateY(-12px);
   opacity: 0;
   pointer-events: auto;
@@ -980,22 +1008,23 @@ html[dir="rtl"] .zen-toast-stack {
 }
 
 .zen-toast--info {
-  border-color: rgba(14, 165, 233, 0.45);
+  border-color: var(--zen-toast-info-border);
+  background: var(--zen-toast-info-bg);
 }
 
 .zen-toast--success {
-  border-color: rgba(34, 197, 94, 0.5);
-  background: rgba(22, 101, 52, 0.88);
+  border-color: var(--zen-toast-success-border);
+  background: var(--zen-toast-success-bg);
 }
 
 .zen-toast--warning {
-  border-color: rgba(250, 204, 21, 0.45);
-  background: rgba(120, 53, 15, 0.9);
+  border-color: var(--zen-toast-warning-border);
+  background: var(--zen-toast-warning-bg);
 }
 
 .zen-toast--error {
-  border-color: rgba(239, 68, 68, 0.55);
-  background: rgba(127, 29, 29, 0.9);
+  border-color: var(--zen-toast-error-border);
+  background: var(--zen-toast-error-bg);
 }
 
 .zen-toast__close {
@@ -1047,7 +1076,7 @@ html[dir="rtl"] .zen-toast-stack {
   height: 3rem;
   border-radius: 50%;
   background: var(--zen-primary);
-  color: #0b1120;
+  color: var(--zen-help-fab-text);
   border: none;
   box-shadow: 0 15px 30px rgba(37, 99, 235, 0.35);
   font-size: 1.4rem;
