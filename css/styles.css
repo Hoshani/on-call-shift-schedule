@@ -96,21 +96,27 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-toast-warning-border: #facc15;
   --zen-toast-error-bg: #fee2e2;
   --zen-toast-error-border: #f87171;
-  --zen-tab-bg: rgba(37, 99, 235, 0.08);
+  --zen-accent-soft-bg: rgba(13, 185, 197, 0.12);
+  --zen-accent-soft-border: rgba(13, 185, 197, 0.45);
+  --zen-accent-soft-gradient-start: rgba(13, 185, 197, 0.22);
+  --zen-accent-soft-gradient-end: rgba(13, 185, 197, 0.12);
+  --zen-accent-indicator: rgba(13, 185, 197, 0.65);
+  --zen-accent-table-row: rgba(13, 185, 197, 0.08);
+  --zen-tab-bg: var(--zen-accent-soft-bg);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
-  --zen-tab-hover-border: rgba(37, 99, 235, 0.45);
-  --zen-tab-active-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(37, 99, 235, 0.12));
-  --zen-tab-active-border: rgba(37, 99, 235, 0.55);
+  --zen-tab-hover-border: var(--zen-accent-soft-border);
+  --zen-tab-active-bg: linear-gradient(135deg, var(--zen-accent-soft-gradient-start), var(--zen-accent-soft-gradient-end));
+  --zen-tab-active-border: var(--zen-accent-soft-border);
   --zen-tab-active-text: var(--zen-text-strong);
-  --zen-tab-indicator: rgba(37, 99, 235, 0.65);
+  --zen-tab-indicator: var(--zen-accent-indicator);
   --zen-table-wrapper-bg: rgba(255, 255, 255, 0.92);
   --zen-table-wrapper-border: rgba(148, 163, 184, 0.28);
-  --zen-table-head-bg: rgba(37, 99, 235, 0.08);
+  --zen-table-head-bg: var(--zen-accent-soft-bg);
   --zen-table-head-text: var(--zen-text-muted);
   --zen-table-cell-border: rgba(148, 163, 184, 0.2);
   --zen-table-cell-text: var(--zen-text-strong);
-  --zen-table-row-alt: rgba(59, 130, 246, 0.08);
+  --zen-table-row-alt: var(--zen-accent-table-row);
   --zen-markdown-preview-bg: var(--zen-surface-0);
   --zen-markdown-preview-border: var(--zen-border);
   --zen-markdown-heading-text: var(--zen-text-muted);
@@ -168,7 +174,7 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-tab-border: rgba(148, 163, 184, 0.2);
   --zen-tab-text: rgba(226, 232, 240, 0.78);
   --zen-tab-hover-border: rgba(56, 189, 248, 0.45);
-  --zen-tab-active-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.2));
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(56, 189, 248, 0.18));
   --zen-tab-active-border: rgba(56, 189, 248, 0.6);
   --zen-tab-active-text: var(--zen-text-strong);
   --zen-tab-indicator: rgba(56, 189, 248, 0.6);
@@ -186,6 +192,12 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-topbar-eyebrow: rgba(148, 163, 184, 0.75);
   --zen-topbar-caption: rgba(226, 232, 240, 0.75);
   --zen-calendar-hint: rgba(226, 232, 240, 0.78);
+  --zen-accent-soft-bg: rgba(56, 189, 248, 0.12);
+  --zen-accent-soft-border: rgba(56, 189, 248, 0.45);
+  --zen-accent-soft-gradient-start: rgba(56, 189, 248, 0.32);
+  --zen-accent-soft-gradient-end: rgba(56, 189, 248, 0.18);
+  --zen-accent-indicator: rgba(56, 189, 248, 0.65);
+  --zen-accent-table-row: rgba(56, 189, 248, 0.04);
 }
 
 /* Layout shell */
@@ -317,7 +329,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .team-rename-btn:hover {
-  background: rgba(37, 99, 235, 0.12);
+  background: var(--zen-accent-table-row);
 }
 
 .team-card__row {
@@ -822,7 +834,7 @@ select.input:focus {
 
 .theme-preview__item.is-active {
   border-color: var(--zen-primary);
-  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+  box-shadow: 0 10px 24px rgba(13, 185, 197, 0.2);
   transform: translateY(-2px);
 }
 
@@ -1166,7 +1178,7 @@ html[dir="rtl"] .zen-toast-stack {
   background: var(--zen-primary);
   color: var(--zen-help-fab-text);
   border: none;
-  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 15px 30px rgba(13, 185, 197, 0.28);
   font-size: 1.4rem;
   cursor: pointer;
   transition: transform 0.2s ease;

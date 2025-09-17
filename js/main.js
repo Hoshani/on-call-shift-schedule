@@ -496,6 +496,13 @@ function hexToRgb(hex) {
   };
 }
 
+function hexToRgba(hex, alpha) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  const a = Math.min(1, Math.max(0, Number(alpha)));
+  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a})`;
+}
+
 function rgbToHsl({ r, g, b }) {
   const rn = r / 255;
   const gn = g / 255;
@@ -578,6 +585,18 @@ function applyAccentColor(hex) {
   if (root && root.style && typeof root.style.setProperty === 'function') {
     root.style.setProperty('--zen-accent-base', normalized);
     root.style.setProperty('--zen-accent-strong', darker);
+    const softBg = hexToRgba(normalized, 0.12) || 'rgba(13, 185, 197, 0.12)';
+    const softBorder = hexToRgba(normalized, 0.45) || 'rgba(13, 185, 197, 0.45)';
+    const gradientStart = hexToRgba(normalized, 0.22) || 'rgba(13, 185, 197, 0.22)';
+    const gradientEnd = hexToRgba(normalized, 0.12) || 'rgba(13, 185, 197, 0.12)';
+    const indicator = hexToRgba(normalized, 0.65) || 'rgba(13, 185, 197, 0.65)';
+    const tableRow = hexToRgba(normalized, 0.08) || 'rgba(13, 185, 197, 0.08)';
+    root.style.setProperty('--zen-accent-soft-bg', softBg);
+    root.style.setProperty('--zen-accent-soft-border', softBorder);
+    root.style.setProperty('--zen-accent-soft-gradient-start', gradientStart);
+    root.style.setProperty('--zen-accent-soft-gradient-end', gradientEnd);
+    root.style.setProperty('--zen-accent-indicator', indicator);
+    root.style.setProperty('--zen-accent-table-row', tableRow);
   }
   const accentInput = document.getElementById('accentColor');
   if (accentInput && accentInput.value.toLowerCase() !== normalized.toLowerCase()) {
