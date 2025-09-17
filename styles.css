@@ -78,6 +78,25 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-bg-hover: rgba(226, 232, 240, 0.95);
   --zen-btn-ghost-border: rgba(148, 163, 184, 0.25);
   --zen-btn-ghost-text: rgba(30, 41, 59, 0.85);
+  --zen-tab-bg: rgba(37, 99, 235, 0.08);
+  --zen-tab-border: rgba(148, 163, 184, 0.35);
+  --zen-tab-text: rgba(30, 41, 59, 0.78);
+  --zen-tab-hover-border: rgba(37, 99, 235, 0.45);
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(37, 99, 235, 0.14));
+  --zen-tab-active-border: rgba(37, 99, 235, 0.55);
+  --zen-tab-active-text: var(--zen-text-strong);
+  --zen-tab-indicator: rgba(37, 99, 235, 0.65);
+  --zen-table-wrapper-bg: rgba(255, 255, 255, 0.92);
+  --zen-table-wrapper-border: rgba(148, 163, 184, 0.28);
+  --zen-table-head-bg: rgba(37, 99, 235, 0.08);
+  --zen-table-head-text: var(--zen-text-muted);
+  --zen-table-cell-border: rgba(148, 163, 184, 0.2);
+  --zen-table-cell-text: var(--zen-text-strong);
+  --zen-table-row-alt: rgba(59, 130, 246, 0.08);
+  --zen-markdown-preview-bg: var(--zen-surface-0);
+  --zen-markdown-preview-border: var(--zen-border);
+  --zen-markdown-heading-text: var(--zen-text-muted);
+  --zen-markdown-toggle-text: var(--zen-text-muted);
 }
 
 [data-theme="dark"] {
@@ -106,6 +125,25 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-bg-hover: rgba(148, 163, 184, 0.16);
   --zen-btn-ghost-border: rgba(148, 163, 184, 0.12);
   --zen-btn-ghost-text: rgba(226, 232, 240, 0.86);
+  --zen-tab-bg: rgba(15, 23, 42, 0.45);
+  --zen-tab-border: rgba(148, 163, 184, 0.2);
+  --zen-tab-text: rgba(226, 232, 240, 0.78);
+  --zen-tab-hover-border: rgba(56, 189, 248, 0.45);
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.18));
+  --zen-tab-active-border: rgba(56, 189, 248, 0.6);
+  --zen-tab-active-text: var(--zen-text-strong);
+  --zen-tab-indicator: rgba(56, 189, 248, 0.6);
+  --zen-table-wrapper-bg: rgba(15, 23, 42, 0.55);
+  --zen-table-wrapper-border: rgba(148, 163, 184, 0.3);
+  --zen-table-head-bg: rgba(56, 189, 248, 0.08);
+  --zen-table-head-text: var(--zen-text-muted);
+  --zen-table-cell-border: rgba(148, 163, 184, 0.12);
+  --zen-table-cell-text: rgba(226, 232, 240, 0.95);
+  --zen-table-row-alt: rgba(56, 189, 248, 0.04);
+  --zen-markdown-preview-bg: rgba(15, 23, 42, 0.55);
+  --zen-markdown-preview-border: rgba(148, 163, 184, 0.25);
+  --zen-markdown-heading-text: rgba(148, 163, 184, 0.75);
+  --zen-markdown-toggle-text: rgba(203, 213, 225, 0.85);
 }
 
 /* Layout shell */
@@ -147,10 +185,10 @@ input[type=number]::-webkit-outer-spin-button {
   position: relative;
   flex: 1;
   min-width: 150px;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: var(--zen-tab-bg);
+  border: 1px solid var(--zen-tab-border);
   border-radius: 0.75rem;
-  color: rgba(226, 232, 240, 0.78);
+  color: var(--zen-tab-text);
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -162,14 +200,14 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .zen-tab:hover {
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: var(--zen-tab-hover-border);
   transform: translateY(-1px);
 }
 
 .zen-tab.is-active {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.18));
-  border-color: rgba(56, 189, 248, 0.6);
-  color: var(--zen-text-strong);
+  background: var(--zen-tab-active-bg);
+  border-color: var(--zen-tab-active-border);
+  color: var(--zen-tab-active-text);
   box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.25);
 }
 
@@ -180,7 +218,7 @@ input[type=number]::-webkit-outer-spin-button {
   bottom: 8px;
   height: 3px;
   border-radius: 999px;
-  background: rgba(56, 189, 248, 0.6);
+  background: var(--zen-tab-indicator);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.3s ease;
@@ -627,15 +665,15 @@ select.input:focus {
 }
 
 .table-wrapper {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: var(--zen-table-wrapper-bg);
+  border: 1px solid var(--zen-table-wrapper-border);
   border-radius: 1rem;
   overflow: hidden;
 }
 
 .table thead th {
-  background: rgba(56, 189, 248, 0.08);
-  color: var(--zen-text-muted);
+  background: var(--zen-table-head-bg);
+  color: var(--zen-table-head-text);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
 }
@@ -643,19 +681,19 @@ select.input:focus {
 .table th,
 .table td {
   padding: 0.75rem;
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  color: rgba(226, 232, 240, 0.95);
+  border: 1px solid var(--zen-table-cell-border);
+  color: var(--zen-table-cell-text);
 }
 
 .table tbody tr:nth-child(even) {
-  background: rgba(56, 189, 248, 0.04);
+  background: var(--zen-table-row-alt);
 }
 
 .markdown-heading {
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: rgba(148, 163, 184, 0.75);
+  color: var(--zen-markdown-heading-text);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -668,7 +706,7 @@ select.input:focus {
   gap: 0.5rem;
   font-size: 0.78rem;
   font-weight: 600;
-  color: rgba(203, 213, 225, 0.85);
+  color: var(--zen-markdown-toggle-text);
   cursor: pointer;
 }
 
@@ -677,8 +715,8 @@ select.input:focus {
 }
 
 .markdown-preview {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: var(--zen-markdown-preview-bg);
+  border: 1px solid var(--zen-markdown-preview-border);
   border-radius: 1rem;
   padding: 1rem;
 }

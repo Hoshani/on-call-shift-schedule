@@ -17,6 +17,26 @@ window.addEventListener('DOMContentLoaded', () => {
   if (startDateEl && !startDateEl.value) {
     startDateEl.value = computeDefaultStartDate();
   }
+  if (startDateEl) {
+    const openStartDatePicker = () => {
+      if (typeof startDateEl.showPicker === 'function') {
+        try {
+          startDateEl.showPicker();
+          return;
+        } catch (err) {
+          // fall back to focus when showPicker isn't supported or throws
+        }
+      }
+      startDateEl.focus();
+    };
+    startDateEl.addEventListener('click', openStartDatePicker);
+    startDateEl.addEventListener('keydown', (event) => {
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        openStartDatePicker();
+      }
+    });
+  }
 
   const applySettingsBtn = document.getElementById('applySettings');
   if (applySettingsBtn) {

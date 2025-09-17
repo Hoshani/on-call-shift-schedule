@@ -179,8 +179,6 @@ function rebuildScheduleTable() {
 function buildMarkdown() {
   const t = i18n[state.currentLang];
   let md = t.mdHeader + "\n\n";
-  const calendarTag = state.calendar === 'umalqura' ? 'umalqura' : 'gregorian';
-  md += `[Calendar: ${calendarTag}]\n\n`;
   const includeTeams = document.getElementById('includeTeamNames').checked;
 
   state.scheduleData.forEach(row => {

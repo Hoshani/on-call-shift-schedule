@@ -140,10 +140,23 @@ function parseYMD(s) {
   return new Date(y, m - 1, d);
 }
 
-function parseCalendarToken(token, calendar) {
-  const match = token.match(/\((\d{4}\/\d{2}\/\d{2})\)/);
-  const base = match ? match[1] : token.trim();
-  return parseYMD(base);
+function detectCalendarFromToken(token) {
+  if (!token) return null;
+  if (token.includes('(')) return 'umalqura';
+  const yearMatch = token.match(/(\d{4})/);
+  if (!yearMatch) return null;
+  const year = parseInt(yearMatch[1], 10);
+  if (!Number.isFinite(year)) return null;
+  return year >= 1900 ? 'gregorian' : 'umalqura';
+}
+
+function parseCalendarToken(token) {
+  if (!token) return null;
+  const parenthesized = token.match(/\((\d{4}\/\d{2}\/\d{2})\)/);
+  if (parenthesized) return parseYMD(parenthesized[1]);
+  const direct = token.match(/(\d{4}\/\d{2}\/\d{2})/);
+  if (direct) return parseYMD(direct[1]);
+  return null;
 }
 
 function parseMarkdownToSchedule(md) {
@@ -157,20 +170,30 @@ function parseMarkdownToSchedule(md) {
   const teamOrderSet = new Set();
   const teamMembersMap = new Map();
   let collectingOrdered = false;
-  let calendar = 'gregorian';
+  let calendar = null;
+  let calendarExplicit = false;
+  const detectedCalendars = new Set();
 
   for (const line of lines) {
     const mCalendar = line.match(calendarRE);
     if (mCalendar) {
       calendar = mCalendar[1].trim().toLowerCase();
+      calendarExplicit = true;
       continue;
     }
 
     const mPeriod = line.match(periodHeaderRE);
     if (mPeriod) {
       if (current) periods.push(current);
-      const start = parseCalendarToken(mPeriod[1], calendar);
-      const end = parseCalendarToken(mPeriod[2], calendar);
+      const startToken = mPeriod[1];
+      const endToken = mPeriod[2];
+      const detected = detectCalendarFromToken(startToken) || detectCalendarFromToken(endToken);
+      if (detected) {
+        detectedCalendars.add(detected);
+        if (!calendarExplicit && !calendar) calendar = detected;
+      }
+      const start = parseCalendarToken(startToken);
+      const end = parseCalendarToken(endToken);
       current = { start, end, assignments: {}, ordered: [] };
       collectingOrdered = true;
       continue;
@@ -195,7 +218,8 @@ function parseMarkdownToSchedule(md) {
   if (current) periods.push(current);
 
   const teamOrder = Array.from(teamOrderSet);
-  return { periods, teamOrder, teamMembersMap, calendar };
+  const resolvedCalendar = calendar || (detectedCalendars.has('umalqura') ? 'umalqura' : 'gregorian');
+  return { periods, teamOrder, teamMembersMap, calendar: resolvedCalendar };
 }
 
 if (typeof window !== 'undefined') {

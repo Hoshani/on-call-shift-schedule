@@ -82,7 +82,7 @@ const i18n = {
     importMembersError: "تعذر استيراد الأعضاء",
     applyPeriodError: "عدد الفترات غير صالح",
     applyShiftError: "مدة المناوبة غير صالحة",
-    renameTeam: "تغيير الاسم",
+    renameTeam: "تغيير اسم الفريق",
     renameTitle: "تغيير اسم الفريق",
     renameLabel: "الاسم الجديد",
     renameSave: "حفظ",
