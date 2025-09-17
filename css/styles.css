@@ -415,6 +415,28 @@ input[type=number]::-webkit-outer-spin-button {
   gap: 1rem;
 }
 
+.settings-split {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.settings-group {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--zen-border);
+  border-radius: var(--zen-radius);
+  background: var(--zen-surface-0);
+  box-shadow: inset 0 1px 0 var(--zen-soft);
+}
+
+.settings-group__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--zen-text-strong);
+}
+
 .settings-danger__info h3 {
   margin: 0 0 0.35rem;
   font-size: 1rem;
@@ -834,7 +856,7 @@ select.input:focus {
 
 .theme-preview__item.is-active {
   border-color: var(--zen-primary);
-  box-shadow: 0 10px 24px rgba(13, 185, 197, 0.2);
+  box-shadow: 0 10px 24px rgba(13, 185, 197, 0.28);
   transform: translateY(-2px);
 }
 

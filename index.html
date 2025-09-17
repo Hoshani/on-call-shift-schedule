@@ -84,70 +84,80 @@
               <h2 class="zen-panel__title" id="config-title">الإعدادات</h2>
             </div>
 
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="teamCount" class="label">عدد الفرق</label>
-                <input id="teamCount" type="number" min="1" value="2" class="input" inputmode="numeric" />
-              </div>
+            <div class="settings-split">
+              <section class="settings-group" aria-labelledby="team-settings-title">
+                <h3 id="team-settings-title" class="settings-group__title">إعدادات الفرق</h3>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="teamCount" class="label">عدد الفرق</label>
+                    <input id="teamCount" type="number" min="1" value="2" class="input" inputmode="numeric" />
+                  </div>
 
-              <div class="form-field">
-                <label for="periodCount" class="label">عدد الفترات</label>
-                <input id="periodCount" type="number" min="1" value="4" class="input" inputmode="numeric" />
-              </div>
+                  <div class="form-field">
+                    <label for="periodCount" class="label">عدد الفترات</label>
+                    <input id="periodCount" type="number" min="1" value="4" class="input" inputmode="numeric" />
+                  </div>
 
-              <div class="form-field">
-                <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
-                <input id="shiftDays" type="number" min="1" value="7" class="input" inputmode="numeric" />
-              </div>
+                  <div class="form-field">
+                    <label for="shiftDays" class="label">مدة المناوبة (أيام)</label>
+                    <input id="shiftDays" type="number" min="1" value="7" class="input" inputmode="numeric" />
+                  </div>
 
-              <div class="form-field">
-                <label for="startDate" class="label">تاريخ بداية الجدول</label>
-                <input id="startDate" type="date" class="input" pattern="\d{4}-\d{2}-\d{2}" />
-                <div id="startDateDisplay" class="calendar-hint" aria-live="polite"></div>
-              </div>
+                  <div class="form-field">
+                    <label for="startDate" class="label">تاريخ بداية الجدول</label>
+                    <input id="startDate" type="date" class="input" pattern="\d{4}-\d{2}-\d{2}" />
+                    <div id="startDateDisplay" class="calendar-hint" aria-live="polite"></div>
+                  </div>
 
-              <div class="form-field">
-                <span class="label" id="calendar-label">نظام التقويم</span>
-                <div class="zen-pill-group calendar-toggle" role="group" aria-label="نظام التقويم">
-                  <button type="button" id="calendar-gregorian" class="zen-pill is-active" data-calendar-option data-calendar="gregorian">ميلادي</button>
-                  <button type="button" id="calendar-umalqura" class="zen-pill" data-calendar-option data-calendar="umalqura">أم القرى</button>
+                  <div class="form-field">
+                    <span class="label" id="calendar-label">نظام التقويم</span>
+                    <div class="zen-pill-group calendar-toggle" role="group" aria-label="نظام التقويم">
+                      <button type="button" id="calendar-gregorian" class="zen-pill is-active" data-calendar-option data-calendar="gregorian">ميلادي</button>
+                      <button type="button" id="calendar-umalqura" class="zen-pill" data-calendar-option data-calendar="umalqura">أم القرى</button>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div class="form-field">
-                <label for="accentColor" class="label" id="accentColorLabel">لون التمييز</label>
-                <div class="control-inline">
-                  <input id="accentColor" type="color" class="input input--color" value="#0db9c5" aria-describedby="accentColorHint" />
-                  <span id="accentColorHint" class="form-hint">انسخ لون هوية فريقك لواجهة متناسقة.</span>
-                </div>
-              </div>
-
-              <section class="theme-preview" aria-labelledby="themePreviewTitle">
-                <h3 id="themePreviewTitle">معاينة النمط</h3>
-                <div class="theme-preview__grid" role="group" aria-label="معاينة النمط">
-                  <button type="button" class="theme-preview__item is-active" data-theme-preview="dark" aria-pressed="true">
-                    <span class="theme-preview__swatch theme-preview__swatch--dark" aria-hidden="true"></span>
-                    <span id="themePreviewDarkLabel">النمط الداكن</span>
-                  </button>
-                  <button type="button" class="theme-preview__item" data-theme-preview="light" aria-pressed="false">
-                    <span class="theme-preview__swatch theme-preview__swatch--light" aria-hidden="true"></span>
-                    <span id="themePreviewLightLabel">النمط الفاتح</span>
-                  </button>
+                <div class="settings-actions">
+                  <button type="button" id="applySettings" class="btn btn-primary">تطبيق الإعدادات</button>
+                  <button type="button" id="resetSettings" class="btn btn-ghost">إرجاع القيم الافتراضية</button>
                 </div>
               </section>
-            </div>
 
-            <div class="zen-panel__actions settings-actions">
-              <button type="button" id="applySettings" class="btn btn-primary">تطبيق الإعدادات</button>
-              <button type="button" id="resetSettings" class="btn btn-ghost">إرجاع القيم الافتراضية</button>
-            </div>
+              <section class="settings-group" aria-labelledby="site-settings-title">
+                <h3 id="site-settings-title" class="settings-group__title">إعدادات الموقع</h3>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="accentColor" class="label" id="accentColorLabel">لون التمييز</label>
+                    <div class="control-inline">
+                      <input id="accentColor" type="color" class="input input--color" value="#0db9c5" aria-describedby="accentColorHint" />
+                      <span id="accentColorHint" class="form-hint">انسخ لون هوية فريقك لواجهة متناسقة.</span>
+                    </div>
+                  </div>
 
-            <div class="settings-danger" aria-labelledby="resetDataTitle">
-              <div class="settings-danger__info">
-                <h3 id="resetDataTitle">حذف بيانات المتصفح</h3>
-                <p id="resetDataDescription">سيتم حذف الجداول المحفوظة والتفضيلات المخزنة عند الضغط على الزر أدناه.</p>
-              </div>
-              <button type="button" id="resetAll" class="btn btn-red">إعادة ضبط البيانات</button>
+                  <section class="theme-preview" aria-labelledby="themePreviewTitle">
+                    <h4 id="themePreviewTitle">معاينة النمط</h4>
+                    <div class="theme-preview__grid" role="group" aria-label="معاينة النمط">
+                      <button type="button" class="theme-preview__item is-active" data-theme-preview="dark" aria-pressed="true">
+                        <span class="theme-preview__swatch theme-preview__swatch--dark" aria-hidden="true"></span>
+                        <span id="themePreviewDarkLabel">النمط الداكن</span>
+                      </button>
+                      <button type="button" class="theme-preview__item" data-theme-preview="light" aria-pressed="false">
+                        <span class="theme-preview__swatch theme-preview__swatch--light" aria-hidden="true"></span>
+                        <span id="themePreviewLightLabel">النمط الفاتح</span>
+                      </button>
+                    </div>
+                  </section>
+                </div>
+
+                <div class="settings-danger" aria-labelledby="resetDataTitle">
+                  <div class="settings-danger__info">
+                    <h4 id="resetDataTitle">حذف بيانات المتصفح</h4>
+                    <p id="resetDataDescription">سيتم حذف الجداول المحفوظة والتفضيلات المخزنة عند الضغط على الزر أدناه.</p>
+                  </div>
+                  <button type="button" id="resetAll" class="btn btn-red">إعادة ضبط البيانات</button>
+                </div>
+              </section>
             </div>
           </section>
         </div>

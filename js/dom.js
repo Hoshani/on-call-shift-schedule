@@ -456,6 +456,10 @@ function translateStatic() {
   if (themePreviewDarkLabel) themePreviewDarkLabel.textContent = t.themePreviewDark;
   const themePreviewLightLabel = document.getElementById('themePreviewLightLabel');
   if (themePreviewLightLabel) themePreviewLightLabel.textContent = t.themePreviewLight;
+  const teamSettingsTitle = document.getElementById('team-settings-title');
+  if (teamSettingsTitle) teamSettingsTitle.textContent = t.teamSettingsTitle;
+  const siteSettingsTitle = document.getElementById('site-settings-title');
+  if (siteSettingsTitle) siteSettingsTitle.textContent = t.siteSettingsTitle;
 
   const markdownOutEl = document.getElementById('markdownOut');
   if (markdownOutEl) markdownOutEl.setAttribute('placeholder', t.markdownPlaceholder);
