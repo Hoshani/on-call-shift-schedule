@@ -36,7 +36,14 @@ window.addEventListener('DOMContentLoaded', () => {
         openStartDatePicker();
       }
     });
+    startDateEl.addEventListener('input', () => {
+      syncStartDateDisplay();
+    });
+    startDateEl.addEventListener('change', () => {
+      syncStartDateDisplay();
+    });
   }
+  syncStartDateDisplay();
 
   const applySettingsBtn = document.getElementById('applySettings');
   if (applySettingsBtn) {
@@ -76,6 +83,7 @@ window.addEventListener('DOMContentLoaded', () => {
           return;
         }
         startDateEl.value = formatDateInput(parsed);
+        syncStartDateDisplay();
       }
 
       resizeTeams(teamCount);
@@ -183,6 +191,13 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const markdownCalendarsCheckbox = document.getElementById('markdownShowBothCalendars');
+  if (markdownCalendarsCheckbox) {
+    markdownCalendarsCheckbox.addEventListener('change', () => {
+      buildMarkdown();
+    });
+  }
+
   const savedList = document.getElementById('savedSchedulesList');
   if (savedList) {
     savedList.addEventListener('click', (event) => {
@@ -199,6 +214,8 @@ window.addEventListener('DOMContentLoaded', () => {
       if (!id) return;
       if (action === 'load') {
         loadScheduleEntry(id);
+      } else if (action === 'load-members') {
+        loadScheduleEntry(id, { membersOnly: true });
       } else if (action === 'delete') {
         deleteScheduleEntry(id);
       }
@@ -340,6 +357,33 @@ function computeDefaultStartDate() {
   return formatDateInput(sunday);
 }
 
+function syncStartDateDisplay() {
+  const startEl = document.getElementById('startDate');
+  if (!startEl) return;
+  const hintEl = document.getElementById('startDateDisplay');
+  const calendar = state.calendar || 'gregorian';
+  const langValue = calendar === 'umalqura'
+    ? 'ar-SA-u-ca-islamic-umalqura'
+    : (state.currentLang === 'ar' ? 'ar' : 'en');
+  startEl.setAttribute('lang', langValue);
+  if (startEl.classList && typeof startEl.classList.toggle === 'function') {
+    startEl.classList.toggle('is-hijri', calendar === 'umalqura');
+  }
+  if (!hintEl) return;
+  if (calendar !== 'umalqura') {
+    hintEl.textContent = '';
+    return;
+  }
+  const iso = (startEl.value || '').trim();
+  if (!iso) {
+    hintEl.textContent = '';
+    return;
+  }
+  const hijri = formatDateHijri(new Date(iso + 'T00:00:00'));
+  const label = i18n[state.currentLang].startDateHijriLabel || '';
+  hintEl.textContent = hijri ? `${label}: ${hijri}` : '';
+}
+
 function setCalendarSelection(value, options = {}) {
   const calendar = value === 'umalqura' ? 'umalqura' : 'gregorian';
   state.calendar = calendar;
@@ -358,6 +402,7 @@ function setCalendarSelection(value, options = {}) {
     buildMarkdown();
   }
   renderSavedSchedules();
+  syncStartDateDisplay();
 }
 
 function openTeamRename(index) {
@@ -493,12 +538,18 @@ function renderSavedSchedules() {
     loadBtn.className = 'btn btn-outline btn-sm';
     loadBtn.textContent = t.savedLoad;
     loadBtn.setAttribute('data-action', 'load');
+    const loadMembersBtn = document.createElement('button');
+    loadMembersBtn.type = 'button';
+    loadMembersBtn.className = 'btn btn-ghost btn-sm';
+    loadMembersBtn.textContent = t.savedLoadMembers;
+    loadMembersBtn.setAttribute('data-action', 'load-members');
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
     deleteBtn.className = 'btn btn-ghost btn-sm';
     deleteBtn.textContent = t.savedDelete;
     deleteBtn.setAttribute('data-action', 'delete');
     actions.appendChild(loadBtn);
+    actions.appendChild(loadMembersBtn);
     actions.appendChild(deleteBtn);
 
     wrapper.appendChild(info);
@@ -543,11 +594,24 @@ function loadSavedSchedulesIntoState() {
   renderSavedSchedules();
 }
 
-function loadScheduleEntry(id) {
+function loadScheduleEntry(id, options = {}) {
+  const { membersOnly = false } = options;
   const entry = state.savedSchedules.find((item) => item.id === id);
   if (!entry) return;
   const { teams, scheduleData, settings } = entry.payload;
   state.teams = deepClone(teams || []);
+  const teamCountEl = document.getElementById('teamCount');
+  if (teamCountEl) teamCountEl.value = String(state.teams.length || 0);
+
+  if (membersOnly) {
+    renderTeamsForm();
+    rebuildScheduleTable();
+    buildMarkdown();
+    if (typeof syncStartDateDisplay === 'function') syncStartDateDisplay();
+    showToast(i18n[state.currentLang].savedMembersLoaded, 'success');
+    return;
+  }
+
   state.scheduleData = (scheduleData || []).map((row) => ({
     start: row.start ? new Date(row.start) : new Date(),
     end: row.end ? new Date(row.end) : new Date(),
@@ -567,6 +631,7 @@ function loadScheduleEntry(id) {
   renderTeamsForm();
   rebuildScheduleTable();
   buildMarkdown();
+  if (typeof syncStartDateDisplay === 'function') syncStartDateDisplay();
   showToast(i18n[state.currentLang].savedLoaded, 'success');
 }
 

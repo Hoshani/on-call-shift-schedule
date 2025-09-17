@@ -97,6 +97,9 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-markdown-preview-border: var(--zen-border);
   --zen-markdown-heading-text: var(--zen-text-muted);
   --zen-markdown-toggle-text: var(--zen-text-muted);
+  --zen-topbar-eyebrow: rgba(51, 65, 85, 0.6);
+  --zen-topbar-caption: rgba(71, 85, 105, 0.85);
+  --zen-calendar-hint: rgba(30, 41, 59, 0.65);
 }
 
 [data-theme="dark"] {
@@ -144,6 +147,9 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-markdown-preview-border: rgba(148, 163, 184, 0.25);
   --zen-markdown-heading-text: rgba(148, 163, 184, 0.75);
   --zen-markdown-toggle-text: rgba(203, 213, 225, 0.85);
+  --zen-topbar-eyebrow: rgba(148, 163, 184, 0.75);
+  --zen-topbar-caption: rgba(226, 232, 240, 0.75);
+  --zen-calendar-hint: rgba(226, 232, 240, 0.78);
 }
 
 /* Layout shell */
@@ -439,7 +445,7 @@ input[type=number]::-webkit-outer-spin-button {
   font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(148, 163, 184, 0.75);
+  color: var(--zen-topbar-eyebrow);
 }
 
 .zen-topbar__title {
@@ -451,7 +457,7 @@ input[type=number]::-webkit-outer-spin-button {
 
 .zen-topbar__caption {
   margin: 0;
-  color: rgba(226, 232, 240, 0.75);
+  color: var(--zen-topbar-caption);
   font-size: 0.95rem;
   max-width: 38rem;
 }
@@ -698,6 +704,7 @@ select.input:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .markdown-toggle {
@@ -719,6 +726,12 @@ select.input:focus {
   border: 1px solid var(--zen-markdown-preview-border);
   border-radius: 1rem;
   padding: 1rem;
+}
+
+.calendar-hint {
+  font-size: 0.78rem;
+  color: var(--zen-calendar-hint);
+  margin-top: 0.35rem;
 }
 
 .saved-schedules {

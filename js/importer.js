@@ -118,6 +118,8 @@ function applyParsedSchedule(parsed, options = {}) {
       setCalendarSelection(calendar, { persist: true, silent: true });
     }
 
+    if (typeof syncStartDateDisplay === 'function') syncStartDateDisplay();
+
     rebuildScheduleTable();
     buildMarkdown();
     renderTeamsForm();
@@ -129,6 +131,7 @@ function applyParsedSchedule(parsed, options = {}) {
     renderTeamsForm();
     rebuildScheduleTable();
     buildMarkdown();
+    if (typeof syncStartDateDisplay === 'function') syncStartDateDisplay();
   }
 
   return true;

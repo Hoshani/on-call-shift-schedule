@@ -65,6 +65,10 @@
                   <input type="checkbox" id="includeTeamNames" class="checkbox" />
                   <span id="includeTeamNamesLabel">إظهار اسم الفريق في الماركداون</span>
                 </label>
+                <label class="markdown-toggle">
+                  <input type="checkbox" id="markdownShowBothCalendars" class="checkbox" checked />
+                  <span id="markdownShowBothCalendarsLabel">إظهار التقويمين</span>
+                </label>
               </div>
               <div class="markdown-preview">
                 <textarea id="markdownOut" rows="12" class="textarea" disabled placeholder="سيتم توليد نص الماركداون هنا تلقائيًا"></textarea>
@@ -98,6 +102,7 @@
               <div class="form-field">
                 <label for="startDate" class="label">تاريخ بداية الجدول</label>
                 <input id="startDate" type="date" class="input" pattern="\d{4}-\d{2}-\d{2}" />
+                <div id="startDateDisplay" class="calendar-hint" aria-live="polite"></div>
               </div>
 
               <div class="form-field">

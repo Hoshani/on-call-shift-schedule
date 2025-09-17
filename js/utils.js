@@ -13,6 +13,27 @@ function formatDateInput(d) {
   const dd = String(d.getDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
 }
+function formatDateHijri(date) {
+  if (!(date instanceof Date)) return '';
+  if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
+    try {
+      const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
+      const parts = formatter.formatToParts(date);
+      const map = {};
+      parts.forEach((part) => { map[part.type] = part.value; });
+      if (map.year && map.month && map.day) {
+        return `${map.year}/${map.month}/${map.day}`;
+      }
+    } catch (err) {
+      // ignore and fall back
+    }
+  }
+  return formatDate(date);
+}
 function daysBetweenInclusive(start, end) {
   const a = new Date(start.getFullYear(), start.getMonth(), start.getDate());
   const b = new Date(end.getFullYear(), end.getMonth(), end.getDate());
@@ -27,22 +48,12 @@ function parseYMD(s) {
 function formatDateForCalendar(date, calendar) {
   if (!(date instanceof Date)) return '';
   if (calendar === 'umalqura' && typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
-    try {
-      const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      });
-      const parts = formatter.formatToParts(date);
-      const map = {};
-      parts.forEach((part) => { map[part.type] = part.value; });
-      if (map.year && map.month && map.day) {
-        const hijri = `${map.year}/${map.month}/${map.day}`;
-        return `${hijri} (${formatDate(date)})`;
-      }
-    } catch (err) {
-      // ignore and fall back
+    const hijri = formatDateHijri(date);
+    const gregorian = formatDate(date);
+    if (hijri && hijri !== gregorian) {
+      return `${hijri} (${gregorian})`;
     }
+    return hijri || gregorian;
   }
   return formatDate(date);
 }

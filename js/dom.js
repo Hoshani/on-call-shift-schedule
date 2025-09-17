@@ -180,9 +180,26 @@ function buildMarkdown() {
   const t = i18n[state.currentLang];
   let md = t.mdHeader + "\n\n";
   const includeTeams = document.getElementById('includeTeamNames').checked;
+  const showBothToggle = document.getElementById('markdownShowBothCalendars');
+  const showBothCalendars = showBothToggle ? showBothToggle.checked : true;
+  const formatPeriodDate = (date) => {
+    if (!(date instanceof Date)) return '';
+    if (state.calendar === 'umalqura') {
+      if (showBothCalendars) return formatDateForCalendar(date, 'umalqura');
+      const hijriOnly = formatDateHijri(date);
+      return hijriOnly || formatDate(date);
+    }
+    const gregorian = formatDate(date);
+    if (!showBothCalendars) return gregorian;
+    const hijri = formatDateHijri(date);
+    if (hijri && hijri !== gregorian) {
+      return `${gregorian} (${hijri})`;
+    }
+    return gregorian;
+  };
 
   state.scheduleData.forEach(row => {
-    md += `*${formatDateForCalendar(row.start, state.calendar)} - ${formatDateForCalendar(row.end, state.calendar)}*\n`;
+    md += `*${formatPeriodDate(row.start)} - ${formatPeriodDate(row.end)}*\n`;
     state.teams.forEach(team => {
       const val = row.assignments[team.name] || '';
       md += includeTeams ? `- ${val} (${team.name})\n` : `- ${val}\n`;
@@ -199,6 +216,11 @@ function translateStatic() {
   document.documentElement.setAttribute('lang', state.currentLang);
   document.documentElement.setAttribute('dir', state.currentLang === 'ar' ? 'rtl' : 'ltr');
 
+  const topbarEyebrow = document.getElementById('topbar-eyebrow');
+  if (topbarEyebrow) topbarEyebrow.textContent = t.topbarEyebrow || '';
+  const topbarCaption = document.getElementById('topbar-caption');
+  if (topbarCaption) topbarCaption.textContent = t.topbarCaption || '';
+
   const titleEl = document.getElementById('appTitle');
   if (titleEl) titleEl.textContent = t.mainTitle;
   const mainTitleEl = document.getElementById('main-title');
@@ -206,6 +228,8 @@ function translateStatic() {
 
   const includeLbl = document.getElementById('includeTeamNamesLabel');
   if (includeLbl) includeLbl.textContent = t.includeTeamNamesLabel;
+  const bothCalendarsLbl = document.getElementById('markdownShowBothCalendarsLabel');
+  if (bothCalendarsLbl) bothCalendarsLbl.textContent = t.markdownShowBothCalendars;
 
   const configTitleEl = document.getElementById('config-title');
   if (configTitleEl) configTitleEl.textContent = t.settings;
@@ -349,4 +373,8 @@ function translateStatic() {
 
   const footerEl = document.getElementById('footer-note');
   if (footerEl) footerEl.textContent = t.footerNote;
+
+  if (typeof syncStartDateDisplay === 'function') {
+    syncStartDateDisplay();
+  }
 }

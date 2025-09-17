@@ -41,6 +41,10 @@ suite('dom helpers', () => {
           const checkbox = new ElementStub('input', document);
           checkbox.type = 'checkbox';
           document.registerElement('includeTeamNames', checkbox);
+          const calendarsToggle = new ElementStub('input', document);
+          calendarsToggle.type = 'checkbox';
+          calendarsToggle.checked = true;
+          document.registerElement('markdownShowBothCalendars', calendarsToggle);
         }
       }
     );
@@ -63,6 +67,48 @@ suite('dom helpers', () => {
     expect(withNames.includes('(Team A)')).toBeTruthy();
   });
 
+  test('buildMarkdown toggles calendar visibility', () => {
+    const { context, document } = loadModules(
+      ['state.js', 'i18n.js', 'utils.js', 'schedule.js', 'dom.js'],
+      {
+        withDom: true,
+        beforeRun: ({ document }) => {
+          document.registerElement('markdownOut', new ElementStub('textarea', document));
+          const includeCheckbox = new ElementStub('input', document);
+          includeCheckbox.type = 'checkbox';
+          document.registerElement('includeTeamNames', includeCheckbox);
+          const calendarsToggle = new ElementStub('input', document);
+          calendarsToggle.type = 'checkbox';
+          calendarsToggle.checked = true;
+          document.registerElement('markdownShowBothCalendars', calendarsToggle);
+        }
+      }
+    );
+
+    context.state.currentLang = 'en';
+    context.state.calendar = 'umalqura';
+    context.state.teams = [{ name: 'Team A', members: ['Alice'] }];
+    const start = new Date(2024, 3, 10);
+    const end = new Date(2024, 3, 16);
+    context.state.scheduleData = [{ start, end, assignments: { 'Team A': 'Alice' } }];
+    context.formatDateHijri = () => '1445/10/01';
+    context.formatDateForCalendar = (date, cal) => {
+      if (cal === 'umalqura') return '1445/10/01 (2024/04/10)';
+      return context.formatDate(date);
+    };
+
+    const calendarsToggle = document.getElementById('markdownShowBothCalendars');
+    calendarsToggle.checked = false;
+    context.buildMarkdown();
+    const hijriOnly = document.getElementById('markdownOut').value;
+    expect(hijriOnly.includes('(')).toBeFalsy();
+
+    calendarsToggle.checked = true;
+    context.buildMarkdown();
+    const bothCalendars = document.getElementById('markdownOut').value;
+    expect(bothCalendars.includes('(')).toBeTruthy();
+  });
+
   test('translateStatic updates language-sensitive text', () => {
     const { context, document } = loadModules(
       ['state.js', 'i18n.js', 'utils.js', 'schedule.js', 'dom.js'],
@@ -72,6 +118,8 @@ suite('dom helpers', () => {
           const ids = [
             'appTitle',
             'main-title',
+            'topbar-eyebrow',
+            'topbar-caption',
             'config-title',
             'teams-title',
             'generate-title',
@@ -95,7 +143,8 @@ suite('dom helpers', () => {
             'resetTitle',
             'resetMessage',
             'renameTitle',
-            'renameLabel'
+            'renameLabel',
+            'markdownShowBothCalendarsLabel'
           ];
           ids.forEach((id) => document.registerElement(id, new ElementStub('div', document)));
           const labelTeam = new ElementStub('label', document);
