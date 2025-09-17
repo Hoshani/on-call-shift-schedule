@@ -659,10 +659,13 @@ select.input {
 }
 
 input[type="date"] {
-  padding-inline-start: 0.9rem;
-  padding-inline-end: 2.2rem;
+  padding-inline-start: 1rem;
+  padding-inline-end: 2.4rem;
   position: relative;
   font-variant-numeric: tabular-nums;
+  direction: ltr;
+  text-align: start;
+  unicode-bidi: plaintext;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
@@ -680,8 +683,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 html[dir="rtl"] input[type="date"] {
-  padding-inline-start: 2.2rem;
-  padding-inline-end: 0.9rem;
+  padding-inline-start: 2.4rem;
+  padding-inline-end: 1rem;
   text-align: right;
 }
 
