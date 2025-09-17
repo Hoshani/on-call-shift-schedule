@@ -659,18 +659,35 @@ select.input {
 }
 
 input[type="date"] {
+  padding-inline-start: 0.9rem;
   padding-inline-end: 2.2rem;
   position: relative;
+  font-variant-numeric: tabular-nums;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: var(--zen-date-icon-filter, none);
   opacity: 0.9;
+  position: absolute;
+  inset-inline-end: 0.8rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
   cursor: pointer;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
+}
+
+html[dir="rtl"] input[type="date"] {
+  padding-inline-start: 2.2rem;
+  padding-inline-end: 0.9rem;
+  text-align: right;
+}
+
+html[dir="rtl"] input[type="date"]::-webkit-calendar-picker-indicator {
+  inset-inline-end: auto;
+  inset-inline-start: 0.8rem;
 }
 
 .input:focus,
