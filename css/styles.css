@@ -97,11 +97,11 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-tab-bg: rgba(37, 99, 235, 0.08);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
-  --zen-tab-hover-border: rgba(37, 99, 235, 0.45);
-  --zen-tab-active-bg: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(37, 99, 235, 0.14));
-  --zen-tab-active-border: rgba(37, 99, 235, 0.55);
+  --zen-tab-hover-border: rgba(37, 235, 219, 0.45);
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(26, 226, 210, 0.24), rgba(25, 202, 173, 0.14));
+  --zen-tab-active-border: rgba(25, 216, 200, 0.55);
   --zen-tab-active-text: var(--zen-text-strong);
-  --zen-tab-indicator: rgba(37, 99, 235, 0.65);
+  --zen-tab-indicator: rgba(37, 235, 219, 0.65);
   --zen-table-wrapper-bg: rgba(255, 255, 255, 0.92);
   --zen-table-wrapper-border: rgba(148, 163, 184, 0.28);
   --zen-table-head-bg: rgba(37, 99, 235, 0.08);
@@ -805,11 +805,24 @@ select.input:focus {
 }
 
 .saved-schedules__empty {
-  padding: 0.85rem 1rem;
-  border-radius: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.85rem;
   border: 1px dashed var(--zen-border);
   color: var(--zen-text-muted);
   font-size: 0.85rem;
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.saved-schedules__empty-title {
+  font-weight: 600;
+  color: var(--zen-text-strong);
+  font-size: 0.95rem;
+}
+
+.saved-schedules__empty-hint {
+  margin: 0;
 }
 
 .saved-schedule {
@@ -1139,6 +1152,16 @@ html[dir="rtl"] .zen-toast-stack {
 .modal__body {
   display: grid;
   gap: 1rem;
+}
+
+.modal-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--zen-text-muted);
+}
+
+.modal-hint:empty {
+  display: none;
 }
 
 .help-dialog__actions,

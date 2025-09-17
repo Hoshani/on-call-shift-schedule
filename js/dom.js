@@ -434,6 +434,18 @@ function translateStatic() {
   if (quickViewLoadBtn) quickViewLoadBtn.textContent = t.savedLoad;
   const quickViewLoadMembersBtn = document.getElementById('quickViewLoadMembers');
   if (quickViewLoadMembersBtn) quickViewLoadMembersBtn.textContent = t.savedLoadMembers;
+  const quickViewHint = document.getElementById('quickViewHint');
+  const quickViewModal = document.getElementById('quickViewModal');
+  if (quickViewHint && quickViewModal) {
+    const previewState = quickViewModal.getAttribute('data-preview-state');
+    if (previewState === 'loaded') {
+      quickViewHint.textContent = t.quickViewHint || '';
+    } else if (previewState === 'empty') {
+      quickViewHint.textContent = t.quickViewEmpty || '';
+    } else {
+      quickViewHint.textContent = '';
+    }
+  }
 
   const markdownOutEl = document.getElementById('markdownOut');
   if (markdownOutEl) markdownOutEl.setAttribute('placeholder', t.markdownPlaceholder);

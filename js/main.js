@@ -227,6 +227,8 @@ window.addEventListener('DOMContentLoaded', () => {
         loadScheduleEntry(id);
       } else if (action === 'preview') {
         openSavedPreview(id);
+      } else if (action === 'rename') {
+        renameScheduleEntry(id);
       } else if (action === 'load-members') {
         loadScheduleEntry(id, { membersOnly: true });
       } else if (action === 'delete') {
@@ -609,7 +611,16 @@ function renderSavedSchedules() {
   if (!schedules.length) {
     const empty = document.createElement('div');
     empty.className = 'saved-schedules__empty';
-    empty.textContent = t.savedSchedulesEmpty;
+    const title = document.createElement('p');
+    title.className = 'saved-schedules__empty-title';
+    title.textContent = t.savedSchedulesEmpty;
+    empty.appendChild(title);
+    if (t.savedSchedulesEmptyHint) {
+      const hint = document.createElement('p');
+      hint.className = 'saved-schedules__empty-hint';
+      hint.textContent = t.savedSchedulesEmptyHint;
+      empty.appendChild(hint);
+    }
     listEl.appendChild(empty);
     return;
   }
@@ -622,11 +633,12 @@ function renderSavedSchedules() {
     info.className = 'saved-schedule__info';
     const title = document.createElement('p');
     title.className = 'saved-schedule__title';
-    const label = formatSavedLabel(
+    const computedLabel = formatSavedLabel(
       item.payload?.settings?.startDate || '',
       item.payload?.settings?.calendar || state.calendar
     );
-    title.textContent = label;
+    const displayLabel = (item.customLabel || item.label || '').trim() || computedLabel;
+    title.textContent = displayLabel;
     const meta = document.createElement('span');
     meta.className = 'saved-schedule__meta';
     const created = formatDate(new Date(item.createdAt));
@@ -641,6 +653,11 @@ function renderSavedSchedules() {
     previewBtn.className = 'btn btn-ghost btn-sm';
     previewBtn.textContent = t.savedQuickView;
     previewBtn.setAttribute('data-action', 'preview');
+    const renameBtn = document.createElement('button');
+    renameBtn.type = 'button';
+    renameBtn.className = 'btn btn-ghost btn-sm';
+    renameBtn.textContent = t.savedRename;
+    renameBtn.setAttribute('data-action', 'rename');
     const loadBtn = document.createElement('button');
     loadBtn.type = 'button';
     loadBtn.className = 'btn btn-outline btn-sm';
@@ -657,6 +674,7 @@ function renderSavedSchedules() {
     deleteBtn.textContent = t.savedDelete;
     deleteBtn.setAttribute('data-action', 'delete');
     actions.appendChild(previewBtn);
+    actions.appendChild(renameBtn);
     actions.appendChild(loadBtn);
     actions.appendChild(loadMembersBtn);
     actions.appendChild(deleteBtn);
@@ -667,14 +685,43 @@ function renderSavedSchedules() {
   });
 }
 
+function renameScheduleEntry(id) {
+  const entry = state.savedSchedules.find((item) => item.id === id);
+  if (!entry) return;
+  const t = i18n[state.currentLang];
+  const computedLabel = formatSavedLabel(
+    entry.payload?.settings?.startDate || '',
+    entry.payload?.settings?.calendar || state.calendar
+  );
+  const currentLabel = (entry.customLabel || entry.label || '').trim() || computedLabel;
+  const next = typeof prompt === 'function'
+    ? prompt(t.savedRenamePrompt || 'New name', currentLabel)
+    : null;
+  if (next == null) return;
+  const trimmed = next.trim();
+  if (!trimmed) {
+    showToast(t.savedRenameInvalid || 'Name cannot be empty', 'warning');
+    return;
+  }
+  entry.customLabel = trimmed;
+  entry.label = trimmed;
+  entry.updatedAt = new Date().toISOString();
+  saveSchedules(state.savedSchedules);
+  renderSavedSchedules();
+  showToast(t.savedRenameSuccess || 'Saved entry renamed', 'success');
+}
+
 function openSavedPreview(id) {
   const modal = document.getElementById('quickViewModal');
   const textarea = document.getElementById('quickViewTextarea');
+  const hintEl = document.getElementById('quickViewHint');
   if (!modal || !textarea) return;
   const entry = state.savedSchedules.find((item) => item.id === id);
   const t = i18n[state.currentLang];
   if (!entry) {
-    textarea.value = t.quickViewEmpty || '';
+    textarea.value = '';
+    if (hintEl) hintEl.textContent = t.quickViewEmpty || '';
+    modal.setAttribute('data-preview-state', 'empty');
     modal.hidden = false;
     quickViewTargetId = null;
     return;
@@ -697,6 +744,8 @@ function openSavedPreview(id) {
       })
     : '';
   textarea.value = markdown || (t.quickViewEmpty || '');
+  if (hintEl) hintEl.textContent = t.quickViewHint || '';
+  modal.setAttribute('data-preview-state', 'loaded');
   modal.hidden = false;
   const closeBtn = document.getElementById('quickViewClose');
   if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
@@ -705,6 +754,11 @@ function openSavedPreview(id) {
 function closeSavedPreview() {
   const modal = document.getElementById('quickViewModal');
   if (modal) modal.hidden = true;
+  if (modal) modal.setAttribute('data-preview-state', 'idle');
+  const hintEl = document.getElementById('quickViewHint');
+  if (hintEl) hintEl.textContent = '';
+  const textarea = document.getElementById('quickViewTextarea');
+  if (textarea) textarea.value = '';
   quickViewTargetId = null;
 }
 
