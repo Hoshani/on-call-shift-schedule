@@ -102,10 +102,10 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-accent-soft-gradient-end: rgba(13, 185, 197, 0.12);
   --zen-accent-indicator: rgba(13, 185, 197, 0.65);
   --zen-accent-table-row: rgba(13, 185, 197, 0.08);
-  --zen-tab-bg: var(--zen-accent-soft-bg);
+  --zen-tab-bg: rgba(148, 163, 184, 0.12);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
-  --zen-tab-text: rgba(30, 41, 59, 0.78);
-  --zen-tab-hover-border: var(--zen-accent-soft-border);
+  --zen-tab-text: rgba(71, 85, 105, 0.85);
+  --zen-tab-hover-border: rgba(148, 163, 184, 0.45);
   --zen-tab-active-bg: linear-gradient(135deg, var(--zen-accent-soft-gradient-start), var(--zen-accent-soft-gradient-end));
   --zen-tab-active-border: var(--zen-accent-soft-border);
   --zen-tab-active-text: var(--zen-text-strong);
