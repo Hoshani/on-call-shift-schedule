@@ -215,6 +215,9 @@ function translateStatic() {
   const t = i18n[state.currentLang];
   document.documentElement.setAttribute('lang', state.currentLang);
   document.documentElement.setAttribute('dir', state.currentLang === 'ar' ? 'rtl' : 'ltr');
+  if (typeof document !== 'undefined') {
+    document.title = t.mainTitle;
+  }
 
   const topbarEyebrow = document.getElementById('topbar-eyebrow');
   if (topbarEyebrow) topbarEyebrow.textContent = t.topbarEyebrow || '';

@@ -78,6 +78,8 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-bg-hover: rgba(226, 232, 240, 0.95);
   --zen-btn-ghost-border: rgba(148, 163, 184, 0.25);
   --zen-btn-ghost-text: rgba(30, 41, 59, 0.85);
+  --zen-pill-text: rgba(51, 65, 85, 0.85);
+  --zen-pill-text-active: var(--zen-text-strong);
   --zen-tab-bg: rgba(37, 99, 235, 0.08);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
@@ -128,6 +130,8 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-btn-ghost-bg-hover: rgba(148, 163, 184, 0.16);
   --zen-btn-ghost-border: rgba(148, 163, 184, 0.12);
   --zen-btn-ghost-text: rgba(226, 232, 240, 0.86);
+  --zen-pill-text: rgba(148, 163, 184, 0.9);
+  --zen-pill-text-active: var(--zen-text-strong);
   --zen-tab-bg: rgba(15, 23, 42, 0.45);
   --zen-tab-border: rgba(148, 163, 184, 0.2);
   --zen-tab-text: rgba(226, 232, 240, 0.78);
@@ -415,7 +419,7 @@ input[type=number]::-webkit-outer-spin-button {
 .zen-pill {
   border: none;
   background: transparent;
-  color: rgba(148, 163, 184, 0.9);
+  color: var(--zen-pill-text);
   font-weight: 600;
   font-size: 0.8rem;
   padding: 0.4rem 0.85rem;
@@ -426,7 +430,7 @@ input[type=number]::-webkit-outer-spin-button {
 
 .zen-pill.is-active {
   background: rgba(56, 189, 248, 0.15);
-  color: var(--zen-text-strong);
+  color: var(--zen-pill-text-active);
 }
 
 .zen-pill:active {
@@ -732,6 +736,22 @@ select.input:focus {
   font-size: 0.78rem;
   color: var(--zen-calendar-hint);
   margin-top: 0.35rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.calendar-hint__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.calendar-hint__label {
+  font-weight: 600;
+}
+
+.calendar-hint__value {
+  font-variant-numeric: tabular-nums;
 }
 
 .saved-schedules {
