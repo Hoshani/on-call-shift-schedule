@@ -1,10 +1,13 @@
 
 window.addEventListener('DOMContentLoaded', () => {
   const prefs = loadPreferences();
+  applyAccentColor(state.accentColor);
+  if (prefs.accent) store.set({ accentColor: prefs.accent });
   if (prefs.theme) store.set({ theme: prefs.theme });
   if (prefs.lang) store.set({ currentLang: prefs.lang });
   if (prefs.calendar) store.set({ calendar: prefs.calendar });
-  document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+  setTheme(state.theme || 'dark', { persist: false, translate: false });
+  updateThemePreviewButtons(state.theme || 'dark');
 
   // تهيئة عدد الفرق
   const teamCountEl = document.getElementById('teamCount');
@@ -146,6 +149,26 @@ window.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const calendar = btn.getAttribute('data-calendar');
       setCalendarSelection(calendar, { persist: true });
+    });
+  });
+
+  const accentInput = document.getElementById('accentColor');
+  if (accentInput) {
+    accentInput.value = normalizeHex(state.accentColor) || '#2563eb';
+    accentInput.addEventListener('input', (event) => {
+      const normalized = normalizeHex(event.target.value);
+      if (!normalized) return;
+      store.set({ accentColor: normalized });
+      savePreferences({ accent: normalized });
+    });
+  }
+
+  const themePreviewButtons = Array.from(document.querySelectorAll('[data-theme-preview]'));
+  themePreviewButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-theme-preview');
+      if (!theme) return;
+      setTheme(theme);
     });
   });
 
@@ -391,10 +414,7 @@ window.addEventListener('DOMContentLoaded', () => {
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
-      store.set({ theme: nextTheme });
-      document.documentElement.setAttribute('data-theme', state.theme);
-      translateStatic();
-      savePreferences({ theme: state.theme });
+      setTheme(nextTheme);
     });
   }
 
@@ -452,6 +472,145 @@ function withImporter(action) {
       const t = i18n[state.currentLang] || {};
       showToast(t.importerLoadError || 'Failed to load importer module', 'error');
     });
+}
+
+function normalizeHex(hex) {
+  if (!hex) return null;
+  const match = String(hex).trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return null;
+  let value = match[1];
+  if (value.length === 3) {
+    value = value.split('').map((ch) => ch + ch).join('');
+  }
+  return `#${value.toLowerCase()}`;
+}
+
+function hexToRgb(hex) {
+  const normalized = normalizeHex(hex);
+  if (!normalized) return null;
+  const int = parseInt(normalized.slice(1), 16);
+  return {
+    r: (int >> 16) & 255,
+    g: (int >> 8) & 255,
+    b: int & 255
+  };
+}
+
+function rgbToHsl({ r, g, b }) {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  let h = 0;
+  let s = 0;
+  const l = (max + min) / 2;
+
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case rn:
+        h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        break;
+      case gn:
+        h = (bn - rn) / d + 2;
+        break;
+      default:
+        h = (rn - gn) / d + 4;
+        break;
+    }
+    h /= 6;
+  }
+
+  return { h, s, l };
+}
+
+function hslToRgb(h, s, l) {
+  let r;
+  let g;
+  let b;
+
+  if (s === 0) {
+    r = g = b = l;
+  } else {
+    const hue2rgb = (p, q, t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1 / 3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1 / 3);
+  }
+
+  return {
+    r: Math.round(r * 255),
+    g: Math.round(g * 255),
+    b: Math.round(b * 255)
+  };
+}
+
+function hslToHex(h, s, l) {
+  const { r, g, b } = hslToRgb(h, s, l);
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function adjustHexLightness(hex, delta) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  const { h, s, l } = rgbToHsl(rgb);
+  const nextL = Math.min(1, Math.max(0, l + delta));
+  return hslToHex(h, s, nextL);
+}
+
+function applyAccentColor(hex) {
+  const normalized = normalizeHex(hex);
+  if (!normalized) return;
+  const darker = adjustHexLightness(normalized, -0.12) || normalized;
+  const root = document.documentElement;
+  if (root && root.style && typeof root.style.setProperty === 'function') {
+    root.style.setProperty('--zen-accent-base', normalized);
+    root.style.setProperty('--zen-accent-strong', darker);
+  }
+  const accentInput = document.getElementById('accentColor');
+  if (accentInput && accentInput.value.toLowerCase() !== normalized.toLowerCase()) {
+    accentInput.value = normalized;
+  }
+}
+
+function updateThemePreviewButtons(activeTheme = state.theme) {
+  const themeValue = activeTheme || 'dark';
+  const buttons = document.querySelectorAll('[data-theme-preview]');
+  buttons.forEach((btn) => {
+    const isActive = btn.getAttribute('data-theme-preview') === themeValue;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function setTheme(theme, options = {}) {
+  const desired = theme === 'light' ? 'light' : 'dark';
+  const persist = options.persist !== false;
+  const translate = options.translate !== false;
+  if (state.theme !== desired) {
+    store.set({ theme: desired });
+  }
+  document.documentElement.setAttribute('data-theme', desired);
+  updateThemePreviewButtons(desired);
+  if (translate && typeof translateStatic === 'function') translateStatic();
+  if (persist) savePreferences({ theme: desired });
+}
+
+if (typeof store !== 'undefined') {
+  store.subscribe('accentColor', applyAccentColor);
+  store.subscribe('theme', updateThemePreviewButtons);
 }
 function computeDefaultStartDate() {
   const today = new Date();

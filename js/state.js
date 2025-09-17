@@ -20,7 +20,8 @@ const stateTarget = {
   theme: 'dark',
   savedSchedules: [],
   helpStep: 0,
-  calendar: 'gregorian'
+  calendar: 'gregorian',
+  accentColor: '#2563eb'
 };
 
 const stateListeners = new Map();
@@ -108,4 +109,3 @@ if (typeof globalThis !== 'undefined') {
   globalThis.store = store;
   globalThis.state = state;
 }
-

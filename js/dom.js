@@ -446,6 +446,16 @@ function translateStatic() {
       quickViewHint.textContent = '';
     }
   }
+  const accentColorLabel = document.getElementById('accentColorLabel');
+  if (accentColorLabel) accentColorLabel.textContent = t.accentColorLabel;
+  const accentColorHint = document.getElementById('accentColorHint');
+  if (accentColorHint) accentColorHint.textContent = t.accentColorHint;
+  const themePreviewTitle = document.getElementById('themePreviewTitle');
+  if (themePreviewTitle) themePreviewTitle.textContent = t.themePreviewTitle;
+  const themePreviewDarkLabel = document.getElementById('themePreviewDarkLabel');
+  if (themePreviewDarkLabel) themePreviewDarkLabel.textContent = t.themePreviewDark;
+  const themePreviewLightLabel = document.getElementById('themePreviewLightLabel');
+  if (themePreviewLightLabel) themePreviewLightLabel.textContent = t.themePreviewLight;
 
   const markdownOutEl = document.getElementById('markdownOut');
   if (markdownOutEl) markdownOutEl.setAttribute('placeholder', t.markdownPlaceholder);

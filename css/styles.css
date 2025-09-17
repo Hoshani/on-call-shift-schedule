@@ -51,23 +51,25 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 :root {
-  --zen-body-bg: radial-gradient(circle at top, #e0f2fe 0%, #f8fafc 60%, #dbeafe 100%);
+  --zen-body-bg: radial-gradient(circle at 20% -10%, #f7f9ff 0%, #ffffff 55%, #eef2ff 100%);
   --zen-body-text: #0f172a;
-  --zen-shell-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(237, 242, 247, 0.92) 100%);
-  --zen-surface-0: rgba(255, 255, 255, 0.9);
-  --zen-surface-1: rgba(248, 250, 252, 0.92);
-  --zen-surface-2: rgba(208, 213, 221, 0.35);
+  --zen-shell-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 248, 255, 0.92) 100%);
+  --zen-surface-0: rgba(255, 255, 255, 0.94);
+  --zen-surface-1: rgba(248, 250, 255, 0.95);
+  --zen-surface-2: rgba(218, 225, 247, 0.35);
   --zen-border: rgba(148, 163, 184, 0.35);
   --zen-divider: rgba(148, 163, 184, 0.2);
   --zen-soft: rgba(148, 163, 184, 0.14);
-  --zen-primary: #0db9c5;
-  --zen-primary-strong: #1dbcd8;
+  --zen-accent-base: #2563eb;
+  --zen-accent-strong: #1d4ed8;
+  --zen-primary: var(--zen-accent-base);
+  --zen-primary-strong: var(--zen-accent-strong);
   --zen-accent: #7c3aed;
   --zen-danger: #ef4444;
   --zen-danger-strong: #b91c1c;
   --zen-text-strong: #0f172a;
   --zen-text-muted: #475569;
-  --zen-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+  --zen-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
   --zen-radius-lg: 1.5rem;
   --zen-radius: 1rem;
   --zen-field-bg: rgba(255, 255, 255, 0.9);
@@ -97,11 +99,11 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-tab-bg: rgba(37, 99, 235, 0.08);
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
-  --zen-tab-hover-border: rgba(37, 235, 219, 0.45);
-  --zen-tab-active-bg: rgba(26, 226, 210, 0.24);
-  --zen-tab-active-border: rgba(25, 216, 200, 0.55);
+  --zen-tab-hover-border: rgba(37, 99, 235, 0.45);
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(37, 99, 235, 0.12));
+  --zen-tab-active-border: rgba(37, 99, 235, 0.55);
   --zen-tab-active-text: var(--zen-text-strong);
-  --zen-tab-indicator: rgba(37, 235, 219, 0.65);
+  --zen-tab-indicator: rgba(37, 99, 235, 0.65);
   --zen-table-wrapper-bg: rgba(255, 255, 255, 0.92);
   --zen-table-wrapper-border: rgba(148, 163, 184, 0.28);
   --zen-table-head-bg: rgba(37, 99, 235, 0.08);
@@ -128,8 +130,10 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-border: rgba(148, 163, 184, 0.22);
   --zen-divider: rgba(148, 163, 184, 0.12);
   --zen-soft: rgba(148, 163, 184, 0.08);
-  --zen-primary: #38bdf8;
-  --zen-primary-strong: #0ea5e9;
+  --zen-accent-base: #38bdf8;
+  --zen-accent-strong: #0ea5e9;
+  --zen-primary: var(--zen-accent-base);
+  --zen-primary-strong: var(--zen-accent-strong);
   --zen-accent: #c084fc;
   --zen-danger: #f87171;
   --zen-danger-strong: #dc2626;
@@ -164,7 +168,7 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-tab-border: rgba(148, 163, 184, 0.2);
   --zen-tab-text: rgba(226, 232, 240, 0.78);
   --zen-tab-hover-border: rgba(56, 189, 248, 0.45);
-  --zen-tab-active-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.18));
+  --zen-tab-active-bg: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(56, 189, 248, 0.2));
   --zen-tab-active-border: rgba(56, 189, 248, 0.6);
   --zen-tab-active-text: var(--zen-text-strong);
   --zen-tab-indicator: rgba(56, 189, 248, 0.6);
@@ -591,6 +595,21 @@ input[type=number]::-webkit-outer-spin-button {
   gap: 0.75rem;
 }
 
+.input--color {
+  padding: 0.25rem;
+  width: 3rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--zen-field-border);
+  background: var(--zen-field-bg);
+  cursor: pointer;
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--zen-text-muted);
+}
+
 .input,
 .textarea,
 select.input {
@@ -776,6 +795,62 @@ select.input:focus {
 
 .calendar-hint__label {
   font-weight: 600;
+}
+
+.theme-preview {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.theme-preview__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.theme-preview__item {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--zen-radius);
+  border: 1px solid var(--zen-border);
+  background: var(--zen-surface-1);
+  cursor: pointer;
+  min-width: 120px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.theme-preview__item.is-active {
+  border-color: var(--zen-primary);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+  transform: translateY(-2px);
+}
+
+.theme-preview__item:focus-visible {
+  outline: 2px solid var(--zen-primary);
+  outline-offset: 2px;
+}
+
+.theme-preview__swatch {
+  display: block;
+  width: 100%;
+  height: 1.2rem;
+  border-radius: 0.6rem;
+}
+
+.theme-preview__swatch--dark {
+  background: linear-gradient(135deg, #111827, #243047);
+}
+
+.theme-preview__swatch--light {
+  background: linear-gradient(135deg, #f7f9ff, #e5edff);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.theme-preview__item span:last-child {
+  font-size: 0.85rem;
+  color: var(--zen-text-muted);
+  text-align: center;
 }
 
 .calendar-hint__value {

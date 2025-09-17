@@ -113,6 +113,28 @@
                   <button type="button" id="calendar-umalqura" class="zen-pill" data-calendar-option data-calendar="umalqura">أم القرى</button>
                 </div>
               </div>
+
+              <div class="form-field">
+                <label for="accentColor" class="label" id="accentColorLabel">لون التمييز</label>
+                <div class="control-inline">
+                  <input id="accentColor" type="color" class="input input--color" value="#2563eb" aria-describedby="accentColorHint" />
+                  <span id="accentColorHint" class="form-hint">انسخ لون هوية فريقك لواجهة متناسقة.</span>
+                </div>
+              </div>
+
+              <section class="theme-preview" aria-labelledby="themePreviewTitle">
+                <h3 id="themePreviewTitle">معاينة النمط</h3>
+                <div class="theme-preview__grid" role="group" aria-label="معاينة النمط">
+                  <button type="button" class="theme-preview__item is-active" data-theme-preview="dark" aria-pressed="true">
+                    <span class="theme-preview__swatch theme-preview__swatch--dark" aria-hidden="true"></span>
+                    <span id="themePreviewDarkLabel">النمط الداكن</span>
+                  </button>
+                  <button type="button" class="theme-preview__item" data-theme-preview="light" aria-pressed="false">
+                    <span class="theme-preview__swatch theme-preview__swatch--light" aria-hidden="true"></span>
+                    <span id="themePreviewLightLabel">النمط الفاتح</span>
+                  </button>
+                </div>
+              </section>
             </div>
 
             <div class="zen-panel__actions settings-actions">
