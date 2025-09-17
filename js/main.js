@@ -133,6 +133,9 @@ window.addEventListener('DOMContentLoaded', () => {
       const lang = btn.getAttribute('data-lang');
       if (!lang || lang === state.currentLang) return;
       state.currentLang = lang;
+      if (typeof localizeDefaultTeamNames === 'function') {
+        localizeDefaultTeamNames();
+      }
       renderTeamsForm();
       if (state.scheduleData.length) rebuildScheduleTable();
       buildMarkdown();
@@ -370,18 +373,43 @@ function syncStartDateDisplay() {
     startEl.classList.toggle('is-hijri', calendar === 'umalqura');
   }
   if (!hintEl) return;
-  if (calendar !== 'umalqura') {
-    hintEl.textContent = '';
-    return;
-  }
   const iso = (startEl.value || '').trim();
   if (!iso) {
-    hintEl.textContent = '';
+    hintEl.innerHTML = '';
     return;
   }
-  const hijri = formatDateHijri(new Date(iso + 'T00:00:00'));
-  const label = i18n[state.currentLang].startDateHijriLabel || '';
-  hintEl.textContent = hijri ? `${label}: ${hijri}` : '';
+  const baseDate = new Date(iso + 'T00:00:00');
+  if (Number.isNaN(baseDate.getTime())) {
+    hintEl.innerHTML = '';
+    return;
+  }
+  const hijri = formatDateHijri(baseDate);
+  const gregorian = formatDate(baseDate);
+  const t = i18n[state.currentLang] || {};
+  const primaryLabel = calendar === 'umalqura' ? (t.startDateHijriLabel || '') : (t.startDateGregorianLabel || '');
+  const primaryValue = calendar === 'umalqura' ? hijri : gregorian;
+  const secondaryLabel = calendar === 'umalqura' ? (t.startDateGregorianLabel || '') : (t.startDateHijriLabel || '');
+  const secondaryValue = calendar === 'umalqura' ? gregorian : hijri;
+
+  hintEl.innerHTML = '';
+
+  const appendHint = (label, value) => {
+    if (!value) return;
+    const row = document.createElement('div');
+    row.className = 'calendar-hint__item';
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'calendar-hint__label';
+    labelSpan.textContent = label;
+    const valueSpan = document.createElement('span');
+    valueSpan.className = 'calendar-hint__value';
+    valueSpan.textContent = value;
+    row.appendChild(labelSpan);
+    row.appendChild(valueSpan);
+    hintEl.appendChild(row);
+  };
+
+  appendHint(primaryLabel, primaryValue);
+  appendHint(secondaryLabel, secondaryValue);
 }
 
 function setCalendarSelection(value, options = {}) {

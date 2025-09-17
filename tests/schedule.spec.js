@@ -2,14 +2,23 @@ const { loadModules } = require('./helpers/loadModules');
 
 suite('schedule', () => {
   test('initTeams creates teams with default names', () => {
-    const { context } = loadModules(['state.js', 'schedule.js']);
+    const { context } = loadModules(['state.js', 'i18n.js', 'schedule.js']);
+    context.state.currentLang = 'ar';
     context.initTeams(3);
     expect(context.state.teams.length).toBe(3);
     expect(context.state.teams[0].name).toBe('فريق 1');
   });
 
+  test('initTeams respects language for default team names', () => {
+    const { context } = loadModules(['state.js', 'i18n.js', 'schedule.js']);
+    context.state.currentLang = 'en';
+    context.initTeams(2);
+    expect(context.state.teams[0].name).toBe('Team 1');
+  });
+
   test('resizeTeams expands and shrinks team list', () => {
-    const { context } = loadModules(['state.js', 'schedule.js']);
+    const { context } = loadModules(['state.js', 'i18n.js', 'schedule.js']);
+    context.state.currentLang = 'ar';
     context.initTeams(2);
     context.resizeTeams(4);
     expect(context.state.teams.length).toBe(4);
