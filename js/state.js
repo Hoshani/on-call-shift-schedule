@@ -21,7 +21,7 @@ const stateTarget = {
   savedSchedules: [],
   helpStep: 0,
   calendar: 'gregorian',
-  accentColor: '#2563eb'
+  accentColor: '#0db9c5'
 };
 
 const stateListeners = new Map();

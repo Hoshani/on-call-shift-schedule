@@ -60,8 +60,8 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-border: rgba(148, 163, 184, 0.35);
   --zen-divider: rgba(148, 163, 184, 0.2);
   --zen-soft: rgba(148, 163, 184, 0.14);
-  --zen-accent-base: #2563eb;
-  --zen-accent-strong: #1d4ed8;
+  --zen-accent-base: #0db9c5;
+  --zen-accent-strong: #0891a2;
   --zen-primary: var(--zen-accent-base);
   --zen-primary-strong: var(--zen-accent-strong);
   --zen-accent: #7c3aed;
