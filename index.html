@@ -243,6 +243,23 @@
     </div>
   </div>
 
+  <div id="savedRenameModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="savedRenameTitle" aria-describedby="savedRenameLabel">
+      <div class="modal__header">
+        <h2 id="savedRenameTitle">إعادة تسمية الجدول المحفوظ</h2>
+        <button type="button" id="savedRenameCancelX" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
+      </div>
+      <div class="modal__body">
+        <label for="savedRenameInput" class="label" id="savedRenameLabel">الاسم الجديد</label>
+        <input type="text" id="savedRenameInput" class="input" />
+      </div>
+      <div class="modal__actions">
+        <button type="button" id="savedRenameCancel" class="btn btn-ghost">إلغاء</button>
+        <button type="button" id="savedRenameSave" class="btn btn-primary">حفظ</button>
+      </div>
+    </div>
+  </div>
+
   <div id="quickViewModal" class="modal-overlay" hidden data-preview-state="idle">
     <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" aria-describedby="quickViewHint">
       <div class="modal__header">

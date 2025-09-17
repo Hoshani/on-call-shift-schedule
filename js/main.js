@@ -274,7 +274,8 @@ window.addEventListener('DOMContentLoaded', () => {
         quickViewLastTrigger = target;
         openSavedPreview(id);
       } else if (action === 'rename') {
-        renameScheduleEntry(id);
+        savedRenameLastTrigger = target;
+        openSavedRename(id);
       } else if (action === 'load-members') {
         loadScheduleEntry(id, { membersOnly: true });
       } else if (action === 'delete') {
@@ -326,6 +327,22 @@ window.addEventListener('DOMContentLoaded', () => {
     quickViewLoadMembersBtn.addEventListener('click', () => {
       if (quickViewTargetId) loadScheduleEntry(quickViewTargetId, { membersOnly: true });
       closeSavedPreview();
+    });
+  }
+
+  const savedRenameSaveBtn = document.getElementById('savedRenameSave');
+  if (savedRenameSaveBtn) savedRenameSaveBtn.addEventListener('click', saveSavedScheduleRename);
+  const savedRenameCancelBtn = document.getElementById('savedRenameCancel');
+  if (savedRenameCancelBtn) savedRenameCancelBtn.addEventListener('click', closeSavedRename);
+  const savedRenameCancelX = document.getElementById('savedRenameCancelX');
+  if (savedRenameCancelX) savedRenameCancelX.addEventListener('click', closeSavedRename);
+  const savedRenameInput = document.getElementById('savedRenameInput');
+  if (savedRenameInput) {
+    savedRenameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        saveSavedScheduleRename();
+      }
     });
   }
 
@@ -404,6 +421,7 @@ window.addEventListener('DOMContentLoaded', () => {
       hideResetModal();
       closeTeamRename();
       closeSavedPreview();
+      closeSavedRename();
     }
   });
 
@@ -435,6 +453,8 @@ let renameTargetIndex = null;
 let quickViewTargetId = null;
 let importerModulePromise = null;
 let quickViewLastTrigger = null;
+let savedRenameTargetId = null;
+let savedRenameLastTrigger = null;
 
 function ensureImporterLoaded() {
   if (typeof window !== 'undefined' && typeof window.importMarkdown === 'function') {
@@ -888,7 +908,10 @@ function renderSavedSchedules() {
   });
 }
 
-function renameScheduleEntry(id) {
+function openSavedRename(id) {
+  const modal = document.getElementById('savedRenameModal');
+  const input = document.getElementById('savedRenameInput');
+  if (!modal || !input) return;
   const entry = state.savedSchedules.find((item) => item.id === id);
   if (!entry) return;
   const t = i18n[state.currentLang];
@@ -897,21 +920,51 @@ function renameScheduleEntry(id) {
     entry.payload?.settings?.calendar || state.calendar
   );
   const currentLabel = (entry.customLabel || entry.label || '').trim() || computedLabel;
-  const next = typeof prompt === 'function'
-    ? prompt(t.savedRenamePrompt || 'New name', currentLabel)
-    : null;
-  if (next == null) return;
-  const trimmed = next.trim();
-  if (!trimmed) {
+  savedRenameTargetId = id;
+  input.value = currentLabel;
+  modal.hidden = false;
+  setTimeout(() => {
+    if (typeof input.focus === 'function') input.focus();
+  }, 0);
+}
+
+function closeSavedRename() {
+  const modal = document.getElementById('savedRenameModal');
+  if (modal) modal.hidden = true;
+  const input = document.getElementById('savedRenameInput');
+  if (input) input.value = '';
+  if (savedRenameLastTrigger && typeof savedRenameLastTrigger.focus === 'function') {
+    savedRenameLastTrigger.focus();
+  }
+  savedRenameTargetId = null;
+  savedRenameLastTrigger = null;
+}
+
+function saveSavedScheduleRename() {
+  if (!savedRenameTargetId) {
+    closeSavedRename();
+    return;
+  }
+  const input = document.getElementById('savedRenameInput');
+  if (!input) return;
+  const value = (input.value || '').trim();
+  const t = i18n[state.currentLang];
+  if (!value) {
     showToast(t.savedRenameInvalid || 'Name cannot be empty', 'warning');
     return;
   }
-  entry.customLabel = trimmed;
-  entry.label = trimmed;
+  const entry = state.savedSchedules.find((item) => item.id === savedRenameTargetId);
+  if (!entry) {
+    closeSavedRename();
+    return;
+  }
+  entry.customLabel = value;
+  entry.label = value;
   entry.updatedAt = new Date().toISOString();
   saveSchedules(state.savedSchedules);
   renderSavedSchedules();
   showToast(t.savedRenameSuccess || 'Saved entry renamed', 'success');
+  closeSavedRename();
 }
 
 function openSavedPreview(id) {

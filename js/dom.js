@@ -394,6 +394,18 @@ function translateStatic() {
   if (renameCancel) renameCancel.textContent = t.renameCancel;
   const renameCancelX = document.getElementById('renameCancelX');
   if (renameCancelX) renameCancelX.setAttribute('aria-label', t.renameCancel);
+  const savedRenameTitle = document.getElementById('savedRenameTitle');
+  if (savedRenameTitle) savedRenameTitle.textContent = t.savedRenameTitle;
+  const savedRenameLabel = document.getElementById('savedRenameLabel');
+  if (savedRenameLabel) savedRenameLabel.textContent = t.savedRenameLabel;
+  const savedRenameInput = document.getElementById('savedRenameInput');
+  if (savedRenameInput) savedRenameInput.setAttribute('placeholder', t.savedRenameLabel);
+  const savedRenameSave = document.getElementById('savedRenameSave');
+  if (savedRenameSave) savedRenameSave.textContent = t.savedRenameSave;
+  const savedRenameCancel = document.getElementById('savedRenameCancel');
+  if (savedRenameCancel) savedRenameCancel.textContent = t.savedRenameCancel;
+  const savedRenameCancelX = document.getElementById('savedRenameCancelX');
+  if (savedRenameCancelX) savedRenameCancelX.setAttribute('aria-label', t.savedRenameCancel);
 
   const labelTeamCount = document.querySelector('label[for="teamCount"]');
   if (labelTeamCount) labelTeamCount.textContent = t.teamCount;
