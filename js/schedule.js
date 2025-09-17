@@ -36,7 +36,7 @@ function localizeDefaultTeamNames() {
 }
 
 function initTeams(n) {
-  state.teams = [];
+  store.set({ teams: [] });
   for (let i = 0; i < n; i++) {
     state.teams.push({ name: makeDefaultTeamName(i), members: [] });
   }
@@ -47,7 +47,7 @@ function resizeTeams(n) {
       state.teams.push({ name: makeDefaultTeamName(i), members: [] });
     }
   } else if (n < state.teams.length) {
-    state.teams.length = n;
+    store.set({ teams: state.teams.slice(0, n) });
   }
 }
 function generateSchedule() {
@@ -73,8 +73,8 @@ function generateSchedule() {
     return;
   }
 
-  state.scheduleData = [];
   const start = new Date(startDateStr + 'T00:00:00');
+  const schedule = [];
   for (let i = 0; i < periodCount; i++) {
     const s = addDays(start, i * shiftDays);
     const e = addDays(s, shiftDays - 1);
@@ -83,6 +83,7 @@ function generateSchedule() {
       const member = team.members[i % team.members.length] || '';
       assignments[team.name] = member;
     });
-    state.scheduleData.push({ start: s, end: e, assignments });
+    schedule.push({ start: s, end: e, assignments });
   }
+  store.set({ scheduleData: schedule });
 }

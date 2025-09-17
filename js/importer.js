@@ -78,21 +78,23 @@ function applyParsedSchedule(parsed, options = {}) {
   }
 
   if (!membersOnly) {
-    state.scheduleData = periods.map(p => ({
-      start: new Date(p.start),
-      end: new Date(p.end),
-      assignments: teamOrder.length > 0
-        ? teamOrder.reduce((acc, tn, idx) => {
-            const teamName = state.teams[idx].name;
-            acc[teamName] = p.assignments[tn] || '';
-            return acc;
-          }, {})
-        : state.teams.reduce((acc, team, idx) => {
-            const member = (p.ordered?.[idx] || '').trim();
-            acc[team.name] = member;
-            return acc;
-          }, {})
-    }));
+    store.set({
+      scheduleData: periods.map(p => ({
+        start: new Date(p.start),
+        end: new Date(p.end),
+        assignments: teamOrder.length > 0
+          ? teamOrder.reduce((acc, tn, idx) => {
+              const teamName = state.teams[idx].name;
+              acc[teamName] = p.assignments[tn] || '';
+              return acc;
+            }, {})
+          : state.teams.reduce((acc, team, idx) => {
+              const member = (p.ordered?.[idx] || '').trim();
+              acc[team.name] = member;
+              return acc;
+            }, {})
+      }))
+    });
 
     if (periods && periods.length > 0) {
       const firstStart = new Date(periods[0].start);

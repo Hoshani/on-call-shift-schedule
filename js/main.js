@@ -1,9 +1,9 @@
 
 window.addEventListener('DOMContentLoaded', () => {
   const prefs = loadPreferences();
-  if (prefs.theme) state.theme = prefs.theme;
-  if (prefs.lang) state.currentLang = prefs.lang;
-  if (prefs.calendar) state.calendar = prefs.calendar;
+  if (prefs.theme) store.set({ theme: prefs.theme });
+  if (prefs.lang) store.set({ currentLang: prefs.lang });
+  if (prefs.calendar) store.set({ calendar: prefs.calendar });
   document.documentElement.setAttribute('data-theme', state.theme || 'dark');
 
   // تهيئة عدد الفرق
@@ -97,7 +97,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const activateTab = (target, shouldFocus = false) => {
     const next = target || 'generate';
-    state.activeTab = next;
+    store.set({ activeTab: next });
     tabButtons.forEach((btn) => {
       const isActive = btn.getAttribute('data-tab-target') === next;
       btn.classList.toggle('is-active', isActive);
@@ -154,7 +154,7 @@ window.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const lang = btn.getAttribute('data-lang');
       if (!lang || lang === state.currentLang) return;
-      state.currentLang = lang;
+      store.set({ currentLang: lang });
       if (typeof localizeDefaultTeamNames === 'function') {
         localizeDefaultTeamNames();
       }
@@ -162,7 +162,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (state.scheduleData.length) rebuildScheduleTable();
       buildMarkdown();
       translateStatic();
-      state.helpStep = 0;
+      store.set({ helpStep: 0 });
       setHelpStep(0);
       renderSavedSchedules();
       savePreferences({ lang: state.currentLang });
@@ -390,7 +390,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+      store.set({ theme: nextTheme });
       document.documentElement.setAttribute('data-theme', state.theme);
       translateStatic();
       savePreferences({ theme: state.theme });
@@ -515,7 +516,7 @@ function syncStartDateDisplay() {
 
 function setCalendarSelection(value, options = {}) {
   const calendar = value === 'umalqura' ? 'umalqura' : 'gregorian';
-  state.calendar = calendar;
+  store.set({ calendar });
   if (typeof document !== 'undefined') {
     const buttons = document.querySelectorAll('[data-calendar-option]');
     buttons.forEach((btn) => {
@@ -814,7 +815,7 @@ function persistCurrentSchedule(trigger) {
       }
     }
   };
-  state.savedSchedules = [entry, ...state.savedSchedules].slice(0, 50);
+  store.set({ savedSchedules: [entry, ...state.savedSchedules].slice(0, 50) });
   saveSchedules(state.savedSchedules);
   renderSavedSchedules();
   if (trigger === 'load' || trigger === 'delete' || trigger === 'reset') return;
@@ -822,7 +823,7 @@ function persistCurrentSchedule(trigger) {
 }
 
 function loadSavedSchedulesIntoState() {
-  state.savedSchedules = loadSavedSchedules();
+  store.set({ savedSchedules: loadSavedSchedules() });
   renderSavedSchedules();
 }
 
@@ -831,7 +832,7 @@ function loadScheduleEntry(id, options = {}) {
   const entry = state.savedSchedules.find((item) => item.id === id);
   if (!entry) return;
   const { teams, scheduleData, settings } = entry.payload;
-  state.teams = deepClone(teams || []);
+  store.set({ teams: deepClone(teams || []) });
   const teamCountEl = document.getElementById('teamCount');
   if (teamCountEl) teamCountEl.value = String(state.teams.length || 0);
 
@@ -844,11 +845,13 @@ function loadScheduleEntry(id, options = {}) {
     return;
   }
 
-  state.scheduleData = (scheduleData || []).map((row) => ({
-    start: row.start ? new Date(row.start) : new Date(),
-    end: row.end ? new Date(row.end) : new Date(),
-    assignments: { ...row.assignments }
-  }));
+  store.set({
+    scheduleData: (scheduleData || []).map((row) => ({
+      start: row.start ? new Date(row.start) : new Date(),
+      end: row.end ? new Date(row.end) : new Date(),
+      assignments: { ...row.assignments }
+    }))
+  });
   if (settings) {
     const periodEl = document.getElementById('periodCount');
     if (periodEl) periodEl.value = settings.periodCount || '';
@@ -868,7 +871,7 @@ function loadScheduleEntry(id, options = {}) {
 }
 
 function deleteScheduleEntry(id) {
-  state.savedSchedules = state.savedSchedules.filter((item) => item.id !== id);
+  store.set({ savedSchedules: state.savedSchedules.filter((item) => item.id !== id) });
   saveSchedules(state.savedSchedules);
   renderSavedSchedules();
   showToast(i18n[state.currentLang].savedDeleted, 'info');
@@ -892,7 +895,8 @@ function clearAllData() {
 function setHelpStep(step) {
   const steps = i18n[state.currentLang].helpSteps || [];
   const max = Math.max(0, steps.length - 1);
-  state.helpStep = Math.min(Math.max(step, 0), max);
+  const nextStep = Math.min(Math.max(step, 0), max);
+  store.set({ helpStep: nextStep });
   const helpPrev = document.getElementById('helpPrev');
   if (helpPrev) helpPrev.disabled = state.helpStep === 0;
   const helpNext = document.getElementById('helpNext');
