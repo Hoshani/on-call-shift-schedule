@@ -95,23 +95,45 @@ window.addEventListener('DOMContentLoaded', () => {
   const tabButtons = Array.from(document.querySelectorAll('.zen-tab'));
   const tabPanels = Array.from(document.querySelectorAll('.zen-tab-panel'));
 
-  const activateTab = (target) => {
+  const activateTab = (target, shouldFocus = false) => {
     const next = target || 'generate';
     state.activeTab = next;
     tabButtons.forEach((btn) => {
       const isActive = btn.getAttribute('data-tab-target') === next;
       btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+      if (isActive && shouldFocus && typeof btn.focus === 'function') {
+        btn.focus();
+      }
     });
     tabPanels.forEach((panel) => {
       const isActive = panel.getAttribute('data-tab-panel') === next;
       panel.classList.toggle('is-active', isActive);
+      panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
     });
   };
 
   tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('data-tab-target');
-      if (target) activateTab(target);
+      if (target) activateTab(target, true);
+    });
+    btn.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const currentIndex = tabButtons.indexOf(btn);
+        const nextIndex = (currentIndex + direction + tabButtons.length) % tabButtons.length;
+        const nextBtn = tabButtons[nextIndex];
+        if (nextBtn && typeof nextBtn.focus === 'function') {
+          nextBtn.focus();
+        }
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        const target = btn.getAttribute('data-tab-target');
+        if (target) activateTab(target, true);
+      }
     });
   });
 
@@ -226,6 +248,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (action === 'load') {
         loadScheduleEntry(id);
       } else if (action === 'preview') {
+        quickViewLastTrigger = target;
         openSavedPreview(id);
       } else if (action === 'rename') {
         renameScheduleEntry(id);
@@ -390,6 +413,7 @@ const STORAGE_KEYS = {
 let renameTargetIndex = null;
 let quickViewTargetId = null;
 let importerModulePromise = null;
+let quickViewLastTrigger = null;
 
 function ensureImporterLoaded() {
   if (typeof window !== 'undefined' && typeof window.importMarkdown === 'function') {
@@ -760,6 +784,10 @@ function closeSavedPreview() {
   const textarea = document.getElementById('quickViewTextarea');
   if (textarea) textarea.value = '';
   quickViewTargetId = null;
+  if (quickViewLastTrigger && typeof quickViewLastTrigger.focus === 'function') {
+    quickViewLastTrigger.focus();
+  }
+  quickViewLastTrigger = null;
 }
 
 function persistCurrentSchedule(trigger) {

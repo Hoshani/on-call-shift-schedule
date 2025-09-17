@@ -98,7 +98,7 @@ input[type=number]::-webkit-outer-spin-button {
   --zen-tab-border: rgba(148, 163, 184, 0.35);
   --zen-tab-text: rgba(30, 41, 59, 0.78);
   --zen-tab-hover-border: rgba(37, 235, 219, 0.45);
-  --zen-tab-active-bg: linear-gradient(135deg, rgba(26, 226, 210, 0.24), rgba(25, 202, 173, 0.14));
+  --zen-tab-active-bg: rgba(26, 226, 210, 0.24);
   --zen-tab-active-border: rgba(25, 216, 200, 0.55);
   --zen-tab-active-text: var(--zen-text-strong);
   --zen-tab-indicator: rgba(37, 235, 219, 0.65);

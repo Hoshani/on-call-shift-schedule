@@ -28,14 +28,14 @@
       </div>
       <p class="zen-topbar__caption" id="topbar-caption">تحكم بالكامل في تجربة المناوبة: راقب الفترات، راجع التوزيع، وشارك المخرجات مع الفرق المختلفة بسهولة.</p>
 
-      <nav class="zen-tabs" role="tablist">
-        <button type="button" class="zen-tab is-active" data-tab-target="generate" id="tab-generate">التوليد</button>
-        <button type="button" class="zen-tab" data-tab-target="settings" id="tab-settings">الإعدادات</button>
-        <button type="button" class="zen-tab" data-tab-target="import" id="tab-import">الاستيراد</button>
+      <nav class="zen-tabs" role="tablist" aria-orientation="horizontal">
+        <button type="button" class="zen-tab is-active" data-tab-target="generate" id="tab-generate" role="tab" aria-selected="true" aria-controls="panel-generate" tabindex="0">التوليد</button>
+        <button type="button" class="zen-tab" data-tab-target="settings" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">الإعدادات</button>
+        <button type="button" class="zen-tab" data-tab-target="import" id="tab-import" role="tab" aria-selected="false" aria-controls="panel-import" tabindex="-1">الاستيراد</button>
       </nav>
 
       <div class="zen-tab-panels">
-        <div class="zen-tab-panel is-active" data-tab-panel="generate">
+        <div class="zen-tab-panel is-active" data-tab-panel="generate" id="panel-generate" role="tabpanel" aria-labelledby="tab-generate">
           <section class="zen-panel" aria-labelledby="teams-title">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="teams-title">الفرق</h2>
@@ -78,7 +78,7 @@
           </section>
         </div>
 
-        <div class="zen-tab-panel" data-tab-panel="settings">
+        <div class="zen-tab-panel" data-tab-panel="settings" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" aria-hidden="true">
           <section aria-labelledby="config-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="config-title">الإعدادات</h2>
@@ -130,7 +130,7 @@
           </section>
         </div>
 
-        <div class="zen-tab-panel" data-tab-panel="import">
+        <div class="zen-tab-panel" data-tab-panel="import" id="panel-import" role="tabpanel" aria-labelledby="tab-import" aria-hidden="true">
           <section aria-labelledby="import-title" class="zen-panel">
             <div class="zen-panel__header">
               <h2 class="zen-panel__title" id="import-title">استيراد جدول سابق</h2>
@@ -195,7 +195,7 @@
   </div>
 
   <div id="renameModal" class="modal-overlay" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle" aria-describedby="renameLabel">
       <div class="modal__header">
         <h2 id="renameTitle">تغيير اسم الفريق</h2>
         <button type="button" id="renameCancelX" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
@@ -211,8 +211,8 @@
     </div>
   </div>
 
-  <div id="quickViewModal" class="modal-overlay" hidden>
-    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+  <div id="quickViewModal" class="modal-overlay" hidden data-preview-state="idle">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" aria-describedby="quickViewHint">
       <div class="modal__header">
         <h2 id="quickViewTitle">معاينة الجدول</h2>
         <button type="button" id="quickViewClose" class="btn btn-ghost btn-icon" aria-label="إغلاق">×</button>
